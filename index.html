@@ -21,7 +21,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(14,15,19,.8);backdrop-fi
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:700;font-size:15px;transition:.25s}
 .btn-acc{background:var(--acc);color:#fff;box-shadow:0 12px 32px -12px var(--acc)}.btn-acc:hover{transform:translateY(-2px);filter:brightness(1.1)}
 .btn-ghost{border:1.5px solid var(--line)}.btn-ghost:hover{border-color:var(--acc)}
-.hero{padding:110px 0 90px}
+
 .kicker{display:inline-block;color:var(--acc2);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
 h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.035em;font-weight:800;max-width:880px}
 h1 em{font-style:normal;color:var(--acc)}
@@ -71,6 +71,22 @@ details p{color:var(--muted);margin-top:12px}
 .kb{display:flex;gap:6px;flex-wrap:wrap}.kb span{flex:1;text-align:center;background:rgba(255,255,255,.07);border-radius:9px;padding:7px 6px;font-size:13px;white-space:nowrap}.kb .on{background:var(--acc)}
 @media(max-width:960px){.svc{grid-template-columns:1fr 1fr}.bot{grid-template-columns:1fr;padding:28px}}
 @media(max-width:620px){.svc{grid-template-columns:1fr}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:72px 24px 80px}
+.hero h1{font-size:clamp(36px,4.6vw,58px)}
+.note{color:var(--muted);font-size:14px;margin-top:14px}
+.hero .facts{margin-top:40px}
+.menu-card{background:linear-gradient(160deg,#1c1936,#14161d 60%);border:1px solid rgba(124,108,255,.45);border-radius:24px;padding:22px;box-shadow:0 40px 80px -40px rgba(124,108,255,.55)}
+.mc-h{display:flex;justify-content:space-between;align-items:center;margin:2px 6px 14px}.mc-h b{font-size:18px}
+.live{color:var(--acc2);font-size:13px;font-weight:700}
+.row{display:flex;align-items:center;gap:14px;padding:12px 12px;border-radius:14px;transition:.2s}
+.row:hover{background:rgba(255,255,255,.05)}
+.row i{font-style:normal;width:40px;height:40px;flex:none;border-radius:11px;background:rgba(124,108,255,.14);display:grid;place-items:center;font-size:19px}
+.row div{flex:1;min-width:0}.row b{display:block;font-size:15px}.row small{color:var(--muted);font-size:13px}
+.row>span{font-weight:800;white-space:nowrap;font-size:15px}
+.row.best{background:rgba(124,108,255,.14);border:1px solid rgba(124,108,255,.4)}
+.tag{font-style:normal;font-size:11px;background:var(--acc2);color:#0e0f13;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.mc-btn{width:100%;justify-content:center;margin-top:14px}
+@media(max-width:960px){.hero{grid-template-columns:1fr;padding:48px 24px 56px}}
 footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 @media(max-width:960px){.grid{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.price{grid-template-columns:1fr;padding:32px}.steps{grid-template-columns:1fr}.menu{display:none}}
 @media(max-width:620px){.grid,.feat{grid-template-columns:1fr}.hero{padding:70px 0 60px}section{padding:64px 0}.facts{gap:28px}}
@@ -83,24 +99,25 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 
 <main>
 <div class="wrap hero">
+<div class="hero-l">
 <span class="kicker">Сайты и боты для малого бизнеса</span>
-<h1>Сайт, который приводит клиентов, — <em>за один день</em></h1>
-<p class="lead">Делаю сайты и Telegram-боты для салонов, барбершопов, кафе, кальянных и сервисов. Красиво, быстро, удобно с телефона. Заявки и бронь приходят вам сразу в Telegram или WhatsApp.</p>
-<div class="cta"><a class="btn btn-acc" href="#works">Посмотреть работы</a><a class="btn btn-ghost" href="https://t.me/welltxt" target="_blank" rel="noopener">Обсудить сайт</a></div>
-<div class="facts"><div><b>1 день</b><span>от заявки до запуска</span></div><div><b>7 000 ₽</b><span>сайт под ключ</span></div><div><b>30 дней</b><span>бесплатных правок</span></div></div>
+<h1>Больше клиентов<br><em>с&nbsp;сайтом и ботом</em><br>за&nbsp;один день</h1>
+<p class="lead">Делаю сайты и Telegram-боты для салонов, барбершопов, кафе, кальянных и сервисов. Заявки и бронь приходят вам сразу в Telegram или WhatsApp.</p>
+<div class="cta"><a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Получить бесплатный макет</a><a class="btn btn-ghost" href="#works">Смотреть работы</a></div>
+<p class="note">Сначала покажу, как будет выглядеть ваш сайт. Не понравится — ничего не платите.</p>
+<div class="facts"><div><b>1 день</b><span>от заявки до запуска</span></div><div><b>30 дней</b><span>бесплатных правок</span></div><div><b>0 ₽</b><span>за хостинг</span></div></div>
 </div>
-
-<section id="works"><div class="wrap">
-<h2>Примеры работ</h2>
-<p class="sub">Это демо-версии: названия и данные примерные. Нажмите на любой — откроется сайт целиком, его можно полистать с телефона.</p>
-<div class="grid">
-<a class="work" href="demo/barber/" target="_blank"><img src="img/barber.jpg" alt="Сайт барбершопа" loading="lazy"><div><b>Барбершоп</b><p>Услуги с ценами, запись, мастера</p><span class="open">Открыть сайт →</span></div></a>
-<a class="work" href="demo/nails/" target="_blank"><img src="img/nails.jpg" alt="Сайт студии маникюра" loading="lazy"><div><b>Студия маникюра</b><p>Прайс, работы, онлайн-запись</p><span class="open">Открыть сайт →</span></div></a>
-<a class="work" href="demo/hookah/" target="_blank"><img src="img/hookah.jpg" alt="Сайт кальянной" loading="lazy"><div><b>Кальянная</b><p>Атмосфера, меню, бронь стола</p><span class="open">Открыть сайт →</span></div></a>
-<a class="work" href="demo/cafe/" target="_blank"><img src="img/cafe.jpg" alt="Сайт кафе" loading="lazy"><div><b>Кафе</b><p>Меню, банкеты, доставка</p><span class="open">Открыть сайт →</span></div></a>
-<a class="work" href="demo/tattoo/" target="_blank"><img src="img/tattoo.jpg" alt="Сайт тату-студии" loading="lazy"><div><b>Тату-студия</b><p>Стили, эскизы, консультация</p><span class="open">Открыть сайт →</span></div></a>
-<a class="work" href="demo/ceiling/" target="_blank"><img src="img/ceiling.jpg" alt="Сайт натяжных потолков" loading="lazy"><div><b>Натяжные потолки</b><p>Цены за м², замер, гарантия</p><span class="open">Открыть сайт →</span></div></a>
-</div></div></section>
+<div class="menu-card">
+<div class="mc-h"><b>Услуги и цены</b><span class="live">● Принимаю заказы</span></div>
+<a class="row" href="#works"><i>🌐</i><div><b>Сайт для бизнеса</b><small>услуги, цены, фото, запись</small></div><span>7 000 ₽</span></a>
+<a class="row" href="#bot"><i>🤖</i><div><b>Telegram-бот</b><small>запись, бронь, напоминания</small></div><span>от 6 000 ₽</span></a>
+<a class="row best" href="#services"><i>🚀</i><div><b>Сайт + бот <em class="tag">выгодно</em></b><small>всё вместе со скидкой</small></div><span>от 11 000 ₽</span></a>
+<a class="row" href="#services"><i>📍</i><div><b>Карточки на картах</b><small>Яндекс, 2ГИС, Google</small></div><span>от 2 000 ₽</span></a>
+<a class="row" href="#services"><i>🎨</i><div><b>Оформление соцсетей</b><small>ВКонтакте, Telegram-канал</small></div><span>от 2 500 ₽</span></a>
+<a class="row" href="#services"><i>🛠</i><div><b>Поддержка</b><small>правки сайта и бота</small></div><span>от 1 000 ₽/мес</span></a>
+<a class="btn btn-acc mc-btn" href="https://t.me/welltxt" target="_blank" rel="noopener">Заказать в Telegram →</a>
+</div>
+</div>
 
 <section id="services"><div class="wrap">
 <h2>Услуги</h2>
@@ -114,7 +131,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 <div class="card"><div class="ic">🛠</div><b>Поддержка</b><p>Меняю цены, фото и акции на сайте и в боте, когда вам нужно.</p><span class="pr">от 1 000 ₽/мес</span></div>
 </div>
 
-<div class="bot">
+<div class="bot" id="bot">
 <div><span class="kicker">Пример бота</span><h2 style="font-size:clamp(26px,3vw,36px)">Запись без звонков — даже ночью</h2>
 <p class="sub" style="margin-bottom:22px">Клиент выбирает услугу, день и время. Бот присылает вам заявку, а клиенту — напоминание за день до визита.</p>
 <ul class="ticks"><li>Работает 24/7, без выходных</li><li>Меню кнопками — клиенту не нужно ничего писать</li><li>Заявки приходят вам в личные сообщения</li><li>Можно добавить прайс, акции и вопросы-ответы</li></ul>
@@ -132,6 +149,18 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 </div></div>
 </div>
 </div></section>
+
+<section id="works"><div class="wrap">
+<h2>Примеры работ</h2>
+<p class="sub">Это демо-версии: названия и данные примерные. Нажмите на любой — откроется сайт целиком, его можно полистать с телефона.</p>
+<div class="grid">
+<a class="work" href="demo/barber/" target="_blank"><img src="img/barber.jpg" alt="Сайт барбершопа" loading="lazy"><div><b>Барбершоп</b><p>Услуги с ценами, запись, мастера</p><span class="open">Открыть сайт →</span></div></a>
+<a class="work" href="demo/nails/" target="_blank"><img src="img/nails.jpg" alt="Сайт студии маникюра" loading="lazy"><div><b>Студия маникюра</b><p>Прайс, работы, онлайн-запись</p><span class="open">Открыть сайт →</span></div></a>
+<a class="work" href="demo/hookah/" target="_blank"><img src="img/hookah.jpg" alt="Сайт кальянной" loading="lazy"><div><b>Кальянная</b><p>Атмосфера, меню, бронь стола</p><span class="open">Открыть сайт →</span></div></a>
+<a class="work" href="demo/cafe/" target="_blank"><img src="img/cafe.jpg" alt="Сайт кафе" loading="lazy"><div><b>Кафе</b><p>Меню, банкеты, доставка</p><span class="open">Открыть сайт →</span></div></a>
+<a class="work" href="demo/tattoo/" target="_blank"><img src="img/tattoo.jpg" alt="Сайт тату-студии" loading="lazy"><div><b>Тату-студия</b><p>Стили, эскизы, консультация</p><span class="open">Открыть сайт →</span></div></a>
+<a class="work" href="demo/ceiling/" target="_blank"><img src="img/ceiling.jpg" alt="Сайт натяжных потолков" loading="lazy"><div><b>Натяжные потолки</b><p>Цены за м², замер, гарантия</p><span class="open">Открыть сайт →</span></div></a>
+</div></div></section>
 
 <section id="what"><div class="wrap">
 <h2>Что есть на каждом сайте</h2>
