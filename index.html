@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Роберт — сайты для малого бизнеса</title>
+<title>Роберт — сайты и Telegram-боты для малого бизнеса</title>
 <meta name="description" content="Готовый сайт для салона, барбершопа, кафе, кальянной или сервиса — за 1 день. Бронь и заявки сразу в Telegram или WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -56,6 +56,21 @@ summary:after{content:"+";float:right;color:var(--acc);font-size:22px;line-heigh
 details p{color:var(--muted);margin-top:12px}
 .contact{text-align:center;background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:64px 24px}
 .contact .cta{justify-content:center;margin-top:28px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc .card{display:flex;flex-direction:column}.svc .card p{flex:1}
+.svc .pr{margin-top:16px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.svc .hl{border-color:rgba(124,108,255,.5)}.svc .hl2{background:linear-gradient(135deg,#1f1b3d,#16181f);border-color:var(--acc)}
+.bot{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;margin-top:56px;background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:48px}
+.ticks{list-style:none;display:grid;gap:10px}.ticks li{padding-left:30px;position:relative}.ticks li:before{content:"✓";position:absolute;left:0;color:var(--acc2);font-weight:800}
+.phone{background:#0b141c;border:8px solid #22252f;border-radius:36px;overflow:hidden;max-width:340px;width:100%;justify-self:center;box-shadow:0 30px 60px -30px rgba(124,108,255,.5)}
+.ph-top{display:flex;gap:12px;align-items:center;padding:14px 16px;background:#17212b}
+.ph-top .av{width:38px;height:38px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800;font-size:13px}
+.ph-top b{display:block;font-size:15px}.ph-top small{color:#6c7883;font-size:12px}
+.chat{padding:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.45}
+.m{max-width:85%;padding:9px 13px;border-radius:14px}.m.in{background:#182533;border-bottom-left-radius:4px}.m.out{background:#2b5278;align-self:flex-end;border-bottom-right-radius:4px}
+.kb{display:flex;gap:6px;flex-wrap:wrap}.kb span{flex:1;text-align:center;background:rgba(255,255,255,.07);border-radius:9px;padding:7px 6px;font-size:13px;white-space:nowrap}.kb .on{background:var(--acc)}
+@media(max-width:960px){.svc{grid-template-columns:1fr 1fr}.bot{grid-template-columns:1fr;padding:28px}}
+@media(max-width:620px){.svc{grid-template-columns:1fr}}
 footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 @media(max-width:960px){.grid{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.price{grid-template-columns:1fr;padding:32px}.steps{grid-template-columns:1fr}.menu{display:none}}
 @media(max-width:620px){.grid,.feat{grid-template-columns:1fr}.hero{padding:70px 0 60px}section{padding:64px 0}.facts{gap:28px}}
@@ -63,14 +78,14 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="#">Роберт<span>.</span> сайты</a>
-<nav class="menu"><a href="#works">Работы</a><a href="#what">Что внутри</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></nav>
+<nav class="menu"><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></nav>
 <a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать</a></div></header>
 
 <main>
 <div class="wrap hero">
-<span class="kicker">Сайты для малого бизнеса</span>
+<span class="kicker">Сайты и боты для малого бизнеса</span>
 <h1>Сайт, который приводит клиентов, — <em>за один день</em></h1>
-<p class="lead">Делаю сайты для салонов, барбершопов, кафе, кальянных и сервисов. Красиво, быстро, удобно с телефона. Заявки и бронь приходят вам сразу в Telegram или WhatsApp.</p>
+<p class="lead">Делаю сайты и Telegram-боты для салонов, барбершопов, кафе, кальянных и сервисов. Красиво, быстро, удобно с телефона. Заявки и бронь приходят вам сразу в Telegram или WhatsApp.</p>
 <div class="cta"><a class="btn btn-acc" href="#works">Посмотреть работы</a><a class="btn btn-ghost" href="https://t.me/welltxt" target="_blank" rel="noopener">Обсудить сайт</a></div>
 <div class="facts"><div><b>1 день</b><span>от заявки до запуска</span></div><div><b>7 000 ₽</b><span>сайт под ключ</span></div><div><b>30 дней</b><span>бесплатных правок</span></div></div>
 </div>
@@ -86,6 +101,37 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 <a class="work" href="demo/tattoo/" target="_blank"><img src="img/tattoo.jpg" alt="Сайт тату-студии" loading="lazy"><div><b>Тату-студия</b><p>Стили, эскизы, консультация</p><span class="open">Открыть сайт →</span></div></a>
 <a class="work" href="demo/ceiling/" target="_blank"><img src="img/ceiling.jpg" alt="Сайт натяжных потолков" loading="lazy"><div><b>Натяжные потолки</b><p>Цены за м², замер, гарантия</p><span class="open">Открыть сайт →</span></div></a>
 </div></div></section>
+
+<section id="services"><div class="wrap">
+<h2>Услуги</h2>
+<p class="sub">Не только сайты. Всё, что помогает получать клиентов из интернета, — в одном месте.</p>
+<div class="svc">
+<div class="card hl"><div class="ic">🌐</div><b>Сайт для бизнеса</b><p>Услуги, цены, фото, отзывы, запись. Удобно с телефона, запуск за 1 день.</p><span class="pr">7 000 ₽</span></div>
+<div class="card"><div class="ic">🤖</div><b>Telegram-бот</b><p>Запись или бронь в пару нажатий, напоминания клиентам, заявки сразу вам в чат.</p><span class="pr">от 6 000 ₽</span></div>
+<div class="card hl2"><div class="ic">🚀</div><b>Сайт + бот</b><p>Клиент приходит с сайта и записывается через бота. Выгоднее, чем по отдельности.</p><span class="pr">от 11 000 ₽</span></div>
+<div class="card"><div class="ic">📍</div><b>Карточки на картах</b><p>Оформлю вас на Яндекс Картах, в 2ГИС и Google: фото, услуги, часы, ссылки.</p><span class="pr">от 2 000 ₽</span></div>
+<div class="card"><div class="ic">🎨</div><b>Оформление соцсетей</b><p>Обложка, аватар и описание для группы ВКонтакте или Telegram-канала.</p><span class="pr">от 2 500 ₽</span></div>
+<div class="card"><div class="ic">🛠</div><b>Поддержка</b><p>Меняю цены, фото и акции на сайте и в боте, когда вам нужно.</p><span class="pr">от 1 000 ₽/мес</span></div>
+</div>
+
+<div class="bot">
+<div><span class="kicker">Пример бота</span><h2 style="font-size:clamp(26px,3vw,36px)">Запись без звонков — даже ночью</h2>
+<p class="sub" style="margin-bottom:22px">Клиент выбирает услугу, день и время. Бот присылает вам заявку, а клиенту — напоминание за день до визита.</p>
+<ul class="ticks"><li>Работает 24/7, без выходных</li><li>Меню кнопками — клиенту не нужно ничего писать</li><li>Заявки приходят вам в личные сообщения</li><li>Можно добавить прайс, акции и вопросы-ответы</li></ul>
+<a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener" style="margin-top:26px">Хочу бота</a></div>
+<div class="phone"><div class="ph-top"><span class="av">БК</span><div><b>Барбершоп · запись</b><small>бот</small></div></div>
+<div class="chat">
+<div class="m in">Здравствуйте! 👋 Я помогу записаться. Что вас интересует?</div>
+<div class="kb"><span>✂️ Стрижка</span><span>🧔 Борода</span><span>💈 Комплекс</span></div>
+<div class="m out">✂️ Стрижка</div>
+<div class="m in">Выберите день:</div>
+<div class="kb"><span>Сегодня</span><span class="on">Завтра</span><span>Пт</span></div>
+<div class="m in">Свободное время завтра:</div>
+<div class="kb"><span>12:00</span><span>15:30</span><span class="on">18:00</span></div>
+<div class="m in">Готово ✅ Вы записаны на <b>завтра, 18:00</b>. Напомню за день до визита!</div>
+</div></div>
+</div>
+</div></section>
 
 <section id="what"><div class="wrap">
 <h2>Что есть на каждом сайте</h2>
@@ -134,6 +180,6 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 <div class="cta"><a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать в Telegram</a></div>
 </div></div></section>
 </main>
-<footer>© 2026 · Роберт · сайты для малого бизнеса</footer>
+<footer>© 2026 · Роберт · сайты и Telegram-боты для малого бизнеса</footer>
 </body>
 </html>
