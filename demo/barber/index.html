@@ -1,135 +1,155 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Борода и Ко — барбершоп в Туймазах</title>
-<meta name="description" content="Борода и Ко: Мужские стрижки, бороды и уход. Без очередей, по записи, с вниманием к деталям. Туймазы, ул. Ленина, 1. Тел. +7 (900) 000-00-00">
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Борода и Ко — барбершоп</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f0f10;--surf:#18181b;--text:#f4f1ea;--muted:#a8a29e;--acc:#c8a165;--acc2:#8b5e34;--fd:'Oswald',serif;--fb:'Inter',system-ui,sans-serif;--line:rgba(255,255,255,.08)}
+:root{--bg:#121110;--bg2:#1a1816;--gold:#c9a35b;--cream:#efe6d6;--muted:#9b9184;--line:#2d2925}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}img{max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3,.logo{font-family:var(--fd);line-height:1.15}
-h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
-.kicker{color:var(--acc);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:12px;display:block}
-.lead{color:var(--muted);max-width:620px;font-size:18px}
-.ic{width:20px;height:20px;flex:none}.st{width:18px;height:18px;fill:#fbbf24;stroke:#fbbf24}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:16px;transition:.25s;cursor:pointer;border:0;font-family:var(--fb)}
-.btn-acc{background:var(--acc);color:#fff;box-shadow:0 10px 30px -10px var(--acc)}.btn-acc:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.12)}
-header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
-header.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;color:#fff}header.solid .logo{color:var(--text)}
-.mark{width:42px;height:42px;border-radius:12px;background:var(--acc);display:grid;place-items:center;color:#fff;font-size:16px;letter-spacing:.02em}
-.menu{display:flex;gap:30px;font-weight:500;color:rgba(255,255,255,.85)}header.solid .menu{color:var(--muted)}.menu a:hover{color:var(--acc)}
-.hphone{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff}header.solid .hphone{color:var(--text)}
-.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.25) 100%),url(https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=2000&q=80) center/cover;color:#fff;padding:120px 0 80px}
-.hero h1{font-size:clamp(40px,6.2vw,78px);max-width:820px;margin:18px 0 22px;font-weight:700}
-.hero p{font-size:20px;max-width:600px;color:rgba(255,255,255,.86);margin-bottom:34px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
-.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);padding:9px 16px;border-radius:999px;font-size:15px}.badge span{opacity:.85}
-.facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:54px;color:rgba(255,255,255,.9)}.facts div{display:flex;gap:10px;align-items:center;font-weight:500}
+body{background:var(--bg);color:var(--cream);font:16px/1.65 Inter,sans-serif}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+.top{position:absolute;inset:0 0 auto;z-index:5}
+.top .w{display:flex;justify-content:space-between;align-items:center;height:84px}
+.brand{font:700 22px Oswald;letter-spacing:.12em;text-transform:uppercase}.brand b{color:var(--gold)}
+.top nav{display:flex;gap:30px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.top nav a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:16px 30px;font:600 14px Inter;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--gold);transition:.25s;cursor:pointer}
+.btn.f{background:var(--gold);color:#121110}.btn.f:hover{background:transparent;color:var(--gold)}.btn:not(.f):hover{background:var(--gold);color:#121110}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(100vh,920px)}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:120px 60px 60px max(28px,calc((100vw - 1200px)/2 + 28px))}
+.est{color:var(--gold);font:500 italic 20px 'Playfair Display';margin-bottom:18px}
+h1{font:700 clamp(54px,7vw,104px)/.92 Oswald;text-transform:uppercase;letter-spacing:-.01em}
+h1 span{color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.hero-l p{color:var(--muted);max-width:430px;margin:26px 0 36px;font-size:17px}
+.hero-l .row{display:flex;gap:14px;flex-wrap:wrap}
+.hero-r{background:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=80) center/cover;position:relative}
+.hero-r:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 30%)}
+.stamp{position:absolute;right:40px;bottom:40px;z-index:2;width:150px;height:150px;border-radius:50%;background:var(--gold);color:#121110;display:grid;place-items:center;text-align:center;font:700 15px/1.2 Oswald;text-transform:uppercase;transform:rotate(-12deg)}
+.stamp b{display:block;font-size:40px}
+.tape{background:var(--gold);color:#121110;overflow:hidden;white-space:nowrap;padding:14px 0;font:700 18px Oswald;text-transform:uppercase;letter-spacing:.1em}
+.tape div{display:inline-block;animation:run 30s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
 section{padding:110px 0}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
-.card{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:30px;transition:.3s}.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(0,0,0,.35);border-color:var(--acc)}
-.svc-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.svc h3{font-size:21px}
-.price{color:var(--acc);font-weight:700;white-space:nowrap;font-family:var(--fb)}.svc p{color:var(--muted);font-size:15px}
-.note{color:var(--muted);font-size:14px;margin-top:24px}
-.alt{background:var(--surf)}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:50px}
-.adv-ic{width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);display:grid;place-items:center;margin-bottom:18px}
-.adv h3{font-size:20px;margin-bottom:8px}.adv p{color:var(--muted);font-size:15px}
-.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:16px;margin-top:50px}
-.g{border-radius:20px;background-size:cover;background-position:center;transition:.5s}.g:hover{transform:scale(1.02)}.g0{grid-row:span 2}.g3{grid-column:span 2}
-.proof{padding:70px 0;background:var(--acc);color:#fff}.proof-in{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
-.proof .big{font-family:var(--fd);font-size:110px;font-weight:700;line-height:1}.proof p{font-size:20px;margin:8px 0}.proof .st{fill:#fff;stroke:#fff}.lnk{font-weight:700;border-bottom:2px solid}
-.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;margin-top:50px;align-items:stretch}
-.cinfo{display:flex;flex-direction:column;gap:22px}.row{display:flex;gap:14px}.row .ic{color:var(--acc);margin-top:4px}.row b{display:block;font-size:14px;color:var(--muted);font-weight:500}
-.cphone{font-size:28px;font-weight:700;font-family:var(--fd)}
-table{border-collapse:collapse;width:100%;max-width:340px}td{padding:4px 18px 4px 0;white-space:nowrap;border-bottom:1px dashed var(--line)}td:last-child{text-align:right;font-weight:600}
-.socs{display:flex;flex-wrap:wrap;gap:10px}.soc{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:15px;transition:.2s}.soc:hover{border-color:var(--acc);color:var(--acc)}
-.map{border-radius:22px;overflow:hidden;min-height:420px;border:1px solid var(--line)}.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
-.form{background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:44px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px;margin-top:40px;align-items:end}
-.form label{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
-.form input{width:100%;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:inherit}.form input:focus{outline:none;border-color:var(--acc)}
-.faqs{max-width:820px;margin-top:40px}.faq{border-bottom:1px solid var(--line);padding:22px 0}.faq summary{cursor:pointer;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between}.faq summary::after{content:'+';color:var(--acc);font-size:26px;line-height:1}.faq[open] summary::after{content:'–'}.faq p{color:var(--muted);margin-top:10px}
-footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px var(--acc);animation:pulse 2.4s infinite}.fab .ic{width:26px;height:26px}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}70%{box-shadow:0 0 0 18px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.shot .hero{min-height:900px}.shot .fab{animation:none}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
-@media(max-width:960px){.menu{display:none}.grid3{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
-@media(max-width:620px){section{padding:76px 0}.grid3,.grid4{grid-template-columns:1fr}.hphone span{display:none}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.g0{grid-row:auto;grid-column:span 2}.g3{grid-column:span 2}.proof .big{font-size:80px}.form{padding:26px}}
-</style></head>
+.h2{font:700 clamp(38px,5vw,64px)/1 Oswald;text-transform:uppercase;margin-bottom:12px}
+.lead{color:var(--muted);max-width:560px;margin-bottom:56px}
+.kick{color:var(--gold);font:500 italic 19px 'Playfair Display';display:block;margin-bottom:10px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:0 70px}
+.it{padding:22px 0;border-bottom:1px solid var(--line)}
+.it .t{display:flex;align-items:baseline;gap:12px;font:700 21px Oswald;text-transform:uppercase}
+.it .t i{flex:1;border-bottom:2px dotted #4a433b;transform:translateY(-5px)}
+.it .t b{color:var(--gold)}.it p{color:var(--muted);font-size:14px;margin-top:4px}
+.it .hot{font:600 11px Inter;background:var(--gold);color:#121110;padding:3px 8px;letter-spacing:.08em;margin-left:4px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.m{position:relative;overflow:hidden;background:var(--bg2)}
+.m img{aspect-ratio:3/4;object-fit:cover;width:100%;filter:grayscale(.6) contrast(1.05);transition:.5s}.m:hover img{filter:none;transform:scale(1.04)}
+.m div{position:absolute;inset:auto 0 0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.m b{font:700 24px Oswald;text-transform:uppercase;display:block}.m span{color:var(--gold);font-size:14px}
+.why{background:var(--bg2)}
+.why .g{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.why .c{background:var(--bg2);padding:40px 30px}
+.why .n{font:700 54px Oswald;color:var(--gold);line-height:1}.why .c b{display:block;font:700 19px Oswald;text-transform:uppercase;margin:12px 0 8px}.why .c p{color:var(--muted);font-size:15px}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.gal img{width:100%;height:100%;object-fit:cover}.gal img:first-child{grid-row:span 2}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rv{border:1px solid var(--line);padding:34px}.rv q{font:500 italic 19px/1.5 'Playfair Display';display:block;margin-bottom:20px;quotes:none}
+.rv b{font:600 14px Inter;letter-spacing:.06em;text-transform:uppercase}.rv span{color:var(--gold)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+form{background:var(--bg2);border:1px solid var(--line);padding:40px;display:grid;gap:16px}
+label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:grid;gap:8px}
+input,select{background:#0e0d0c;border:1px solid var(--line);color:var(--cream);padding:15px;font:16px Inter;outline:none}input:focus,select:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info{display:grid;gap:26px}.info div{border-left:2px solid var(--gold);padding-left:20px}.info b{display:block;font:700 18px Oswald;text-transform:uppercase}.info span{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}footer .w{display:flex;justify-content:space-between}
+.ok{display:none;color:var(--gold);font-weight:600}
+.demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:rgba(14,15,19,.92);color:#fff;font:600 13px/1 system-ui,sans-serif;padding:11px 18px;border-radius:99px;border:1px solid #7c6cff;white-space:nowrap}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-r{min-height:60vh}.hero-l{padding:120px 28px 50px}.top nav{display:none}.price,.book{grid-template-columns:1fr}.team,.revs{grid-template-columns:1fr}.why .g{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}.gal img:first-child{grid-column:span 2;grid-row:auto}section{padding:76px 0}}
+</style>
+</head>
 <body>
-<header id="hdr"><div class="wrap nav">
-<a href="#top" class="logo"><span class="mark">БИ</span>Борода и Ко</a>
-<nav class="menu"><a href="#services">Услуги</a><a href="#why">О нас</a><a href="#gallery">Фото</a><a href="#contacts">Контакты</a></nav>
-<a class="hphone" href="tel:+79000000000"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>+7 (900) 000-00-00</span></a>
-</div></header>
+<header class="top"><div class="w"><a class="brand" href="#">Борода <b>&amp;</b> Ко</a>
+<nav><a href="#price">Прайс</a><a href="#team">Мастера</a><a href="#gal">Работы</a><a href="#book">Запись</a></nav>
+<a class="btn" href="#book">Записаться</a></div></header>
 
-<section class="hero" id="top"><div class="wrap">
-<a class="badge" href="#" target="_blank" rel="noopener"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>4.9</b><span>· 128 отзывов на Яндекс Картах</span></a>
-<h1>Стрижка, после которой хочется смотреть в зеркало</h1>
-<p>Борода и Ко — барбершоп в Туймазах. Мужские стрижки, бороды и уход. Без очередей, по записи, с вниманием к деталям.</p>
-<div class="cta"><a class="btn btn-acc" href="#book">Записаться на стрижку</a><a class="btn btn-ghost" href="tel:+79000000000"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Позвонить</a></div>
-<div class="facts"><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>ул. Ленина, 1</div><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>10:00–21:00</div></div>
-</div></section>
+<div class="hero">
+<div class="hero-l">
+<span class="est">Мужская парикмахерская · с 2019 года</span>
+<h1>Стрижка<br><span>без</span><br>компромиссов</h1>
+<p>Классические и современные мужские стрижки, оформление бороды и королевское бритьё опасной бритвой. Без очередей — только по записи.</p>
+<div class="row"><a class="btn f" href="#book">Записаться онлайн</a><a class="btn" href="#price">Смотреть прайс</a></div>
+</div>
+<div class="hero-r"><div class="stamp"><div><b>4.9</b>рейтинг<br>на картах</div></div></div>
+</div>
 
-<section id="services"><div class="wrap">
-<span class="kicker">Услуги и цены</span><h2>Что мы делаем</h2><p class="lead">Основные услуги и ориентировочные цены. Точную стоимость подскажем по телефону или в мессенджере.</p>
-<div class="grid3"><div class="card svc reveal"><div class="svc-top"><h3>Мужская стрижка</h3><span class="price">от 1 000 ₽</span></div><p>Консультация, мытьё головы, укладка</p></div><div class="card svc reveal"><div class="svc-top"><h3>Стрижка + борода</h3><span class="price">от 1 600 ₽</span></div><p>Комплекс: стрижка и моделирование бороды</p></div><div class="card svc reveal"><div class="svc-top"><h3>Моделирование бороды</h3><span class="price">от 700 ₽</span></div><p>Форма, контур, горячее полотенце</p></div><div class="card svc reveal"><div class="svc-top"><h3>Детская стрижка</h3><span class="price">от 800 ₽</span></div><p>Для мальчиков до 12 лет</p></div><div class="card svc reveal"><div class="svc-top"><h3>Камуфляж седины</h3><span class="price">от 800 ₽</span></div><p>Естественный результат за 15 минут</p></div><div class="card svc reveal"><div class="svc-top"><h3>Королевское бритьё</h3><span class="price">от 1 200 ₽</span></div><p>Опасная бритва и горячие полотенца</p></div></div>
-</div></section>
+<div class="tape"><div>Стрижка ✦ Борода ✦ Королевское бритьё ✦ Камуфляж седины ✦ Отец + сын ✦ Стрижка ✦ Борода ✦ Королевское бритьё ✦ Камуфляж седины ✦ Отец + сын ✦&nbsp;</div></div>
 
-<section class="alt" id="why"><div class="wrap">
-<span class="kicker">Почему мы</span><h2>Нам доверяют в Туймазах</h2><p class="lead">Работаем для людей, которые ценят качество, время и честное отношение.</p>
-<div class="grid4"><div class="adv reveal"><div class="adv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Мастера с опытом</h3><p>Каждый барбер прошёл обучение и знает современные формы.</p></div><div class="adv reveal"><div class="adv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Точно ко времени</h3><p>Работаем по записи — вы не ждёте в очереди.</p></div><div class="adv reveal"><div class="adv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Атмосфера</h3><p>Хорошая музыка, кофе и разговоры по делу.</p></div><div class="adv reveal"><div class="adv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Премиум-косметика</h3><p>Используем профессиональные средства для укладки.</p></div></div>
-</div></section>
+<section id="price"><div class="w">
+<span class="kick">Честные цены</span><div class="h2">Прайс</div>
+<p class="lead">Цена фиксированная — не меняется в кресле. В каждую услугу входят мытьё головы, укладка и горячее полотенце.</p>
+<div class="price">
+<div class="it"><div class="t">Мужская стрижка<i></i><b>900 ₽</b></div><p>Консультация, стрижка машинкой и ножницами, мытьё, укладка · 50 мин</p></div>
+<div class="it"><div class="t">Стрижка + борода <em class="hot">хит</em><i></i><b>1 400 ₽</b></div><p>Полный образ: стрижка, моделирование бороды, горячее полотенце · 80 мин</p></div>
+<div class="it"><div class="t">Оформление бороды<i></i><b>600 ₽</b></div><p>Форма, контуры, уход маслом · 30 мин</p></div>
+<div class="it"><div class="t">Королевское бритьё<i></i><b>800 ₽</b></div><p>Опасная бритва, распаривание, уход после · 40 мин</p></div>
+<div class="it"><div class="t">Детская стрижка<i></i><b>650 ₽</b></div><p>Для мальчиков до 12 лет · 30 мин</p></div>
+<div class="it"><div class="t">Отец + сын<i></i><b>1 400 ₽</b></div><p>Две стрижки в одно время, в соседних креслах</p></div>
+<div class="it"><div class="t">Камуфляж седины<i></i><b>700 ₽</b></div><p>Натуральный оттенок, без эффекта краски · 30 мин</p></div>
+<div class="it"><div class="t">Стрижка под машинку<i></i><b>500 ₽</b></div><p>Одна насадка, окантовка · 20 мин</p></div>
+</div></div></section>
 
-<section class="proof"><div class="wrap proof-in reveal"><div class="big">4.9</div><div><div class="stars"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><p>Средняя оценка по <b>128</b> отзывам клиентов на Яндекс Картах</p><a href="#" target="_blank" rel="noopener" class="lnk">Читать отзывы →</a></div></div></section>
+<section class="why"><div class="w">
+<div class="g">
+<div class="c"><div class="n">01</div><b>Только запись</b><p>Приходите ко времени — никаких очередей и ожидания.</p></div>
+<div class="c"><div class="n">02</div><b>Стерильно</b><p>Инструменты проходят обработку и сухожар после каждого клиента.</p></div>
+<div class="c"><div class="n">03</div><b>Кофе и бар</b><p>Пока ждёте — кофе, чай или лимонад за счёт заведения.</p></div>
+<div class="c"><div class="n">04</div><b>Гарантия</b><p>Не понравилась стрижка — исправим бесплатно в течение 7 дней.</p></div>
+</div></div></section>
 
-<section id="gallery"><div class="wrap">
-<span class="kicker">Атмосфера</span><h2>Загляните к нам</h2>
-<div class="gallery"><div class="g g0" style="background-image:url(https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=900&q=80)"></div><div class="g g1" style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80)"></div><div class="g g2" style="background-image:url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80)"></div><div class="g g3" style="background-image:url(https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=900&q=80)"></div></div>
-</div></section>
+<section id="team"><div class="w">
+<span class="kick">Команда</span><div class="h2">Наши мастера</div>
+<p class="lead">У каждого — свой стиль. Выберите мастера при записи или доверьтесь нам.</p>
+<div class="team">
+<div class="m"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"><div><b>Артём</b><span>Топ-барбер · стаж 8 лет</span></div></div>
+<div class="m"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"><div><b>Руслан</b><span>Бороды и бритьё · 5 лет</span></div></div>
+<div class="m"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"><div><b>Данил</b><span>Фейды и текстура · 4 года</span></div></div>
+</div></div></section>
 
-<section class="alt" id="book"><div class="wrap">
-<span class="kicker">Запись</span><h2>Записаться на стрижку</h2><p class="lead">Оставьте имя и телефон — мы свяжемся с вами и подберём удобное время.</p>
-<form class="form" onsubmit="return send(event)">
-<div><label>Ваше имя</label><input name="n" required placeholder="Иван"></div>
-<div><label>Телефон</label><input name="p" required type="tel" placeholder="+7 (___) ___-__-__"></div>
-<button class="btn btn-acc" type="submit">Отправить заявку</button>
+<section id="gal" style="padding-top:0"><div class="w">
+<span class="kick">Портфолио</span><div class="h2" style="margin-bottom:40px">Наши работы</div>
+<div class="gal">
+<img src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy">
+<img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy">
+<img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy">
+<img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy">
+</div></div></section>
+
+<section style="padding-top:0"><div class="w">
+<span class="kick">Отзывы</span><div class="h2" style="margin-bottom:40px">Говорят клиенты</div>
+<div class="revs">
+<div class="rv"><q>«Хожу второй год, к Артёму. Ни разу не ушёл недовольным, всегда вовремя и без суеты.»</q><b>Ильдар</b> <span>★★★★★</span></div>
+<div class="rv"><q>«Привёл сына — теперь ходим вместе, в соседних креслах. Отличная атмосфера.»</q><b>Сергей</b> <span>★★★★★</span></div>
+<div class="rv"><q>«Королевское бритьё — это отдельный кайф. Кожа как после спа.»</q><b>Тимур</b> <span>★★★★★</span></div>
+</div></div></section>
+
+<section id="book" style="padding-top:0"><div class="w book">
+<div><span class="kick">Запись</span><div class="h2">Записаться<br>за минуту</div>
+<p class="lead" style="margin-bottom:40px">Оставьте заявку — администратор подтвердит время в Telegram или WhatsApp в течение 10 минут.</p>
+<div class="info">
+<div><b>Адрес</b><span>ул. Центральная, 12 · вход со двора</span></div>
+<div><b>Часы работы</b><span>Ежедневно 10:00 — 21:00</span></div>
+<div><b>Телефон</b><span>+7 (900) 000-00-00</span></div>
+</div></div>
+<form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+<label>Ваше имя<input required placeholder="Как к вам обращаться"></label>
+<label>Телефон<input required type="tel" placeholder="+7"></label>
+<label>Услуга<select><option>Мужская стрижка — 900 ₽</option><option>Стрижка + борода — 1 400 ₽</option><option>Оформление бороды — 600 ₽</option><option>Королевское бритьё — 800 ₽</option><option>Отец + сын — 1 400 ₽</option></select></label>
+<div class="two"><label>Мастер<select><option>Любой</option><option>Артём</option><option>Руслан</option><option>Данил</option></select></label><label>Дата<input type="date"></label></div>
+<button class="btn f" type="submit">Отправить заявку</button>
+<p class="ok">✓ Заявка отправлена! Мы свяжемся с вами (это демо — на реальном сайте заявка придёт владельцу в Telegram).</p>
 </form>
 </div></section>
-
-<section id="contacts"><div class="wrap">
-<span class="kicker">Контакты</span><h2>Как нас найти</h2>
-<div class="contact">
-<div class="cinfo">
-<div class="row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><b>Телефон</b><a class="cphone" href="tel:+79000000000">+7 (900) 000-00-00</a></div></div>
-<div class="row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Адрес</b>Туймазы, ул. Ленина, 1</div></div>
-<div class="row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>Время работы</b><table><tr><td>Пн–Вс</td><td>10:00–21:00</td></tr></table></div></div>
-
-</div>
-<div class="map"><iframe src="https://yandex.ru/map-widget/v1/?text=Туймазы,%20ул.%20Ленина,%201&z=16" loading="lazy" title="Карта"></iframe></div>
-</div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-<span class="kicker">Вопросы</span><h2>Частые вопросы</h2>
-<div class="faqs"><details class="faq reveal"><summary>Нужно ли записываться заранее?</summary><p>Лучше записаться — так мы гарантируем удобное время. Если есть свободное окно, примем и без записи.</p></details><details class="faq reveal"><summary>Сколько длится стрижка?</summary><p>Обычно 45–60 минут вместе с мытьём и укладкой.</p></details><details class="faq reveal"><summary>Можно прийти с ребёнком?</summary><p>Да, стрижём детей от 4 лет.</p></details></div>
-</div></section>
-
-<footer><div class="wrap foot"><span>© 2026 Борода и Ко · Барбершоп в Туймазах</span><span>Туймазы, ул. Ленина, 1 · +7 (900) 000-00-00</span></div></footer>
-<a class="fab" href="tel:+79000000000" target="_blank" rel="noopener" aria-label="Написать"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-<script>
-const h=document.getElementById('hdr');addEventListener('scroll',()=>h.classList.toggle('solid',scrollY>40));
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-if(location.hash==='#shot'){document.documentElement.classList.add('shot');document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}else{document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
-function send(ev){ev.preventDefault();const f=ev.target,t='Здравствуйте! Меня зовут '+f.n.value+', телефон '+f.p.value+'. Хочу записаться.';
-const wa='';if(wa){open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank')}else{location.href='tel:+79000000000'}
-f.reset();alert('Спасибо! Мы скоро с вами свяжемся.');return false}
-</script>
-<a href="../../" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:rgba(14,15,19,.92);color:#fff;font:600 13px/1 system-ui,sans-serif;padding:11px 18px;border-radius:99px;border:1px solid #7c6cff;text-decoration:none;white-space:nowrap">Демо-сайт · ← Все работы</a></body></html>
+<footer><div class="w"><span>© Борода &amp; Ко</span><span>Барбершоп · ежедневно 10:00–21:00</span></div></footer>
+<a class="demo" href="../../">Демо-сайт · ← Все работы</a>
+</body>
+</html>

@@ -1,135 +1,142 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Black Ink — тату-студия в Елабуге</title>
-<meta name="description" content="Black Ink: Авторские эскизы, перекрытие старых тату и пирсинг. Стерильно, аккуратно и с вниманием к каждой линии. Елабуга, ул. Ленина, 1. Тел. +7 (900) 000-00-00">
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Black Ink — тату-студия</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0d0f;--surf:#17171a;--text:#f2efe9;--muted:#a1a1aa;--acc:#c0392b;--acc2:#7f1d1d;--fd:'Oswald',serif;--fb:'Inter',system-ui,sans-serif;--line:rgba(255,255,255,.08)}
+:root{--p:#efede8;--k:#0d0d0d;--r:#e10600;--g:#8a8780}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}img{max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3,.logo{font-family:var(--fd);line-height:1.15}
-h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
-.kicker{color:var(--acc);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:12px;display:block}
-.lead{color:var(--muted);max-width:620px;font-size:18px}
-.ic{width:20px;height:20px;flex:none}.st{width:18px;height:18px;fill:#fbbf24;stroke:#fbbf24}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:16px;transition:.25s;cursor:pointer;border:0;font-family:var(--fb)}
-.btn-acc{background:var(--acc);color:#fff;box-shadow:0 10px 30px -10px var(--acc)}.btn-acc:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.12)}
-header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
-header.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;color:#fff}header.solid .logo{color:var(--text)}
-.mark{width:42px;height:42px;border-radius:12px;background:var(--acc);display:grid;place-items:center;color:#fff;font-size:16px;letter-spacing:.02em}
-.menu{display:flex;gap:30px;font-weight:500;color:rgba(255,255,255,.85)}header.solid .menu{color:var(--muted)}.menu a:hover{color:var(--acc)}
-.hphone{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff}header.solid .hphone{color:var(--text)}
-.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.25) 100%),url(https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=2000&q=80) center/cover;color:#fff;padding:120px 0 80px}
-.hero h1{font-size:clamp(40px,6.2vw,78px);max-width:820px;margin:18px 0 22px;font-weight:700}
-.hero p{font-size:20px;max-width:600px;color:rgba(255,255,255,.86);margin-bottom:34px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
-.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);padding:9px 16px;border-radius:999px;font-size:15px}.badge span{opacity:.85}
-.facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:54px;color:rgba(255,255,255,.9)}.facts div{display:flex;gap:10px;align-items:center;font-weight:500}
-section{padding:110px 0}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
-.card{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:30px;transition:.3s}.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(0,0,0,.35);border-color:var(--acc)}
-.svc-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.svc h3{font-size:21px}
-.price{color:var(--acc);font-weight:700;white-space:nowrap;font-family:var(--fb)}.svc p{color:var(--muted);font-size:15px}
-.note{color:var(--muted);font-size:14px;margin-top:24px}
-.alt{background:var(--surf)}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:50px}
-.adv-ic{width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);display:grid;place-items:center;margin-bottom:18px}
-.adv h3{font-size:20px;margin-bottom:8px}.adv p{color:var(--muted);font-size:15px}
-.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:16px;margin-top:50px}
-.g{border-radius:20px;background-size:cover;background-position:center;transition:.5s}.g:hover{transform:scale(1.02)}.g0{grid-row:span 2}.g3{grid-column:span 2}
-.proof{padding:70px 0;background:var(--acc);color:#fff}.proof-in{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
-.proof .big{font-family:var(--fd);font-size:110px;font-weight:700;line-height:1}.proof p{font-size:20px;margin:8px 0}.proof .st{fill:#fff;stroke:#fff}.lnk{font-weight:700;border-bottom:2px solid}
-.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;margin-top:50px;align-items:stretch}
-.cinfo{display:flex;flex-direction:column;gap:22px}.row{display:flex;gap:14px}.row .ic{color:var(--acc);margin-top:4px}.row b{display:block;font-size:14px;color:var(--muted);font-weight:500}
-.cphone{font-size:28px;font-weight:700;font-family:var(--fd)}
-table{border-collapse:collapse;width:100%;max-width:340px}td{padding:4px 18px 4px 0;white-space:nowrap;border-bottom:1px dashed var(--line)}td:last-child{text-align:right;font-weight:600}
-.socs{display:flex;flex-wrap:wrap;gap:10px}.soc{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:15px;transition:.2s}.soc:hover{border-color:var(--acc);color:var(--acc)}
-.map{border-radius:22px;overflow:hidden;min-height:420px;border:1px solid var(--line)}.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
-.form{background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:44px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px;margin-top:40px;align-items:end}
-.form label{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
-.form input{width:100%;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:inherit}.form input:focus{outline:none;border-color:var(--acc)}
-.faqs{max-width:820px;margin-top:40px}.faq{border-bottom:1px solid var(--line);padding:22px 0}.faq summary{cursor:pointer;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between}.faq summary::after{content:'+';color:var(--acc);font-size:26px;line-height:1}.faq[open] summary::after{content:'–'}.faq p{color:var(--muted);margin-top:10px}
-footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px var(--acc);animation:pulse 2.4s infinite}.fab .ic{width:26px;height:26px}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}70%{box-shadow:0 0 0 18px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.shot .hero{min-height:900px}.shot .fab{animation:none}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
-@media(max-width:960px){.menu{display:none}.grid3{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
-@media(max-width:620px){section{padding:76px 0}.grid3,.grid4{grid-template-columns:1fr}.hphone span{display:none}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.g0{grid-row:auto;grid-column:span 2}.g3{grid-column:span 2}.proof .big{font-size:80px}.form{padding:26px}}
-</style></head>
+body{background:var(--p);color:var(--k);font:17px/1.6 Rubik,sans-serif}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.mono{font:500 13px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+header{border-bottom:2px solid var(--k)}
+header .w{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font:24px 'Dela Gothic One';letter-spacing:-.02em}.logo b{color:var(--r)}
+nav{display:flex;gap:0}nav a{padding:0 22px;border-left:2px solid var(--k);line-height:72px}nav a:hover{background:var(--k);color:var(--p)}
+.btn{display:inline-block;padding:18px 30px;font:700 15px Rubik;text-transform:uppercase;letter-spacing:.04em;border:2px solid var(--k);cursor:pointer;transition:.15s;background:none;color:var(--k)}
+.btn.r{background:var(--r);border-color:var(--r);color:#fff}.btn:hover{transform:translate(-4px,-4px);box-shadow:4px 4px 0 var(--k)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-bottom:2px solid var(--k)}
+.hl{padding:60px 40px 50px 0;border-right:2px solid var(--k)}
+h1{font:clamp(46px,6.2vw,92px)/.9 'Dela Gothic One';letter-spacing:-.04em;text-transform:uppercase;margin:22px 0 30px}
+h1 span{color:var(--r)}
+.hl p{max-width:500px;margin-bottom:34px;font-size:19px}
+.hr{position:relative;background:url(https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=1000&q=80) center/cover;filter:grayscale(1) contrast(1.1);min-height:560px}
+.hr .tag{position:absolute;top:24px;right:24px;background:var(--r);color:#fff;padding:10px 14px;filter:none}
+.ticker{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--k)}
+.ticker div{padding:26px 24px;border-right:2px solid var(--k)}.ticker div:last-child{border:0}
+.ticker b{display:block;font:40px 'Dela Gothic One'}.ticker span{color:var(--g)}
+section{padding:100px 0;border-bottom:2px solid var(--k)}
+.h2{font:clamp(44px,6.5vw,92px)/.9 'Dela Gothic One';text-transform:uppercase;letter-spacing:-.03em;margin:14px 0 46px}
+.h2 span{color:var(--r)}
+.styles{border-top:2px solid var(--k)}
+.sr{display:grid;grid-template-columns:80px 1fr 1fr 160px;align-items:center;gap:20px;padding:26px 0;border-bottom:2px solid var(--k);position:relative;transition:.2s}
+.sr:hover{background:var(--k);color:var(--p);padding-left:20px}
+.sr b{font:clamp(26px,3.4vw,44px) 'Dela Gothic One';text-transform:uppercase}
+.sr p{color:var(--g)}.sr .pr{text-align:right;font-weight:700}
+.calc{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--k)}
+.calc>div{padding:40px}.calc>div:first-child{border-right:2px solid var(--k)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 28px}
+.opts button{font:700 15px Rubik;padding:12px 18px;border:2px solid var(--k);background:none;cursor:pointer}.opts button.on{background:var(--k);color:var(--p)}
+.res{background:var(--k);color:var(--p);display:flex;flex-direction:column;justify-content:center}
+.res .sum{font:clamp(54px,7vw,90px)/1 'Dela Gothic One';color:var(--r);margin:16px 0}
+.res p{color:#b9b6ae;margin-bottom:26px}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--k)}
+.proc div{padding:30px;border-right:2px solid var(--k)}.proc div:last-child{border:0}
+.proc b{display:block;font:22px 'Dela Gothic One';text-transform:uppercase;margin:16px 0 8px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--k)}
+.gal img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(1);transition:.3s;border-right:2px solid var(--k)}.gal img:hover{filter:none}
+.faq details{border-bottom:2px solid var(--k);padding:24px 0}
+.faq summary{font:22px 'Dela Gothic One';text-transform:uppercase;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.faq summary:after{content:"+";color:var(--r)}.faq details[open] summary:after{content:"−"}
+.faq p{margin-top:12px;max-width:760px;color:#3d3c39}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+form{display:grid;gap:12px}
+input,select,textarea{width:100%;border:2px solid var(--k);background:#fff;padding:16px;font:16px Rubik;outline:none;color:var(--k)}input:focus,textarea:focus,select:focus{border-color:var(--r)}
+.file{border:2px dashed var(--k);padding:20px;text-align:center;cursor:pointer;background:#fff}
+.ok{display:none;color:var(--r);font-weight:700}
+.info div{display:flex;justify-content:space-between;border-bottom:2px solid var(--k);padding:16px 0;font-weight:700}.info span{color:var(--g);font-weight:400}
+footer{padding:30px 0 80px}footer .w{display:flex;justify-content:space-between}
+.demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:rgba(14,15,19,.92);color:#fff;font:600 13px/1 system-ui,sans-serif;padding:11px 18px;border-radius:99px;border:1px solid #7c6cff;white-space:nowrap}
+@media(max-width:960px){nav{display:none}.hero,.calc,.book{grid-template-columns:1fr}.hl{border:0;padding:40px 0}.hr{min-height:380px}.ticker,.proc,.gal{grid-template-columns:1fr 1fr}.ticker div:nth-child(2){border-right:0}.sr{grid-template-columns:50px 1fr;}.sr p,.sr .pr{grid-column:2;text-align:left}.calc>div:first-child{border-right:0;border-bottom:2px solid var(--k)}.proc div{border-bottom:2px solid var(--k)}section{padding:70px 0}}
+</style>
+</head>
 <body>
-<header id="hdr"><div class="wrap nav">
-<a href="#top" class="logo"><span class="mark">BI</span>Black Ink</a>
-<nav class="menu"><a href="#services">Услуги</a><a href="#why">О нас</a><a href="#gallery">Фото</a><a href="#contacts">Контакты</a></nav>
-<a class="hphone" href="tel:+79000000000"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>+7 (900) 000-00-00</span></a>
-</div></header>
+<header><div class="w"><a class="logo" href="#">BLACK<b>●</b>INK</a>
+<nav><a href="#styles">Стили</a><a href="#calc">Цена</a><a href="#works">Работы</a><a href="#faq">FAQ</a><a href="#book">Запись</a></nav></div></header>
 
-<section class="hero" id="top"><div class="wrap">
-<a class="badge" href="#" target="_blank" rel="noopener"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>5.0</b><span>· 64 отзывов на Яндекс Картах</span></a>
-<h1>Татуировка, которую вы будете носить с гордостью</h1>
-<p>Black Ink — тату-студия в Елабуге. Авторские эскизы, перекрытие старых тату и пирсинг. Стерильно, аккуратно и с вниманием к каждой линии.</p>
-<div class="cta"><a class="btn btn-acc" href="#book">Записаться на консультацию</a><a class="btn btn-ghost" href="tel:+79000000000"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Позвонить</a></div>
-<div class="facts"><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>ул. Ленина, 1</div><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>10:00–21:00</div></div>
-</div></section>
-
-<section id="services"><div class="wrap">
-<span class="kicker">Услуги и цены</span><h2>Что мы делаем</h2><p class="lead">Основные услуги и ориентировочные цены. Точную стоимость подскажем по телефону или в мессенджере.</p>
-<div class="grid3"><div class="card svc reveal"><div class="svc-top"><h3>Мини-тату</h3><span class="price">от 2 000 ₽</span></div><p>Небольшой рисунок до 5 см</p></div><div class="card svc reveal"><div class="svc-top"><h3>Тату среднего размера</h3><span class="price">от 6 000 ₽</span></div><p>Сеанс до 3 часов</p></div><div class="card svc reveal"><div class="svc-top"><h3>Крупная работа</h3><span class="price">от 5 000 / сеанс ₽</span></div><p>Рукав, спина — по сеансам</p></div><div class="card svc reveal"><div class="svc-top"><h3>Индивидуальный эскиз</h3><span class="price">от 1 500 ₽</span></div><p>Разработка под вашу идею</p></div><div class="card svc reveal"><div class="svc-top"><h3>Перекрытие старой тату</h3><span class="price">по эскизу</span></div><p>Cover-up и доработка</p></div><div class="card svc reveal"><div class="svc-top"><h3>Пирсинг</h3><span class="price">от 1 500 ₽</span></div><p>Украшения из титана</p></div></div>
-</div></section>
-
-<section class="alt" id="why"><div class="wrap">
-<span class="kicker">Почему мы</span><h2>Нам доверяют в Елабуге</h2><p class="lead">Работаем для людей, которые ценят качество, время и честное отношение.</p>
-<div class="grid4"><div class="adv reveal"><div class="adv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Авторские эскизы</h3><p>Не повторяем чужие работы — рисуем под вас.</p></div><div class="adv reveal"><div class="adv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Стерильность</h3><p>Одноразовые иглы и расходники, обработка всех поверхностей.</p></div><div class="adv reveal"><div class="adv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Опытные мастера</h3><p>Портфолио из сотен работ.</p></div><div class="adv reveal"><div class="adv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Уход после сеанса</h3><p>Расскажем, как ухаживать, и бесплатно поправим при необходимости.</p></div></div>
-</div></section>
-
-<section class="proof"><div class="wrap proof-in reveal"><div class="big">5.0</div><div><div class="stars"><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><p>Средняя оценка по <b>64</b> отзывам клиентов на Яндекс Картах</p><a href="#" target="_blank" rel="noopener" class="lnk">Читать отзывы →</a></div></div></section>
-
-<section id="gallery"><div class="wrap">
-<span class="kicker">Атмосфера</span><h2>Загляните к нам</h2>
-<div class="gallery"><div class="g g0" style="background-image:url(https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=900&q=80)"></div><div class="g g1" style="background-image:url(https://images.unsplash.com/photo-1775135981378-4e7c1767436d?auto=format&fit=crop&w=900&q=80)"></div><div class="g g2" style="background-image:url(https://images.unsplash.com/photo-1597852075234-fd721ac361d3?auto=format&fit=crop&w=900&q=80)"></div><div class="g g3" style="background-image:url(https://images.unsplash.com/photo-1775134061522-c41e0bf5512f?auto=format&fit=crop&w=900&q=80)"></div></div>
-</div></section>
-
-<section class="alt" id="book"><div class="wrap">
-<span class="kicker">Запись</span><h2>Записаться на консультацию</h2><p class="lead">Оставьте имя и телефон — мы свяжемся с вами и подберём удобное время.</p>
-<form class="form" onsubmit="return send(event)">
-<div><label>Ваше имя</label><input name="n" required placeholder="Иван"></div>
-<div><label>Телефон</label><input name="p" required type="tel" placeholder="+7 (___) ___-__-__"></div>
-<button class="btn btn-acc" type="submit">Отправить заявку</button>
-</form>
-</div></section>
-
-<section id="contacts"><div class="wrap">
-<span class="kicker">Контакты</span><h2>Как нас найти</h2>
-<div class="contact">
-<div class="cinfo">
-<div class="row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><b>Телефон</b><a class="cphone" href="tel:+79000000000">+7 (900) 000-00-00</a></div></div>
-<div class="row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Адрес</b>Елабуга, ул. Ленина, 1</div></div>
-<div class="row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>Время работы</b><table><tr><td>Пн–Вс</td><td>10:00–21:00</td></tr></table></div></div>
-
+<div class="w hero">
+<div class="hl"><span class="mono">● Тату-студия · Стерильно · 18+</span>
+<h1>Твоя<br>история<br><span>на коже</span></h1>
+<p>Авторские эскизы, перекрытие старых тату и пирсинг. Рисуем эскиз под вас — бесплатно, никаких «картинок из интернета».</p>
+<a class="btn r" href="#book">Бесплатная консультация</a>&nbsp; <a class="btn" href="#calc">Узнать цену</a></div>
+<div class="hr"><span class="tag mono">5.0 ★ · 64 отзыва</span></div>
 </div>
-<div class="map"><iframe src="https://yandex.ru/map-widget/v1/?text=Елабуга,%20ул.%20Ленина,%201&z=16" loading="lazy" title="Карта"></iframe></div>
-</div>
+<div class="w ticker"><div><b>9 лет</b><span>опыта мастеров</span></div><div><b>2 400+</b><span>сделанных тату</span></div><div><b>0 ₽</b><span>эскиз и консультация</span></div><div><b>100%</b><span>одноразовые иглы</span></div></div>
+
+<section id="styles"><div class="w">
+<span class="mono">[01] Стили</span><div class="h2">Что мы <span>бьём</span></div>
+<div class="styles">
+<div class="sr"><span class="mono">01</span><b>Минимализм</b><p>Тонкие линии, надписи, маленькие символы</p><span class="pr">от 2 500 ₽</span></div>
+<div class="sr"><span class="mono">02</span><b>Blackwork</b><p>Графика, орнаменты, плотная чёрная заливка</p><span class="pr">от 5 000 ₽</span></div>
+<div class="sr"><span class="mono">03</span><b>Реализм</b><p>Портреты, животные, сложные тени</p><span class="pr">от 8 000 ₽</span></div>
+<div class="sr"><span class="mono">04</span><b>Перекрытие</b><p>Закроем старую или неудачную тату</p><span class="pr">от 6 000 ₽</span></div>
+<div class="sr"><span class="mono">05</span><b>Пирсинг</b><p>Уши, нос, септум, хрящ · титан в комплекте</p><span class="pr">от 1 500 ₽</span></div>
+</div></div></section>
+
+<section id="calc"><div class="w">
+<span class="mono">[02] Калькулятор</span><div class="h2">Сколько <span>стоит?</span></div>
+<div class="calc">
+<div><span class="mono">Размер</span><div class="opts" id="sz"><button data-v="1" class="on">до 5 см</button><button data-v="2">5–10 см</button><button data-v="3.5">10–20 см</button><button data-v="6">рукав / спина</button></div>
+<span class="mono">Стиль</span><div class="opts" id="st"><button data-v="2500" class="on">Минимализм</button><button data-v="4000">Blackwork</button><button data-v="5500">Реализм</button><button data-v="4500">Перекрытие</button></div>
+<span class="mono">Цвет</span><div class="opts" id="cl"><button data-v="1" class="on">Чёрный</button><button data-v="1.3">Цветной</button></div></div>
+<div class="res"><span class="mono">Ориентировочная цена</span><div class="sum" id="sum">2 500 ₽</div><p>Точную цену мастер назовёт после эскиза. Цена не меняется во время сеанса.</p><a class="btn r" href="#book" style="align-self:flex-start">Записаться на эскиз</a></div>
+</div></div></section>
+
+<section><div class="w">
+<span class="mono">[03] Процесс</span><div class="h2">Как это <span>работает</span></div>
+<div class="proc">
+<div><span class="mono">Шаг 01</span><b>Консультация</b><p>Обсуждаем идею, место и размер. Бесплатно, онлайн или в студии.</p></div>
+<div><span class="mono">Шаг 02</span><b>Эскиз</b><p>Рисуем уникальный эскиз и правим, пока не понравится.</p></div>
+<div><span class="mono">Шаг 03</span><b>Сеанс</b><p>Одноразовые иглы, стерильная зона, перерывы по вашему желанию.</p></div>
+<div><span class="mono">Шаг 04</span><b>Заживление</b><p>Плёнка и памятка в подарок. Коррекция — бесплатно.</p></div>
+</div></div></section>
+
+<section id="works"><div class="w">
+<span class="mono">[04] Работы</span><div class="h2">Портфолио</div>
+<div class="gal">
+<img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy">
+<img src="https://images.unsplash.com/photo-1597852075234-fd721ac361d3?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy">
+<img src="https://images.unsplash.com/photo-1775135981378-4e7c1767436d?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy">
+<img src="https://images.unsplash.com/photo-1775134061522-c41e0bf5512f?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy">
+</div></div></section>
+
+<section id="faq"><div class="w faq">
+<span class="mono">[05] Вопросы</span><div class="h2">FAQ</div>
+<details><summary>Больно ли это?</summary><p>Зависит от места. Плечо, предплечье, бедро — почти не больно. Рёбра и стопа — ощутимо. Делаем перерывы, когда скажете.</p></details>
+<details><summary>Сколько заживает?</summary><p>Верхний слой — 2–3 недели. Даём плёнку, которую носят 3–5 дней, и подробную памятку по уходу.</p></details>
+<details><summary>Нужна ли предоплата?</summary><p>Да, 1 000 ₽ при записи на сеанс — она входит в стоимость тату. Консультация и эскиз бесплатны.</p></details>
+<details><summary>Можно ли до 18 лет?</summary><p>Нет. Работаем только с совершеннолетними, при записи просим паспорт.</p></details>
 </div></section>
 
-<section class="alt"><div class="wrap">
-<span class="kicker">Вопросы</span><h2>Частые вопросы</h2>
-<div class="faqs"><details class="faq reveal"><summary>Больно ли делать тату?</summary><p>Ощущения терпимые и зависят от зоны. Мастер подскажет, где проще.</p></details><details class="faq reveal"><summary>Сколько заживает татуировка?</summary><p>Обычно 2–4 недели. Дадим памятку по уходу.</p></details><details class="faq reveal"><summary>Можно прийти со своей идеей?</summary><p>Конечно. На консультации обсудим идею и сделаем эскиз.</p></details></div>
-</div></section>
-
-<footer><div class="wrap foot"><span>© 2026 Black Ink · Тату-студия в Елабуге</span><span>Елабуга, ул. Ленина, 1 · +7 (900) 000-00-00</span></div></footer>
-<a class="fab" href="tel:+79000000000" target="_blank" rel="noopener" aria-label="Написать"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+<section id="book"><div class="w book">
+<div><span class="mono">[06] Запись</span><div class="h2">Есть <span>идея?</span></div>
+<p style="margin-bottom:30px">Опишите её и прикрепите референс — мастер ответит в Telegram в течение часа и предложит время.</p>
+<div class="info"><div>Адрес<span>ул. Центральная, 12, офис 3</span></div><div>Часы<span>ежедневно 11:00 — 21:00</span></div><div>Телефон<span>+7 (900) 000-00-00</span></div></div></div>
+<form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+<input required placeholder="Имя"><input required type="tel" placeholder="Телефон или @telegram">
+<select><option>Тату — консультация</option><option>Перекрытие</option><option>Пирсинг</option></select>
+<textarea rows="4" placeholder="Опишите идею: что, где, какого размера"></textarea>
+<label class="file mono">⬆ Прикрепить референс<input type="file" hidden></label>
+<button class="btn r" type="submit">Отправить заявку</button>
+<p class="ok">✓ Принято! Это демо: на настоящем сайте заявка придёт мастеру в Telegram.</p>
+</form></div></section>
+<footer><div class="w mono"><span>© Black Ink</span><span>Тату · пирсинг · 18+</span></div></footer>
+<a class="demo" href="../../">Демо-сайт · ← Все работы</a>
 <script>
-const h=document.getElementById('hdr');addEventListener('scroll',()=>h.classList.toggle('solid',scrollY>40));
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-if(location.hash==='#shot'){document.documentElement.classList.add('shot');document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}else{document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
-function send(ev){ev.preventDefault();const f=ev.target,t='Здравствуйте! Меня зовут '+f.n.value+', телефон '+f.p.value+'. Хочу записаться.';
-const wa='';if(wa){open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank')}else{location.href='tel:+79000000000'}
-f.reset();alert('Спасибо! Мы скоро с вами свяжемся.');return false}
+function calc(){const v=id=>+document.querySelector('#'+id+' .on').dataset.v;const s=Math.round(v('st')*v('sz')*v('cl')/100)*100;document.getElementById('sum').textContent=(v('sz')>=6?'от ':'')+s.toLocaleString('ru-RU')+' ₽'}
+document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calc()}));
 </script>
-<a href="../../" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:rgba(14,15,19,.92);color:#fff;font:600 13px/1 system-ui,sans-serif;padding:11px 18px;border-radius:99px;border:1px solid #7c6cff;text-decoration:none;white-space:nowrap">Демо-сайт · ← Все работы</a></body></html>
+</body>
+</html>
