@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Роберт — сайты и Telegram-боты для малого бизнеса</title>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="img/logo.png"><title>Роберт — сайты и Telegram-боты для малого бизнеса</title>
 <meta name="description" content="Готовый сайт для салона, барбершопа, кафе, кальянной или сервиса — за 1 день. Бронь и заявки сразу в Telegram или WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 header{position:sticky;top:0;z-index:10;background:rgba(14,15,19,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-weight:800;font-size:19px;letter-spacing:-.02em}.logo span{color:var(--acc)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}.logo span{color:var(--acc)}
 .menu{display:flex;gap:28px;color:var(--muted);font-size:15px}.menu a:hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:700;font-size:15px;transition:.25s}
 .btn-acc{background:var(--acc);color:#fff;box-shadow:0 12px 32px -12px var(--acc)}.btn-acc:hover{transform:translateY(-2px);filter:brightness(1.1)}
@@ -93,7 +93,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="#">Роберт<span>.</span> сайты</a>
+<header><div class="wrap nav"><a class="logo" href="#"><img src="img/logo.png" alt="" width="34" height="34">Роберт<span>.</span> сайты</a>
 <nav class="menu"><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></nav>
 <a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать</a></div></header>
 
@@ -110,11 +110,11 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 <div class="menu-card">
 <div class="mc-h"><b>Услуги и цены</b><span class="live">● Принимаю заказы</span></div>
 <a class="row" href="#works"><i>🌐</i><div><b>Сайт для бизнеса</b><small>услуги, цены, фото, запись</small></div><span>7 000 ₽</span></a>
-<a class="row" href="#bot"><i>🤖</i><div><b>Telegram-бот</b><small>запись, бронь, напоминания</small></div><span>от 6 000 ₽</span></a>
-<a class="row best" href="#services"><i>🚀</i><div><b>Сайт + бот <em class="tag">выгодно</em></b><small>всё вместе со скидкой</small></div><span>от 11 000 ₽</span></a>
-<a class="row" href="#services"><i>📍</i><div><b>Карточки на картах</b><small>Яндекс, 2ГИС, Google</small></div><span>от 2 000 ₽</span></a>
-<a class="row" href="#services"><i>🎨</i><div><b>Оформление соцсетей</b><small>ВКонтакте, Telegram-канал</small></div><span>от 2 500 ₽</span></a>
-<a class="row" href="#services"><i>🛠</i><div><b>Поддержка</b><small>правки сайта и бота</small></div><span>от 1 000 ₽/мес</span></a>
+<a class="row" href="#bot"><i>🤖</i><div><b>Telegram-бот</b><small>запись, бронь, напоминания</small></div><span>от 3 500 ₽</span></a>
+<a class="row best" href="#services"><i>🚀</i><div><b>Сайт + бот <em class="tag">выгодно</em></b><small>всё вместе со скидкой</small></div><span>от 9 000 ₽</span></a>
+<a class="row" href="#services"><i>📍</i><div><b>Карточки на картах</b><small>Яндекс, 2ГИС, Google</small></div><span>от 1 000 ₽</span></a>
+<a class="row" href="#services"><i>🎨</i><div><b>Оформление соцсетей</b><small>ВКонтакте, Telegram-канал</small></div><span>от 1 500 ₽</span></a>
+<a class="row" href="#services"><i>🛠</i><div><b>Поддержка</b><small>правки сайта и бота</small></div><span>от 500 ₽/мес</span></a>
 <a class="btn btn-acc mc-btn" href="https://t.me/welltxt" target="_blank" rel="noopener">Заказать в Telegram →</a>
 </div>
 </div>
@@ -124,11 +124,11 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 <p class="sub">Не только сайты. Всё, что помогает получать клиентов из интернета, — в одном месте.</p>
 <div class="svc">
 <div class="card hl"><div class="ic">🌐</div><b>Сайт для бизнеса</b><p>Услуги, цены, фото, отзывы, запись. Удобно с телефона, запуск за 1 день.</p><span class="pr">7 000 ₽</span></div>
-<div class="card"><div class="ic">🤖</div><b>Telegram-бот</b><p>Запись или бронь в пару нажатий, напоминания клиентам, заявки сразу вам в чат.</p><span class="pr">от 6 000 ₽</span></div>
-<div class="card hl2"><div class="ic">🚀</div><b>Сайт + бот</b><p>Клиент приходит с сайта и записывается через бота. Выгоднее, чем по отдельности.</p><span class="pr">от 11 000 ₽</span></div>
-<div class="card"><div class="ic">📍</div><b>Карточки на картах</b><p>Оформлю вас на Яндекс Картах, в 2ГИС и Google: фото, услуги, часы, ссылки.</p><span class="pr">от 2 000 ₽</span></div>
-<div class="card"><div class="ic">🎨</div><b>Оформление соцсетей</b><p>Обложка, аватар и описание для группы ВКонтакте или Telegram-канала.</p><span class="pr">от 2 500 ₽</span></div>
-<div class="card"><div class="ic">🛠</div><b>Поддержка</b><p>Меняю цены, фото и акции на сайте и в боте, когда вам нужно.</p><span class="pr">от 1 000 ₽/мес</span></div>
+<div class="card"><div class="ic">🤖</div><b>Telegram-бот</b><p>Запись или бронь в пару нажатий, напоминания клиентам, заявки сразу вам в чат.</p><span class="pr">от 3 500 ₽</span></div>
+<div class="card hl2"><div class="ic">🚀</div><b>Сайт + бот</b><p>Клиент приходит с сайта и записывается через бота. Выгоднее, чем по отдельности.</p><span class="pr">от 9 000 ₽</span></div>
+<div class="card"><div class="ic">📍</div><b>Карточки на картах</b><p>Оформлю вас на Яндекс Картах, в 2ГИС и Google: фото, услуги, часы, ссылки.</p><span class="pr">от 1 000 ₽</span></div>
+<div class="card"><div class="ic">🎨</div><b>Оформление соцсетей</b><p>Обложка, аватар и описание для группы ВКонтакте или Telegram-канала.</p><span class="pr">от 1 500 ₽</span></div>
+<div class="card"><div class="ic">🛠</div><b>Поддержка</b><p>Меняю цены, фото и акции на сайте и в боте, когда вам нужно.</p><span class="pr">от 500 ₽/мес</span></div>
 </div>
 
 <div class="bot" id="bot">
