@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Роберт — сайты для малого бизнеса</title>
+<meta name="description" content="Готовый сайт для салона, барбершопа, кафе, кальянной или сервиса — за 1 день. Бронь и заявки сразу в Telegram или WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f13;--surf:#16181f;--line:#262935;--text:#f2f3f7;--muted:#9aa0b2;--acc:#7c6cff;--acc2:#3ddc97}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(14,15,19,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.02em}.logo span{color:var(--acc)}
+.menu{display:flex;gap:28px;color:var(--muted);font-size:15px}.menu a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:700;font-size:15px;transition:.25s}
+.btn-acc{background:var(--acc);color:#fff;box-shadow:0 12px 32px -12px var(--acc)}.btn-acc:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn-ghost{border:1.5px solid var(--line)}.btn-ghost:hover{border-color:var(--acc)}
+.hero{padding:110px 0 90px}
+.kicker{display:inline-block;color:var(--acc2);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.035em;font-weight:800;max-width:880px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:19px;color:var(--muted);max-width:640px;margin:24px 0 36px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;gap:44px;margin-top:64px;flex-wrap:wrap}
+.facts b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em}.facts span{color:var(--muted);font-size:14px}
+section{padding:90px 0}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.sub{color:var(--muted);font-size:17px;max-width:620px;margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.work{background:var(--surf);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s;display:block}
+.work:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 26px 50px -26px rgba(124,108,255,.45)}
+.work img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.work div{padding:18px 20px}.work b{font-size:17px}.work p{color:var(--muted);font-size:14px}
+.work .open{color:var(--acc);font-size:14px;font-weight:700;margin-top:6px;display:inline-block}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:rgba(124,108,255,.14);color:var(--acc);display:grid;place-items:center;margin-bottom:16px;font-size:22px}
+.card b{display:block;font-size:17px;margin-bottom:6px}.card p{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,#1c1a33,#16181f);border:1px solid var(--line);border-radius:26px;padding:48px}
+.price .sum{font-size:64px;font-weight:800;letter-spacing:-.04em}.price .sum small{font-size:20px;color:var(--muted);font-weight:500}
+.price ul{list-style:none;display:grid;gap:12px}
+.price li{padding-left:30px;position:relative}.price li:before{content:"✓";position:absolute;left:0;color:var(--acc2);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:28px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);font-weight:800;margin-bottom:16px}
+.step b{display:block;font-size:18px;margin-bottom:6px}.step p{color:var(--muted);font-size:15px}
+details{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--acc);font-size:22px;line-height:1}details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin-top:12px}
+.contact{text-align:center;background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:64px 24px}
+.contact .cta{justify-content:center;margin-top:28px}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.price{grid-template-columns:1fr;padding:32px}.steps{grid-template-columns:1fr}.menu{display:none}}
+@media(max-width:620px){.grid,.feat{grid-template-columns:1fr}.hero{padding:70px 0 60px}section{padding:64px 0}.facts{gap:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">Роберт<span>.</span> сайты</a>
+<nav class="menu"><a href="#works">Работы</a><a href="#what">Что внутри</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></nav>
+<a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать</a></div></header>
+
+<main>
+<div class="wrap hero">
+<span class="kicker">Сайты для малого бизнеса</span>
+<h1>Сайт, который приводит клиентов, — <em>за один день</em></h1>
+<p class="lead">Делаю сайты для салонов, барбершопов, кафе, кальянных и сервисов. Красиво, быстро, удобно с телефона. Заявки и бронь приходят вам сразу в Telegram или WhatsApp.</p>
+<div class="cta"><a class="btn btn-acc" href="#works">Посмотреть работы</a><a class="btn btn-ghost" href="https://t.me/welltxt" target="_blank" rel="noopener">Обсудить сайт</a></div>
+<div class="facts"><div><b>1 день</b><span>от заявки до запуска</span></div><div><b>7 000 ₽</b><span>сайт под ключ</span></div><div><b>30 дней</b><span>бесплатных правок</span></div></div>
+</div>
+
+<section id="works"><div class="wrap">
+<h2>Примеры работ</h2>
+<p class="sub">Это демо-версии: названия и данные примерные. Нажмите на любой — откроется сайт целиком, его можно полистать с телефона.</p>
+<div class="grid">
+<a class="work" href="demo/barber/" target="_blank"><img src="img/barber.jpg" alt="Сайт барбершопа" loading="lazy"><div><b>Барбершоп</b><p>Услуги с ценами, запись, мастера</p><span class="open">Открыть сайт →</span></div></a>
+<a class="work" href="demo/nails/" target="_blank"><img src="img/nails.jpg" alt="Сайт студии маникюра" loading="lazy"><div><b>Студия маникюра</b><p>Прайс, работы, онлайн-запись</p><span class="open">Открыть сайт →</span></div></a>
+<a class="work" href="demo/hookah/" target="_blank"><img src="img/hookah.jpg" alt="Сайт кальянной" loading="lazy"><div><b>Кальянная</b><p>Атмосфера, меню, бронь стола</p><span class="open">Открыть сайт →</span></div></a>
+<a class="work" href="demo/cafe/" target="_blank"><img src="img/cafe.jpg" alt="Сайт кафе" loading="lazy"><div><b>Кафе</b><p>Меню, банкеты, доставка</p><span class="open">Открыть сайт →</span></div></a>
+<a class="work" href="demo/tattoo/" target="_blank"><img src="img/tattoo.jpg" alt="Сайт тату-студии" loading="lazy"><div><b>Тату-студия</b><p>Стили, эскизы, консультация</p><span class="open">Открыть сайт →</span></div></a>
+<a class="work" href="demo/ceiling/" target="_blank"><img src="img/ceiling.jpg" alt="Сайт натяжных потолков" loading="lazy"><div><b>Натяжные потолки</b><p>Цены за м², замер, гарантия</p><span class="open">Открыть сайт →</span></div></a>
+</div></div></section>
+
+<section id="what"><div class="wrap">
+<h2>Что есть на каждом сайте</h2>
+<p class="sub">Всё, что нужно клиенту, чтобы выбрать вас и записаться — без лишнего.</p>
+<div class="feat">
+<div class="card"><div class="ic">📱</div><b>Удобно с телефона</b><p>Почти все клиенты заходят с телефона — сайт сделан в первую очередь для них.</p></div>
+<div class="card"><div class="ic">💬</div><b>Заявки в мессенджер</b><p>Запись и бронь приходят вам в Telegram или WhatsApp. Ничего не нужно устанавливать.</p></div>
+<div class="card"><div class="ic">⭐</div><b>Рейтинг и отзывы</b><p>Ваша оценка с карт на видном месте — новым клиентам проще довериться.</p></div>
+<div class="card"><div class="ic">📍</div><b>Адрес и часы</b><p>Карта, маршрут, телефон и график работы — в один клик.</p></div>
+</div></div></section>
+
+<section id="price"><div class="wrap">
+<div class="price">
+<div><span class="kicker">Цена</span><div class="sum">7 000 ₽ <small>под ключ</small></div><p class="lead" style="margin:14px 0 26px">Обычно такие сайты стоят от 20 000 ₽. У меня дешевле: основа уже готова, я подгоняю её под ваш бизнес.</p><a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Заказать сайт</a></div>
+<ul>
+<li>Ваши фото, услуги, цены и тексты</li>
+<li>Запись или бронь — сразу в Telegram / WhatsApp</li>
+<li>Подключение вашего домена (например, salon-ufa.ru)</li>
+<li>Хостинг — бесплатно, платите только за домен (≈300–900 ₽ в год)</li>
+<li>Правки в течение 30 дней после запуска</li>
+<li>Оплата: 50% до запуска, 50% — когда сайт заработает</li>
+</ul>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Как это работает</h2>
+<p class="sub">Всё онлайн — встречаться не нужно.</p>
+<div class="steps">
+<div class="step"><b>Пишете мне</b><p>Присылаете название, ссылку на карты или соцсети. Если у вас есть фото и прайс — тоже.</p></div>
+<div class="step"><b>Я делаю сайт</b><p>За пару часов собираю сайт и присылаю ссылку. Смотрите, говорите, что поправить.</p></div>
+<div class="step"><b>Запуск</b><p>Подключаю домен, настраиваю заявки — сайт начинает работать на вас.</p></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Частые вопросы</h2>
+<p class="sub">Если не нашли ответ — просто напишите.</p>
+<details><summary>У меня уже есть группа ВКонтакте. Зачем сайт?</summary><p>Когда люди ищут «барбершоп + ваш город» в Яндексе или Google, они чаще находят сайты, чем группы. Сайт работает круглосуточно и сам собирает заявки, а группу удобно оставить для новостей.</p></details>
+<details><summary>Сколько стоит содержать сайт?</summary><p>Только домен — примерно 300–900 ₽ в год. Хостинг бесплатный. Домен оформляется на вас.</p></details>
+<details><summary>Можно потом что-то поменять?</summary><p>Да. 30 дней правки бесплатно, дальше — небольшие изменения по договорённости, обычно в тот же день.</p></details>
+<details><summary>А если мне не понравится?</summary><p>Вы сначала смотрите готовый сайт по ссылке и только потом решаете. Если не подходит — ничего не платите.</p></details>
+</div></section>
+
+<section><div class="wrap"><div class="contact">
+<h2>Хотите такой же сайт?</h2>
+<p class="sub" style="margin:0 auto">Напишите название вашего бизнеса — пришлю, как может выглядеть ваш сайт.</p>
+<div class="cta"><a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></div></section>
+</main>
+<footer>© 2026 · Роберт · сайты для малого бизнеса</footer>
+</body>
+</html>
