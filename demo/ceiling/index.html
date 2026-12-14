@@ -20,7 +20,7 @@ nav{display:flex;gap:26px;font-weight:500;color:var(--mu)}nav a:hover{color:var(
 .btn{display:inline-block;padding:17px 30px;border-radius:12px;font:700 15px Montserrat;cursor:pointer;border:0;transition:.2s}
 .btn.b{background:var(--b);color:#fff;box-shadow:0 14px 30px -12px var(--b)}.btn.b:hover{background:var(--bd)}
 .btn.y{background:var(--y);color:var(--ink)}.btn.y:hover{filter:brightness(.95)}
-.hero{background:linear-gradient(100deg,rgba(15,27,51,.92) 35%,rgba(15,27,51,.35)),url(https://images.unsplash.com/photo-1582203423341-64b918240e25?auto=format&fit=crop&w=1800&q=80) center/cover;color:#fff;padding:90px 0}
+.hero{background:linear-gradient(100deg,rgba(15,27,51,.92) 35%,rgba(15,27,51,.35)),url(img/hero.jpg) center/cover;color:#fff;padding:90px 0}
 .hero .w{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
 .pill{display:inline-block;background:var(--y);color:var(--ink);font:700 13px Montserrat;padding:7px 14px;border-radius:99px;margin-bottom:22px}
 h1{font:800 clamp(38px,5vw,62px)/1.08 Montserrat;letter-spacing:-.02em}
@@ -110,15 +110,15 @@ footer{padding:40px 0 80px;color:var(--mu);font-size:14px}footer .w{display:flex
 <section id="types" style="background:var(--bg)"><div class="w">
 <div class="h2">Виды <span>потолков</span></div><p class="sub">Подберём фактуру и цвет под ваш интерьер — образцы привезёт замерщик.</p>
 <div class="cards">
-<div class="cd"><img src="https://images.unsplash.com/photo-1764961576606-ffb05ace4062?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div><b>Матовый</b><p>Как идеально ровная побелка. Классика для любой комнаты.</p><span>от 390 ₽/м²</span></div></div>
-<div class="cd"><img src="https://images.unsplash.com/photo-1550932372-3080d57e4e74?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div><b>Глянцевый</b><p>Зрительно увеличивает комнату и отражает свет.</p><span>от 450 ₽/м²</span></div></div>
-<div class="cd"><img src="https://images.unsplash.com/photo-1455043390614-7a8273cd8209?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div><b>Парящий</b><p>LED-подсветка по периметру — потолок «висит в воздухе».</p><span>от 900 ₽/м²</span></div></div>
-<div class="cd"><img src="https://images.unsplash.com/photo-1676152350854-b6a3a5cf2037?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div><b>Звёздное небо</b><p>Мерцающие звёзды — любимый выбор для детской и спальни.</p><span>от 1 500 ₽/м²</span></div></div>
+<div class="cd"><img src="img/matte.jpg" alt="" loading="lazy"><div><b>Матовый</b><p>Как идеально ровная побелка. Классика для любой комнаты.</p><span>от 390 ₽/м²</span></div></div>
+<div class="cd"><img src="img/gloss.jpg" alt="" loading="lazy"><div><b>Глянцевый</b><p>Зрительно увеличивает комнату и отражает свет.</p><span>от 450 ₽/м²</span></div></div>
+<div class="cd"><img src="img/float.jpg" alt="" loading="lazy"><div><b>Парящий</b><p>LED-подсветка по периметру — потолок «висит в воздухе».</p><span>от 900 ₽/м²</span></div></div>
+<div class="cd"><img src="img/stars.jpg" alt="" loading="lazy"><div><b>Звёздное небо</b><p>Мерцающие звёзды — любимый выбор для детской и спальни.</p><span>от 1 500 ₽/м²</span></div></div>
 </div></div></section>
 
 <section id="ba"><div class="w">
 <div class="h2">До и <span>после</span></div><p class="sub">Потяните ползунок — так меняется комната за один день.</p>
-<div class="ba"><img src="https://images.unsplash.com/photo-1455043390614-7a8273cd8209?auto=format&fit=crop&w=1400&q=60&sat=-100&blur=40" alt="" style="filter:grayscale(1) brightness(.75) contrast(.85)"><img class="after" id="aft" src="https://images.unsplash.com/photo-1455043390614-7a8273cd8209?auto=format&fit=crop&w=1400&q=80" alt=""><div class="line" id="ln"></div><span class="t t1">ДО</span><span class="t t2">ПОСЛЕ</span><input type="range" min="0" max="100" value="50" id="bar"></div>
+<div class="ba"><img src="img/before.jpg" alt="Комната до ремонта"><img class="after" id="aft" src="img/after.jpg" alt=""><div class="line" id="ln"></div><span class="t t1">ДО</span><span class="t t2">ПОСЛЕ</span><input type="range" min="0" max="100" value="50" id="bar"></div>
 </div></section>
 
 <section id="steps" style="padding-top:0"><div class="w">
