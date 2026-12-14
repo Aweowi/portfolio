@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Для Ани</title>
+<meta name="theme-color" content="#05070f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@200;300;400;500&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#05070f;--gold:#d9b46c;--gold2:#f3dfae;--cream:#f6efe2;--txt:#eef0f7;--mut:#8f97b5;--line:rgba(217,180,108,.22);
+ --out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.77,0,.175,1);--soft:cubic-bezier(.45,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--ink);color:var(--txt);font:300 16px/1.75 Manrope,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100vh}
+img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+::selection{background:rgba(217,180,108,.3)}
+
+/* ---------- атмосфера ---------- */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,#141a35 0%,#0a0e1d 45%,var(--ink) 80%)}
+.sky i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.14;animation:drift 40s var(--soft) infinite alternate}
+.sky i:nth-child(1){width:70vmax;height:26vmax;left:-20vmax;top:-6vmax;background:#2e8f86}
+.sky i:nth-child(2){width:60vmax;height:24vmax;right:-24vmax;top:20vh;background:#5546b8;animation-duration:52s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.grain{position:fixed;inset:-50%;z-index:58;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(3) infinite}
+@keyframes grain{33%{transform:translate(-2%,1%)}66%{transform:translate(1%,-2%)}}
+#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:1}#fx{z-index:61}
+main{position:relative;z-index:2}
+#prog{position:fixed;left:0;top:0;height:1px;z-index:56;background:var(--gold);transform-origin:left;transform:scaleX(0);width:100%}
+
+/* ---------- тёплые огоньки ---------- */
+.lights{position:absolute;left:0;right:0;top:0;height:110px;pointer-events:none;z-index:6;opacity:0;transition:opacity 2.4s var(--soft) .6s}
+.ready .hero .lights,.lights.on{opacity:1}
+.lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lights path{fill:none;stroke:rgba(40,34,26,.9);stroke-width:1}
+.lights b{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff3d9;box-shadow:0 0 4px 1px rgba(255,226,170,.95),0 0 14px 4px rgba(255,196,110,.45),0 0 34px 10px rgba(255,170,80,.15);animation:breathe var(--t) var(--soft) var(--d) infinite alternate}
+@keyframes breathe{from{opacity:1}to{opacity:.35}}
+
+/* ---------- текстовые появления ---------- */
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block;opacity:0;filter:blur(10px);transform:translate3d(0,.3em,0);transition:opacity 1.2s var(--soft),filter 1.3s var(--soft),transform 1.6s var(--out);transition-delay:var(--d)}
+.on .c,.ready .hero .c{opacity:1;filter:blur(0);transform:none}
+.c.g{color:var(--gold2);text-shadow:0 0 30px rgba(217,180,108,.35)}
+.fade{opacity:0;transform:translate3d(0,24px,0);transition:opacity 1.4s var(--soft),transform 1.6s var(--out)}
+.on .fade,.on.fade{opacity:1;transform:none}
+.dl1{transition-delay:.25s}.dl2{transition-delay:.5s}.dl3{transition-delay:.75s}
+
+.label{display:inline-flex;align-items:center;gap:14px;font:400 11px/1 Manrope;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.label:before,.label:after{content:"";width:34px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform 1.4s var(--io) .2s}
+.label:before{transform-origin:right}.label:after{transform-origin:left}
+.on .label:before,.on .label:after,.label.on:before,.label.on:after{transform:scaleX(1)}
+.label span{opacity:0;transition:opacity 1.2s var(--soft) .5s}
+.on .label span,.label.on span{opacity:1}
+
+/* ---------- интро ---------- */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 45%,#151b38,#03040a 80%);transition:opacity 1.8s var(--soft),visibility 1.8s,filter 1.8s var(--soft)}
+#intro.gone{opacity:0;visibility:hidden;filter:blur(14px)}
+.intro-in{text-align:center;padding:24px;width:100%}
+.intro-in .label{margin-bottom:22px}
+.intro-in h1{font:italic 300 clamp(64px,16vw,112px)/1 "Cormorant Garamond",serif;color:var(--gold2)}
+.env-wrap{perspective:1600px;margin:42px auto 44px;width:min(76vw,330px);opacity:0;transform:translateY(30px);transition:opacity 1.6s var(--soft) 1.1s,transform 1.8s var(--out) 1.1s}
+.on .env-wrap{opacity:1;transform:none}
+.env{position:relative;width:100%;aspect-ratio:1.55;transform-style:preserve-3d;animation:hover 7s var(--soft) infinite}
+.env.open{animation:none}
+.env>div{position:absolute}
+.e-back{inset:0;border-radius:6px;background:linear-gradient(170deg,#c39a63,#9c7343);box-shadow:0 50px 90px rgba(0,0,0,.6)}
+.e-letter{left:6%;right:6%;top:6%;bottom:6%;border-radius:3px;background:var(--cream);display:grid;place-items:center;text-align:center;color:#6b4c2a;z-index:2;transition:transform 1.8s var(--out) 1.1s;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.e-letter small{display:block;font:400 9px Manrope;letter-spacing:.4em;text-transform:uppercase;opacity:.7}
+.e-letter b{display:block;font:italic 400 clamp(30px,8vw,38px)/1.1 "Cormorant Garamond",serif;color:#7d2433;margin:6px 0 2px}
+.e-letter span{font:20px "Marck Script",cursive;color:#6b4c2a}
+.e-pocket{inset:0;border-radius:6px;z-index:3;background:linear-gradient(200deg,#efd8b0,#dcb985 60%,#cfa86f);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.e-pocket:after{content:"";position:absolute;inset:0;background:linear-gradient(146deg,transparent 49.7%,rgba(120,80,35,.22) 50%,transparent 50.3%),linear-gradient(214deg,transparent 49.7%,rgba(120,80,35,.22) 50%,transparent 50.3%)}
+.e-flap{left:0;right:0;top:0;height:57%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.4s var(--io) .35s,z-index 0s 1.05s}
+.e-flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.e-flap i:first-child{background:linear-gradient(180deg,#f3dfba,#dcb680)}
+.e-flap i:last-child{background:linear-gradient(0deg,#b08452,#8f6a3e);transform:rotateX(180deg)}
+.e-seal{left:50%;top:57%;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:6;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b84a58,#7c1b2b 60%,#5a1220);box-shadow:0 8px 20px rgba(60,8,18,.55),inset 0 -3px 6px rgba(0,0,0,.3),inset 0 2px 4px rgba(255,255,255,.15);display:grid;place-items:center;transition:opacity .8s var(--soft),transform 1s var(--out)}
+.e-seal:before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(255,210,200,.25)}
+.e-seal span{font:italic 400 24px "Cormorant Garamond",serif;color:#f1c9c4}
+.env.open .e-seal{opacity:0;transform:scale(.6)}
+.env.open .e-flap{transform:rotateX(180deg);z-index:1}
+.env.open .e-letter{transform:translateY(-58%)}
+@keyframes hover{0%,100%{transform:translateY(0) rotateX(4deg)}50%{transform:translateY(-6px) rotateX(-2deg)}}
+.btn{position:relative;border:1px solid rgba(217,180,108,.55);background:transparent;color:var(--gold2);cursor:pointer;padding:16px 38px;border-radius:99px;font:400 12px Manrope;letter-spacing:.32em;text-transform:uppercase;overflow:hidden;transition:color .6s var(--soft),border-color .6s;isolation:isolate}
+.btn:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#e9cf95,#c9a057);transform:translateY(101%);transition:transform .7s var(--io)}
+.btn:hover{color:#1a1206}.btn:hover:before{transform:none}
+.intro-in .btn,.intro-in .hint{opacity:0;transition:opacity 1.4s var(--soft) 1.7s}
+.intro-in.on .btn,.intro-in.on .hint{opacity:1}
+.hint{display:block;margin-top:18px;color:var(--mut);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.intro-in.hide .btn,.intro-in.hide .hint,.intro-in.hide .label,.intro-in.hide h1{opacity:0!important;transition:opacity .8s var(--soft)!important}
+
+/* ---------- первый экран ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;align-items:end}
+.hero .ph{position:absolute;inset:-8% 0;overflow:hidden}
+.hero .ph img{transform:scale(1.18);transition:transform 6s cubic-bezier(.2,.6,.2,1),filter 3s var(--soft);filter:brightness(.6) saturate(.9)}
+.ready .hero .ph img{transform:scale(1.02);filter:brightness(.92) saturate(1)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.6) 0%,rgba(5,7,15,0) 30%,rgba(5,7,15,.1) 50%,rgba(5,7,15,.85) 82%,var(--ink) 100%),radial-gradient(120% 80% at 50% 40%,transparent 50%,rgba(5,7,15,.5))}
+.hero .cap{position:relative;z-index:4;padding:0 24px 15vh;text-align:center;max-width:960px;margin:0 auto;width:100%}
+.hero .label{opacity:0;transition:opacity 1.6s var(--soft) .3s}
+.ready .hero .label{opacity:1}
+.ready .hero .label:before,.ready .hero .label:after{transform:scaleX(1)}
+.ready .hero .label span{opacity:1}
+.hero h2{font:italic 300 clamp(54px,13vw,132px)/.98 "Cormorant Garamond",serif;margin:24px 0 22px;text-shadow:0 20px 60px rgba(0,0,0,.5)}
+.hero p{color:#cfd4e6;max-width:440px;margin:0 auto;opacity:0;transition:opacity 2s var(--soft) 2.2s}
+.ready .hero p{opacity:1}
+.scroll{position:absolute;left:50%;bottom:28px;z-index:4;transform:translateX(-50%);width:1px;height:56px;background:rgba(255,255,255,.12);overflow:hidden;opacity:0;transition:opacity 1.5s 3s}
+.ready .scroll{opacity:1}
+.scroll:after{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:var(--gold);animation:drip 2.6s var(--io) infinite}
+@keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* ---------- секции ---------- */
+section{position:relative;padding:140px 24px}
+.wrap{max-width:1080px;margin:0 auto;position:relative}
+.head{text-align:center;margin-bottom:80px}
+.head h3{font:italic 300 clamp(44px,9vw,84px)/1.02 "Cormorant Garamond",serif;margin-top:18px}
+.head p{color:var(--mut);margin-top:14px}
+
+/* ---------- отсчёт ---------- */
+.count{display:flex;justify-content:center;align-items:flex-start}
+.unit{padding:0 clamp(12px,4vw,44px);text-align:center;position:relative}
+.unit+.unit:before{content:"";position:absolute;left:0;top:8%;height:62%;width:1px;background:var(--line);transform:scaleY(0);transition:transform 1.4s var(--io) .6s}
+.on .unit+.unit:before{transform:scaleY(1)}
+.digits{display:flex;justify-content:center;font:200 clamp(44px,11.5vw,104px)/1 Manrope,sans-serif;color:var(--gold2);height:1em}
+.dg{display:block;height:1em;overflow:hidden;width:.64em}
+.st{display:flex;flex-direction:column;transition:transform 1s var(--io)}
+.st span{display:block;height:1em;line-height:1em;text-align:center}
+.st.snap{transition:none}
+.unit em{display:block;margin-top:16px;font-style:normal;font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--mut)}
+
+/* ---------- история ---------- */
+.ch{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,110px);align-items:center;margin-bottom:170px}
+.ch:last-child{margin-bottom:0}
+.ch:nth-child(even) .ph{order:2}
+.ch .ph{position:relative}
+.ch .frame{position:absolute;inset:18px -18px -18px 18px;bottom:auto;aspect-ratio:4/5;border:1px solid var(--line);opacity:0;transform:translate(-12px,-12px);transition:opacity 1.6s var(--soft) .9s,transform 2s var(--out) .9s}
+.ch:nth-child(even) .frame{inset:18px 18px -18px -18px;bottom:auto;transform:translate(12px,-12px)}
+.ch.on .frame{opacity:1;transform:none}
+.rev{position:relative;overflow:hidden;aspect-ratio:4/5;clip-path:inset(100% 0 0 0);transition:clip-path 1.8s var(--io)}
+.on .rev{clip-path:inset(0 0 0 0)}
+.rev .pxw{position:absolute;left:0;right:0;top:-10%;height:120%}
+.rev img{transform:scale(1.25);transition:transform 2.6s var(--out)}
+.on .rev img{transform:scale(1)}
+.ch .phcap{margin-top:28px;font:22px "Marck Script",cursive;color:var(--gold);opacity:0;transition:opacity 1.4s var(--soft) 1.4s;text-align:center}
+.ch.on .phcap{opacity:.85}
+.ch .no{display:block;font:italic 300 clamp(72px,12vw,130px)/1 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px rgba(217,180,108,.45);margin-bottom:6px;opacity:0;transition:opacity 2s var(--soft) .2s}
+.ch.on .no{opacity:1}
+.ch .date{display:block;font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+.ch h4{font:italic 300 clamp(38px,5.4vw,56px)/1.05 "Cormorant Garamond",serif;margin:14px 0 20px}
+.ch p{color:#bfc6dc;max-width:420px}
+.ch .rule{display:block;width:60px;height:1px;background:var(--gold);margin-top:30px;transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--io) 1.2s}
+.ch.on .rule{transform:scaleX(1)}
+
+/* ---------- галерея ---------- */
+.gal{padding-left:0;padding-right:0}
+.sl{position:relative;height:calc(min(70vw,380px)*1.3334 + 10px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+.sl.drag{cursor:grabbing}
+.sl figure{position:absolute;left:50%;top:50%;width:min(70vw,380px);aspect-ratio:3/4;overflow:hidden}
+.sl figure img{pointer-events:none;width:130%;max-width:none;margin-left:-15%}
+.gnav{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:40px;padding:0 24px}
+.gnav button{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:none;color:var(--gold2);cursor:pointer;font:300 18px Manrope;transition:border-color .5s,background .5s}
+.gnav button:hover{border-color:var(--gold);background:rgba(217,180,108,.08)}
+.gmid{min-width:150px;text-align:center}
+.gcap{font:24px "Marck Script",cursive;color:var(--gold2);height:36px;transition:opacity .5s var(--soft),filter .5s}
+.gcap.out{opacity:0;filter:blur(4px)}
+.gcount{font-size:11px;letter-spacing:.3em;color:var(--mut);margin-top:6px}
+.gbar{height:1px;background:rgba(255,255,255,.12);margin-top:10px;position:relative}
+.gbar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width .8s var(--io)}
+#lb{position:fixed;inset:0;z-index:70;background:rgba(3,4,10,.95);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .8s var(--soft),visibility .8s;padding:24px;cursor:zoom-out}
+#lb.on{opacity:1;visibility:visible}
+#lb img{width:auto;height:auto;max-width:100%;max-height:88vh;transform:scale(.96);transition:transform 1.2s var(--out)}
+#lb.on img{transform:none}
+
+/* ---------- причины ---------- */
+.rs{list-style:none;max-width:820px;margin:0 auto}
+.rs li{position:relative;display:grid;grid-template-columns:clamp(54px,10vw,90px) 1fr;align-items:baseline;padding:30px 0}
+.rs li:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--io)}
+.rs li:last-child:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--io) .3s}
+.rs li.on:before,.rs li.on:after{transform:scaleX(1)}
+.rs .n{font:italic 300 20px "Cormorant Garamond",serif;color:var(--gold);opacity:0;transition:opacity 1.2s var(--soft) .3s}
+.rs li.on .n{opacity:1}
+.rs .t{font:italic 300 clamp(26px,5vw,40px)/1.2 "Cormorant Garamond",serif}
+
+/* ---------- письмо ---------- */
+.paper{max-width:720px;margin:0 auto;background:var(--cream);color:#3a2f30;padding:clamp(44px,8vw,80px) clamp(28px,7vw,80px);position:relative;box-shadow:0 60px 140px rgba(0,0,0,.55);opacity:0;transform:translateY(40px);transition:opacity 1.6s var(--soft),transform 2s var(--out)}
+.paper.on{opacity:1;transform:none}
+.paper:before{content:"";position:absolute;inset:14px;border:1px solid rgba(150,110,60,.25);pointer-events:none}
+.paper .to{font:italic 400 clamp(30px,6vw,40px)/1.2 "Cormorant Garamond",serif;color:#7d2433;margin-bottom:22px;opacity:0;transition:opacity 1.4s var(--soft) .3s}
+.paper.on .to{opacity:1}
+.paper .body{font:italic 400 clamp(21px,4.4vw,26px)/1.6 "Cormorant Garamond",serif}
+.lw{opacity:0;filter:blur(5px);transition:opacity 1.1s var(--soft),filter 1.1s var(--soft);transition-delay:var(--d)}
+.paper.on .lw{opacity:1;filter:none}
+.sign{display:block;text-align:right;margin-top:30px;font:clamp(34px,7vw,44px) "Marck Script",cursive;color:#7d2433;clip-path:inset(0 100% 0 0);transition:clip-path 2.2s var(--soft);transition-delay:var(--sd)}
+.paper.on .sign{clip-path:inset(0 -10% 0 0)}
+
+/* ---------- финал ---------- */
+.final{min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:160px 24px 120px}
+.final .bg{position:absolute;inset:0;opacity:0;transition:opacity 3.4s var(--soft)}
+.final .bg img{transform:scale(1.2);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+.final .bg:after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,rgba(5,7,15,.35),rgba(5,7,15,.85) 80%,var(--ink))}
+.final.open .bg{opacity:1}.final.open .bg img{transform:scale(1)}
+.final .in{position:relative;z-index:2;width:100%}
+.final h3{font:italic 300 clamp(48px,11vw,110px)/1 "Cormorant Garamond",serif;margin-top:18px}
+.final .t2{display:none}.final.open .t1{display:none}.final.open .t2{display:inline}
+.sealwrap{position:relative;width:120px;height:120px;margin:70px auto 26px;transition:opacity 1.2s var(--soft),transform 1.6s var(--out)}
+.final.open .sealwrap{opacity:0!important;transform:scale(.8)!important;pointer-events:none}
+.sealbtn{position:relative;width:100%;height:100%;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#c25362,#7c1b2b 60%,#4f0f1b);box-shadow:0 20px 50px rgba(60,8,18,.6),inset 0 -4px 10px rgba(0,0,0,.35),inset 0 3px 6px rgba(255,255,255,.15);display:grid;place-items:center;transition:transform .8s var(--out)}
+.sealbtn:hover{transform:scale(1.04)}
+.sealbtn:before{content:"";position:absolute;inset:10px;border-radius:50%;border:1px solid rgba(255,210,200,.25)}
+.sealbtn span{font:italic 400 40px "Cormorant Garamond",serif;color:#f1c9c4}
+.halo{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(217,180,108,.5);animation:halo 3.6s var(--soft) infinite;pointer-events:none}
+.halo+.halo{animation-delay:1.8s}
+@keyframes halo{from{transform:scale(1);opacity:.7}to{transform:scale(2.1);opacity:0}}
+.sealhint{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--mut)}
+.final.open .sealhint{opacity:0!important;transition:opacity .8s!important}
+#flash{position:fixed;inset:0;z-index:59;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,236,200,.9),rgba(255,200,130,.3) 30%,transparent 65%);opacity:0}
+#flash.go{animation:flash 2.6s var(--soft) forwards}
+@keyframes flash{0%{opacity:0;transform:scale(.3)}18%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.giftcard{max-width:460px;margin:-120px auto 0;padding:48px 34px 44px;position:relative;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(217,180,108,.35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;transform:translateY(40px);visibility:hidden;transition:opacity 1.8s var(--soft) 2.2s,transform 2.2s var(--out) 2.2s,visibility 0s 2.2s}
+.giftcard:before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,180,108,.15);pointer-events:none}
+.final.open .giftcard{opacity:1;transform:none;visibility:visible}
+.giftcard h4{font:italic 300 clamp(38px,8vw,52px)/1.05 "Cormorant Garamond",serif;color:var(--gold2);margin:18px 0 16px}
+.giftcard p{color:#cfd4e6;font-size:15px}
+.giftcard .note{font:26px "Marck Script",cursive;color:var(--gold);margin-top:22px}
+footer{position:relative;z-index:2;text-align:center;padding:40px 20px 70px;color:var(--mut);font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+
+/* ---------- музыка ---------- */
+#mus{position:fixed;right:18px;bottom:18px;z-index:55;width:50px;height:50px;border-radius:50%;border:1px solid rgba(217,180,108,.35);background:rgba(8,11,24,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity 1.2s var(--soft),visibility 1.2s}
+#mus.show{opacity:1;visibility:visible}
+#mus .bars{display:flex;gap:3px;align-items:center;height:16px}
+#mus .bars i{width:2px;height:16px;background:var(--gold2);border-radius:2px;animation:eq 1.3s var(--soft) infinite alternate}
+#mus .bars i:nth-child(2){animation-delay:-.4s}#mus .bars i:nth-child(3){animation-delay:-.8s}#mus .bars i:nth-child(4){animation-delay:-.2s}
+#mus.off .bars i{animation:none;transform:scaleY(.15)}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+
+@media(max-width:780px){
+ section{padding:110px 22px}
+ .head{margin-bottom:56px}
+ .ch{grid-template-columns:1fr;gap:34px;margin-bottom:120px}
+ .ch:nth-child(even) .ph{order:0}
+ .ch .ph{margin-right:18px}
+ .ch:nth-child(even) .ph{margin:0 0 0 18px}
+ .gal{padding-left:0;padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body class="locked">
+<div class="sky"><i></i><i></i></div>
+<canvas id="snow"></canvas>
+<div class="grain"></div>
+<div id="prog"></div>
+<div id="flash"></div>
+
+<div id="intro">
+  <div class="intro-in" id="introIn">
+    <div class="label"><span>для тебя</span></div>
+    <h1 id="introName">Аня</h1>
+    <div class="env-wrap">
+      <div class="env" id="env">
+        <div class="e-back"></div>
+        <div class="e-letter"><div><small>с новым годом</small><b id="envTo"></b><span id="envFrom"></span></div></div>
+        <div class="e-pocket"></div>
+        <div class="e-flap"><i></i><i></i></div>
+        <div class="e-seal"><span>♥</span></div>
+      </div>
+    </div>
+    <button class="btn" id="open">Открыть письмо</button>
+    <span class="hint">лучше со звуком</span>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <div class="ph"><div class="pxw" data-px=".22" style="position:absolute;inset:0"><img src="img/hero.jpg" alt=""></div></div>
+    <div class="shade"></div>
+    <div class="lights" data-swags="3" data-sag="52"></div>
+    <div class="cap">
+      <div class="label"><span id="heroKick"></span></div>
+      <h2 id="heroTitle"></h2>
+      <p id="heroSub"></p>
+    </div>
+    <div class="scroll"></div>
+  </header>
+
+  <section data-r>
+    <div class="wrap">
+      <div class="head"><div class="label"><span>совсем скоро</span></div><h3 id="cdTitle"></h3></div>
+      <div class="count fade dl2" id="count"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head" data-r><div class="label"><span>глава за главой</span></div><h3 data-chars>Наша история</h3></div>
+      <div id="chapters"></div>
+    </div>
+  </section>
+
+  <section class="gal" data-r>
+    <div class="lights" data-swags="2" data-sag="38"></div>
+    <div class="wrap" style="padding:0 24px">
+      <div class="head"><div class="label"><span>моменты</span></div><h3 data-chars>Самые тёплые кадры</h3><p class="fade dl3">листай в сторону</p></div>
+    </div>
+    <div class="sl fade dl2" id="sl"></div>
+    <div class="gnav fade dl3">
+      <button id="prev" aria-label="Назад">←</button>
+      <div class="gmid"><div class="gcap" id="gcap"></div><div class="gcount" id="gcount"></div><div class="gbar"><i id="gbar"></i></div></div>
+      <button id="next" aria-label="Вперёд">→</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head" data-r><div class="label"><span>шесть причин из тысячи</span></div><h3 data-chars>Почему именно ты</h3></div>
+      <ol class="rs" id="rs"></ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head" data-r><div class="label"><span>лично тебе</span></div><h3 data-chars>Письмо</h3></div>
+      <div class="paper" id="paper"><div class="to" id="lto"></div><div class="body" id="lbody"></div><span class="sign" id="lsign"></span></div>
+    </div>
+  </section>
+
+  <section class="final" id="final">
+    <div class="bg"><img src="img/final.jpg" alt=""></div>
+    <div class="lights" data-swags="3" data-sag="44" style="z-index:3"></div>
+    <div class="in" data-r id="finIn">
+      <div class="label"><span>и последнее</span></div>
+      <h3><span class="t1" data-chars>Твой подарок</span><span class="t2" id="t2"></span></h3>
+      <div class="sealwrap fade dl2"><span class="halo"></span><span class="halo"></span><button class="sealbtn" id="seal" aria-label="Открыть подарок"><span>♥</span></button></div>
+      <div class="sealhint fade dl3">коснись печати</div>
+      <div class="giftcard" id="giftcard"></div>
+    </div>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<div id="lb"><img alt=""></div>
+<button id="mus" aria-label="Музыка"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+<canvas id="fx"></canvas>
+
+<script>
+/* ======== ВСЁ, ЧТО МЕНЯЕТСЯ ПОД КЛИЕНТА ======== */
+const CFG={
+  to:"Аня", toDat:"моей Ане", from:"от Димы",
+  kick:"Новый год · 2027",
+  title:"С Новым годом,<br>моя <b>Аня</b>",
+  sub:"Этот год был нашим. Пусть следующий будет ещё теплее.",
+  newYear:"2027-01-01T00:00:00",
+  cdTitle:"До нашего Нового года",
+  story:[
+    {img:"img/s1.jpg",cap:"тот самый день",date:"март 2024",t:"Как мы встретились",p:"Ты попросила помочь завязать коньки. Я до сих пор не умею кататься, но тогда сделал вид, что умею."},
+    {img:"img/s2.jpg",cap:"первое свидание",date:"апрель 2024",t:"Первое свидание",p:"Каток, горячий чай и твой смех, когда я упал три раза подряд. Лучший вечер того года."},
+    {img:"img/s3.jpg",cap:"я понял",date:"лето 2024",t:"Когда я понял",p:"Мы просто шли домой, ты рассказывала что-то смешное, и я понял, что хочу слушать тебя всю жизнь."},
+    {img:"img/s4.jpg",cap:"мы сейчас",date:"декабрь 2026",t:"Сейчас",p:"Почти три года вместе. И мне всё так же хочется держать тебя за руку на любом морозе."}
+  ],
+  gallery:[["img/g1.jpg","за руку"],["img/g2.jpg","кружимся"],["img/g3.jpg","моя красота"],["img/g4.jpg","наш лёд"],["img/g5.jpg","завязываю коньки"],["img/g6.jpg","смотрю на тебя"],["img/g7.jpg","догоняй"]],
+  reasons:["Ты смеёшься так, что смеются все вокруг","С тобой тепло даже в минус тридцать","Ты веришь в меня больше, чем я сам","Твои сонные утренние сообщения","Твой чай — лучший на свете","Потому что это ты. Просто ты"],
+  letterTo:"Моя Аня,",
+  letter:"этот год был очень разным, но в каждом его дне была ты. Спасибо, что терпишь мои шутки, греешь мои руки и всегда находишь нужные слова.\n\nЯ хочу встретить с тобой этот Новый год, и следующий, и ещё много-много других.\n\nЗагадаем одно желание на двоих?",
+  sign:"Твой Дима",
+  finalTitle:"С Новым годом",
+  gift:{kick:"твой подарок",title:"Каток под звёздами",text:"31 декабря, 21:00. Только мы вдвоём. Коньки беру я.",note:"и в этот раз я научусь кататься"},
+  foot:"с любовью · для Ани · 2027"
+};
+
+/* ======== ДАЛЬШЕ НЕ ТРОГАТЬ ======== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* разбивка на буквы: появление из размытия */
+function chars(html,d0=0,step=.045){const t=document.createElement('div');t.innerHTML=html;let i=0,out='';
+ const add=(text,cls)=>text.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){out+=' ';return}out+='<span class="w">'+[...w].map(ch=>`<span class="c ${cls}" style="--d:${(d0+i++*step).toFixed(3)}s">${ch}</span>`).join('')+'</span>'});
+ t.childNodes.forEach(n=>{if(n.nodeType===3)add(n.textContent,'');else if(n.nodeName==='BR')out+='<br>';else add(n.textContent,'g')});return out}
+
+/* заполнение */
+$('#envTo').textContent=CFG.toDat;$('#envFrom').textContent=CFG.from;$('#introName').innerHTML=chars(CFG.to,.4,.08);
+$('#heroKick').textContent=CFG.kick;$('#heroTitle').innerHTML=chars(CFG.title,.5,.05);$('#heroSub').textContent=CFG.sub;
+$('#cdTitle').innerHTML=chars(CFG.cdTitle,.2,.03);
+$$('[data-chars]').forEach(h=>h.innerHTML=chars(h.innerHTML,.2,.04));
+$('#chapters').innerHTML=CFG.story.map((s,i)=>`<article class="ch"><div class="ph"><span class="frame"></span><div class="rev"><div class="pxw" data-px=".1"><img src="${s.img}" alt=""></div></div><div class="phcap">${s.cap}</div></div><div class="tx"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="date fade dl1">${s.date}</span><h4>${chars(s.t,.35,.03)}</h4><p class="fade dl3">${s.p}</p><span class="rule"></span></div></article>`).join('');
+$('#sl').innerHTML=CFG.gallery.map(g=>`<figure><img src="${g[0]}" alt="" draggable="false"></figure>`).join('');
+$('#rs').innerHTML=CFG.reasons.map((r,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${chars(r,.25,.018)}</span></li>`).join('');
+$('#lto').textContent=CFG.letterTo;
+{let i=0;$('#lbody').innerHTML=CFG.letter.split('\n').map(line=>line.split(' ').filter(Boolean).map(w=>`<span class="lw" style="--d:${(.6+i++*.07).toFixed(2)}s">${w}</span>`).join(' ')).join('<br>');$('#lsign').style.setProperty('--sd',(.9+i*.07).toFixed(2)+'s')}
+$('#lsign').textContent=CFG.sign;
+$('#t2').innerHTML=chars(CFG.finalTitle,.2,.06);
+const G=CFG.gift;$('#giftcard').innerHTML=`<div class="label on"><span>${G.kick}</span></div><h4>${G.title}</h4><p>${G.text}</p><div class="note">${G.note}</div>`;
+$('#foot').textContent=CFG.foot;
+
+/* тёплые огоньки */
+function lights(){$$('.lights').forEach(g=>{const W=g.clientWidth,n=+g.dataset.swags||3,sag=+g.dataset.sag||40;let d='';
+ const yAt=x=>4+sag*Math.pow(Math.abs(Math.sin(Math.PI*x*n/W)),.9);
+ for(let x=0;x<=W;x+=3)d+=(x?'L':'M')+x+' '+yAt(x).toFixed(1)+' ';
+ let h=`<svg viewBox="0 0 ${W} 110" preserveAspectRatio="none"><path d="${d}"/></svg>`;const step=W<600?22:28;
+ for(let x=step/2;x<W;x+=step)h+=`<b style="left:${x.toFixed(1)}px;top:${(yAt(x)+3).toFixed(1)}px;--t:${(2.2+Math.random()*2.6).toFixed(2)}s;--d:${(-Math.random()*4).toFixed(2)}s"></b>`;
+ g.innerHTML=h})}
+lights();
+
+/* снег */
+const sc=$('#snow'),sx=sc.getContext('2d');let W,H,fl=[];
+function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;[sc,$('#fx')].forEach(c=>{c.width=W*d;c.height=H*d;c.getContext('2d').setTransform(d,0,0,d,0,0)})}
+rs();
+for(let i=0;i<(W<700?70:130);i++){const z=Math.random();fl.push({x:Math.random()*W,y:Math.random()*H,z,r:.5+z*z*2.6,s:.15+z*.7,w:Math.random()*6.3,o:.15+z*.55})}
+let sy=0;
+function snow(){sx.clearRect(0,0,W,H);
+ for(const f of fl){f.y+=f.s;f.w+=.006+f.z*.006;f.x+=Math.sin(f.w)*(.2+f.z*.35);if(f.y>H+10)f.y=-10;if(f.x>W+10)f.x=-10;if(f.x<-10)f.x=W+10;
+  const y=((f.y-sy*f.z*.12)%(H+20)+H+20)%(H+20)-10;
+  if(f.r>1.9){const g=sx.createRadialGradient(f.x,y,0,f.x,y,f.r*2);g.addColorStop(0,`rgba(255,255,255,${f.o})`);g.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=g;sx.beginPath();sx.arc(f.x,y,f.r*2,0,7);sx.fill()}
+  else{sx.fillStyle=`rgba(255,255,255,${f.o})`;sx.beginPath();sx.arc(f.x,y,f.r,0,7);sx.fill()}}
+ if(!reduce)requestAnimationFrame(snow)}
+requestAnimationFrame(snow);
+
+/* параллакс и прогресс */
+const pxEls=$$('[data-px]');
+function frame(){sy=scrollY;const h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.transform=`scaleX(${h>0?sy/h:0})`;
+ if(!reduce)for(const el of pxEls){const r=el.parentElement.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)continue;const c=r.top+r.height/2-innerHeight/2;el.style.transform=`translate3d(0,${(-c*+el.dataset.px).toFixed(1)}px,0)`}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* появление при прокрутке */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+$$('[data-r],.ch,.rs li,.paper,.gal .lights,.final .lights').forEach(el=>io.observe(el));
+
+/* золотой салют: ракеты + искры со шлейфом */
+const fx=$('#fx').getContext('2d');let P=[],R=[],fxOn=false;
+const FC=['255,243,214','255,217,138','240,198,116','255,190,140','255,255,255'];
+function rocket(x,ty){R.push({x,y:H+10,ty,vy:-(H/60+Math.random()*3),c:FC[(Math.random()*FC.length)|0]});go()}
+function burst(x,y,n,col,spd=4){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.pow(Math.random(),.5)*spd;P.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.006+Math.random()*.006,c:Math.random()<.7?col:FC[(Math.random()*FC.length)|0],tw:Math.random()<.35})}go()}
+function go(){if(!fxOn){fxOn=true;requestAnimationFrame(loop)}}
+function loop(){fx.globalCompositeOperation='destination-out';fx.fillStyle='rgba(0,0,0,.2)';fx.fillRect(0,0,W,H);fx.globalCompositeOperation='lighter';
+ R=R.filter(r=>{r.y+=r.vy;r.vy*=.985;fx.strokeStyle=`rgba(${r.c},.8)`;fx.lineWidth=1.4;fx.beginPath();fx.moveTo(r.x,r.y);fx.lineTo(r.x,r.y+14);fx.stroke();if(r.y<=r.ty||r.vy>-2){burst(r.x,r.y,110,r.c,Math.min(W,H)/170);return false}return true});
+ P=P.filter(p=>p.l>0);for(const p of P){p.px=p.x;p.py=p.y;p.vy+=.035;p.vx*=.982;p.vy*=.982;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;
+  let a=Math.max(p.l,0);if(p.tw&&p.l<.5)a*=Math.random()<.5?.2:1;fx.strokeStyle=`rgba(${p.c},${a})`;fx.lineWidth=1.3;fx.beginPath();fx.moveTo(p.px,p.py);fx.lineTo(p.x,p.y);fx.stroke()}
+ fx.globalCompositeOperation='source-over';
+ if(P.length||R.length)requestAnimationFrame(loop);else{fxOn=false;fx.clearRect(0,0,W,H)}}
+function show(times){let k=0;const t=setInterval(()=>{rocket(W*(.18+Math.random()*.64),H*(.12+Math.random()*.22));if(++k>=times)clearInterval(t)},650)}
+
+/* ===== музыка: Jingle Bells (народная, 1857 г.), мягкая аранжировка. Положи music.mp3 рядом — заиграет он ===== */
+let AC,master,playing=false,timer,audioEl=null,noiseBuf;
+const mf=n=>440*Math.pow(2,(n-69)/12);
+function bell(t,n,v,dec=1.8){const g=AC.createGain();g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+dec);
+ [[1,1],[2,.25],[3.01,.08],[4.2,.04]].forEach(([m,a])=>{const o=AC.createOscillator(),og=AC.createGain();o.type='sine';o.frequency.value=mf(n)*m;og.gain.value=a;o.connect(og).connect(g);o.start(t);o.stop(t+dec+.05)})}
+function bass(t,n){const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=600;o.type='triangle';o.frequency.value=mf(n);o.connect(f).connect(g).connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.14,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.start(t);o.stop(t+.75)}
+function jingle(t,v){const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=9000;f.Q.value=1.2;const g=AC.createGain();s.connect(f).connect(g).connect(master);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);s.start(t);s.stop(t+.14)}
+const L1=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4]];
+const L2=[[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
+const L4=[[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
+const SONG=[...L1,...L2,...L1,...L4];
+const BARS=['C','C','C','C','F','C','D','G','C','C','C','C','F','C','G','C'];
+const CHD={C:[[48,55],[60,64,67]],F:[[41,48],[60,65,69]],D:[[38,45],[62,66,72]],G:[[43,50],[59,62,67]]};
+const BEAT=.34,LOOP=64,ev=[];
+(()=>{let b=0;SONG.forEach(([n,d])=>{ev.push([b,'m',n]);b+=d});for(let i=0;i<16;i++){const c=CHD[BARS[i]];ev.push([i*4,'b',c[0][0]]);ev.push([i*4+2,'b',c[0][1]]);ev.push([i*4,'c',c[1]]);ev.push([i*4+2,'c',c[1]])}for(let i=0;i<LOOP;i++)ev.push([i,'j',.035]);ev.sort((a,b)=>a[0]-b[0])})();
+let t0=0,loopN=0,ei=0;
+function sched(){const ahead=AC.currentTime+1.4;for(;;){const e=ev[ei],t=t0+(loopN*LOOP+e[0])*BEAT;if(t>ahead)break;
+ if(e[1]==='m')bell(t,e[2]+12,.12);else if(e[1]==='b')bass(t,e[2]);else if(e[1]==='c')e[2].forEach((n,k)=>bell(t+k*.03,n+12,.025,1.4));else jingle(t,e[2]);
+ if(++ei>=ev.length){ei=0;loopN++}}}
+function startSynth(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();noiseBuf=AC.createBuffer(1,AC.sampleRate*.2,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  master=AC.createGain();const comp=AC.createDynamicsCompressor(),conv=AC.createConvolver(),len=AC.sampleRate*3.2,buf=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const x=buf.getChannelData(c);for(let i=0;i<len;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}conv.buffer=buf;const wet=AC.createGain();wet.gain.value=.42;
+  master.connect(comp);master.connect(conv).connect(wet).connect(comp);comp.connect(AC.destination)}
+ AC.resume();master.gain.cancelScheduledValues(AC.currentTime);master.gain.setValueAtTime(.0001,AC.currentTime);master.gain.exponentialRampToValueAtTime(.75,AC.currentTime+2.5);
+ t0=AC.currentTime+.2;loopN=0;ei=0;clearInterval(timer);sched();timer=setInterval(sched,250)}
+function stopSynth(){if(!AC)return;master.gain.setTargetAtTime(.0001,AC.currentTime,.3);setTimeout(()=>{if(!playing)clearInterval(timer)},1200)}
+function music(on){playing=on;$('#mus').classList.toggle('off',!on);if(audioEl){on?audioEl.play():audioEl.pause();return}on?startSynth():stopSynth()}
+$('#mus').onclick=()=>music(!playing);
+
+/* интро */
+setTimeout(()=>$('#introIn').classList.add('on'),150);
+$('#open').onclick=()=>{
+ $('#open').disabled=true;$('#introIn').classList.add('hide');$('#env').classList.add('open');
+ const a=new Audio('music.mp3');a.loop=true;a.volume=.8;
+ a.play().then(()=>{audioEl=a;playing=true}).catch(()=>music(true)).finally(()=>setTimeout(()=>$('#mus').classList.add('show'),3000));
+ setTimeout(()=>{$('#intro').classList.add('gone');document.body.classList.remove('locked');document.body.classList.add('ready');lights()},3100);
+};
+
+/* отсчёт: барабаны с цифрами */
+const NY=new Date(CFG.newYear).getTime();
+const left=()=>Math.max(0,Math.floor((NY-Date.now())/1000));
+const dDays=Math.max(2,String(Math.floor(left()/86400)).length);
+const UNITS=[['d','дней',Array(dDays).fill(10)],['h','часов',[3,10]],['m','минут',[6,10]],['s','секунд',[6,10]]];
+const cols={};
+$('#count').innerHTML=UNITS.map(([k,lab,bases])=>`<div class="unit"><div class="digits">${bases.map((b,i)=>`<span class="dg"><span class="st" id="st-${k}${i}">${[b-1,...Array.from({length:b},(_,j)=>j)].map(x=>`<span>${x}</span>`).join('')}</span></span>`).join('')}</div><em>${lab}</em></div>`).join('');
+UNITS.forEach(([k,,bases])=>bases.forEach((b,i)=>cols[k+i]={el:$('#st-'+k+i),b,cur:null,snap:null}));
+function place(c,idx,anim){c.el.classList.toggle('snap',!anim);c.el.style.transform=`translateY(${-idx}em)`}
+function setD(c,n){if(c.cur===n)return;if(c.snap!==null){place(c,c.snap,false);void c.el.offsetHeight;c.snap=null}
+ if(c.cur===null||document.hidden){place(c,n+1,false);c.cur=n;return}
+ if(c.cur===0&&n===c.b-1){place(c,0,true);c.snap=n+1;setTimeout(()=>{if(c.snap!==null){place(c,c.snap,false);c.snap=null}},1050)}
+ else place(c,n+1,true);c.cur=n}
+function cd(){const s=left(),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+ UNITS.forEach(([k,,bases])=>{const str=String(v[k]).padStart(bases.length,'0');bases.forEach((b,i)=>setD(cols[k+i],+str[i]))})}
+cd();setInterval(cd,1000);
+
+/* галерея */
+const sl=$('#sl'),items=[...sl.children],N=items.length,imgs=items.map(f=>f.querySelector('img'));let cur=0,target=0,drag=null,run=false,shown=-1;
+const IW=()=>Math.min(innerWidth*.7,380),SP=()=>IW()*1.04;
+function layout(){items.forEach((el,i)=>{const p=i-cur,a=Math.abs(p);
+ el.style.transform=`translate3d(calc(-50% + ${(p*SP()).toFixed(1)}px),-50%,0) scale(${(1-Math.min(a,1)*.14).toFixed(4)})`;
+ el.style.opacity=(1-Math.min(a,2)*.38).toFixed(3);el.style.zIndex=10-Math.round(a);imgs[i].style.transform=`translate3d(${(-p*IW()*.12).toFixed(1)}px,0,0)`;el.style.filter=`brightness(${(1-Math.min(a,1)*.45).toFixed(3)})`});
+ const ri=Math.max(0,Math.min(N-1,Math.round(cur)));if(ri!==shown){shown=ri;const gc=$('#gcap');gc.classList.add('out');clearTimeout(gc._t);gc._t=setTimeout(()=>{gc.textContent=CFG.gallery[ri][1];gc.classList.remove('out')},300);$('#gcount').textContent=String(ri+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('#gbar').style.width=((ri+1)/N*100)+'%'}}
+function anim(){if(!drag)cur+=(target-cur)*.075;layout();if(drag||Math.abs(target-cur)>.0005)requestAnimationFrame(anim);else{cur=target;layout();run=false}}
+function goTo(t){target=Math.max(0,Math.min(N-1,t));if(!run){run=true;requestAnimationFrame(anim)}}
+sl.addEventListener('pointerdown',e=>{drag={x:e.clientX,c:cur,lx:e.clientX,lt:performance.now(),v:0,moved:false,id:e.pointerId};sl.classList.add('drag');if(!run){run=true;requestAnimationFrame(anim)}});
+sl.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)>6){drag.moved=true;try{sl.setPointerCapture(drag.id)}catch(_){}}if(!drag.moved)return;let c=drag.c-dx/SP();if(c<0)c*=.3;if(c>N-1)c=N-1+(c-N+1)*.3;cur=c;const now=performance.now();drag.v=(e.clientX-drag.lx)/Math.max(1,now-drag.lt);drag.lx=e.clientX;drag.lt=now});
+function endDrag(e){if(!drag)return;const d=drag;drag=null;sl.classList.remove('drag');
+ if(!d.moved){const f=e.target.closest&&e.target.closest('figure');if(f){const i=items.indexOf(f);if(i===Math.round(cur)){$('#lb img').src=f.querySelector('img').src;$('#lb').classList.add('on')}else goTo(i)}else goTo(Math.round(cur));return}
+ const fl=Math.max(-1,Math.min(1,d.v*180/SP()));goTo(Math.round(cur-fl))}
+sl.addEventListener('pointerup',endDrag);sl.addEventListener('pointercancel',endDrag);
+let wAcc=0,wT=0;sl.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)&&!e.shiftKey)return;e.preventDefault();wAcc+=e.shiftKey?e.deltaY:e.deltaX;const now=Date.now();if(Math.abs(wAcc)>40&&now-wT>350){goTo(Math.round(target)+Math.sign(wAcc));wAcc=0;wT=now}},{passive:false});
+$('#prev').onclick=()=>goTo(Math.round(target)-1);$('#next').onclick=()=>goTo(Math.round(target)+1);
+addEventListener('keydown',e=>{const r=sl.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){if(e.key==='ArrowLeft')goTo(Math.round(target)-1);if(e.key==='ArrowRight')goTo(Math.round(target)+1)}if(e.key==='Escape')$('#lb').classList.remove('on')});
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+layout();
+addEventListener('resize',()=>{rs();layout();lights()});
+
+/* финал */
+$('#seal').onclick=()=>{const f=$('#final');if(f.classList.contains('open'))return;
+ const r=$('#seal').getBoundingClientRect(),fl=$('#flash');fl.style.setProperty('--x',(r.left+r.width/2)+'px');fl.style.setProperty('--y',(r.top+r.height/2)+'px');fl.classList.add('go');
+ setTimeout(()=>{f.classList.add('open');const fi=$('#finIn');fi.classList.remove('on');void fi.offsetWidth;fi.classList.add('on')},500);
+ setTimeout(()=>show(7),1100);if(navigator.vibrate)navigator.vibrate(18)};
+</script>
+</body>
+</html>
