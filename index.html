@@ -48,7 +48,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-b
 .card .ic{width:44px;height:44px;border-radius:12px;background:rgba(124,108,255,.14);color:var(--acc);display:grid;place-items:center;margin-bottom:16px;font-size:22px}
 .card b{display:block;font-size:17px;margin-bottom:6px}.card p{color:var(--muted);font-size:15px}
 .price{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,#1c1a33,#16181f);border:1px solid var(--line);border-radius:26px;padding:48px}
-.price .sum{font-size:64px;font-weight:800;letter-spacing:-.04em}.price .sum small{font-size:20px;color:var(--muted);font-weight:500}
+.price .sum{font-size:64px;font-weight:800;letter-spacing:-.04em}.price .sum small{font-size:20px;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:6px}
 .price ul{list-style:none;display:grid;gap:12px}
 .price li{padding-left:30px;position:relative}.price li:before{content:"✓";position:absolute;left:0;color:var(--acc2);font-weight:800}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
@@ -96,6 +96,36 @@ details p{color:var(--muted);margin-top:12px}
 footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 @media(max-width:960px){.grid{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.price{grid-template-columns:1fr;padding:32px}.steps{grid-template-columns:1fr}.menu{display:none}}
 @media(max-width:620px){.grid,.feat{grid-template-columns:1fr}.hero{padding:70px 0 60px}section{padding:64px 0}.facts{gap:28px}}
+
+/* ---- визуал v2 ---- */
+::selection{background:rgba(124,108,255,.45)}
+html{scrollbar-color:#2c2f3d var(--bg)}
+section,[id]{scroll-margin-top:84px}
+body{position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 85% -10%,rgba(124,108,255,.20),transparent 60%),radial-gradient(700px 480px at -10% 35%,rgba(61,220,151,.07),transparent 60%),radial-gradient(800px 600px at 110% 90%,rgba(168,85,247,.10),transparent 60%)}
+.hero{position:relative}
+.hero:before{content:"";position:absolute;inset:-40px -200px 0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 40% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 40% 40%,#000 30%,transparent 75%)}
+h1 em{background:linear-gradient(100deg,#8f7dff 10%,#c084fc 55%,#3ddc97 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-acc{background:linear-gradient(135deg,#7c6cff,#9b6cff)}
+.card,.step,details,.work{transition:transform .3s,border-color .3s,box-shadow .3s,background .3s}
+.card:hover,.step:hover{transform:translateY(-4px);border-color:rgba(124,108,255,.55);box-shadow:0 24px 48px -28px rgba(124,108,255,.55)}
+.card .ic{transition:transform .3s}.card:hover .ic{transform:scale(1.08) rotate(-4deg)}
+.step:before{background:linear-gradient(135deg,#7c6cff,#b06cff);box-shadow:0 8px 20px -6px rgba(124,108,255,.7)}
+details:hover{border-color:#34384a}details[open]{border-color:rgba(124,108,255,.5);background:linear-gradient(135deg,#1b1931,#16181f)}
+.price{position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(124,108,255,.35),0 40px 90px -50px rgba(124,108,255,.6)}
+.price:after{content:"";position:absolute;width:420px;height:420px;right:-140px;top:-180px;border-radius:50%;background:radial-gradient(rgba(124,108,255,.22),transparent 65%);pointer-events:none}
+.price .sum{background:linear-gradient(180deg,#fff 30%,#b9b2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price .sum small{-webkit-text-fill-color:var(--muted)}
+.contact{position:relative;overflow:hidden;background:radial-gradient(600px 300px at 50% 0%,rgba(124,108,255,.28),transparent 70%),linear-gradient(160deg,#1c1936,#14161d 70%);border-color:rgba(124,108,255,.4)}
+.contact h2{font-size:clamp(32px,4.4vw,50px)}
+.work img{transition:filter .3s}.work:hover img{filter:brightness(1.06) saturate(1.08)}
+.menu a{position:relative}.menu a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--acc);transform:scaleX(0);transition:transform .25s}.menu a:hover:after{transform:scaleX(1)}
+.ft{display:flex;flex-direction:column;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:36px}
+.ft .logo{font-size:18px}.ft-links{display:flex;gap:10px}
+.ft small{color:var(--muted);font-size:13px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .6s ease,border-color .3s,box-shadow .3s,background .3s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:620px){.hero{padding:44px 20px 48px}.price .sum{font-size:48px;line-height:1.1}.price .sum small{font-size:17px;display:inline-block}.price{padding:26px}.contact{padding:44px 18px}}
 </style>
 </head>
 <body>
@@ -215,6 +245,12 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
 <div class="cta"><a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn btn-wa" href="https://wa.me/79876239014" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn btn-max" href="https://max.ru/u/f9LHodD0cOILSu0OgD1T13d56TmK-mSNj3deQ44KT-67nct1pdGklLUxySo" target="_blank" rel="noopener">Написать в MAX</a></div>
 </div></div></section>
 </main>
-<footer>© 2026 · Well Studio · сайты и Telegram-боты для малого бизнеса</footer>
+<footer><div class="wrap ft"><a class="logo" href="#"><img src="img/logo.png?v=2" alt="" width="30" height="30"><b class="lt">Well<span>.</span>Studio</b></a><div class="ft-links"><a class="ic-btn" href="https://t.me/welltxt" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.9 4.6 18.8 19.3c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 13.2 2.2 11.8c-1-.3-1-1 .2-1.5L20.6 3.2c.8-.3 1.6.2 1.3 1.4z"/></svg></a><a class="ic-btn" href="https://wa.me/79876239014" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a><a class="ic-btn" href="https://max.ru/u/f9LHodD0cOILSu0OgD1T13d56TmK-mSNj3deQ44KT-67nct1pdGklLUxySo" target="_blank" rel="noopener" aria-label="Написать в MAX" title="MAX"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><path fill="url(#mxg)" d="M12 2.5a9.5 9.5 0 0 0-8.3 14.1L2.5 21.5l5-1.2A9.5 9.5 0 1 0 12 2.5zm0 4.3a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 0 1 0-10.4z"/></svg></a></div><small>© 2026 · сайты и боты для малого бизнеса</small></div></footer>
+<script>
+(function(){var els=document.querySelectorAll('section h2,.sub,.card,.step,.work,details,.price,.contact,.bot,.menu-card');
+if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.transitionDelay=''},1200)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(el,k){el.classList.add('rv');var sib=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;el.style.transitionDelay=Math.min(sib,5)*70+'ms';io.observe(el)});})();
+</script>
 </body>
 </html>
