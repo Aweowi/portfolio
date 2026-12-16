@@ -1,257 +1,185 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/png" href="favicon.png?v=2"><link rel="apple-touch-icon" href="img/apple-touch.png"><title>Well Studio — сайты и Telegram-боты для малого бизнеса</title>
-<meta name="description" content="Готовый сайт для салона, барбершопа, кафе, кальянной или сервиса — за 1 день. Бронь и заявки сразу в Telegram или WhatsApp.">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Well Studio: сайты и Telegram-боты для малого бизнеса</title>
+<meta name="description" content="Делаю сайты для салонов, кафе и мастеров. Сначала показываю, как будет выглядеть ваш сайт, потом вы решаете.">
+<link rel="icon" type="image/png" href="favicon.png?v=2"><link rel="apple-touch-icon" href="img/apple-touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e0f13;--surf:#16181f;--line:#262935;--text:#f2f3f7;--muted:#9aa0b2;--acc:#7c6cff;--acc2:#3ddc97}
+:root{--ink:#16181b;--soft:#5a6068;--line:#dfe2e5;--pale:#f3f4f5;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:10;background:rgba(14,15,19,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo img{border-radius:9px}.lt{font-weight:800}.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}.logo span{color:var(--acc)}
-.menu{display:flex;gap:28px;color:var(--muted);font-size:15px}.menu a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:700;font-size:15px;transition:.25s}
-.btn-acc{background:var(--acc);color:#fff;box-shadow:0 12px 32px -12px var(--acc)}.btn-acc:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.btn-ghost{border:1.5px solid var(--line)}.btn-ghost:hover{border-color:var(--acc)}
-.btn-wa{background:#25D366;color:#fff;box-shadow:0 12px 32px -12px #25D366}.btn-wa:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.btn-max{background:linear-gradient(135deg,#3b82f6,#a855f7);color:#fff;box-shadow:0 12px 32px -12px #8b5cf6}.btn-max:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.hd-act{display:flex;gap:10px;align-items:center}.ic-btn{display:inline-flex;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;border:1.5px solid var(--line);transition:.25s}.ic-btn:hover{border-color:var(--acc);transform:translateY(-2px)}.ic-btn svg{width:22px;height:22px;fill:#25D366}
-@media(max-width:620px){.hd-act{gap:6px}.ic-btn{width:38px;height:38px;border-radius:11px}.ic-btn svg{width:19px;height:19px}.hd-act .btn{padding:10px 14px;font-size:14px}.lt{font-size:17px}}
-@media(max-width:400px){.hd-act .btn{display:none}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Geologica,system-ui,sans-serif;font-weight:350;font-size:18px;line-height:1.55;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-weight:650;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,60px)}
+:focus-visible{outline:3px solid #2f7bff;outline-offset:3px;border-radius:6px}
+[id]{scroll-margin-top:84px}
 
-.kicker{display:inline-block;color:var(--acc2);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.035em;font-weight:800;max-width:880px}
-h1 em{font-style:normal;color:var(--acc)}
-.lead{font-size:19px;color:var(--muted);max-width:640px;margin:24px 0 36px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.facts{display:flex;gap:44px;margin-top:64px;flex-wrap:wrap}
-.facts b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em}.facts span{color:var(--muted);font-size:14px}
-section{padding:90px 0}
-h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
-.sub{color:var(--muted);font-size:17px;max-width:620px;margin-bottom:44px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.work{background:var(--surf);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s;display:block}
-.work:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 26px 50px -26px rgba(124,108,255,.45)}
-.work img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
-.work div{padding:18px 20px}.work b{font-size:17px}.work p{color:var(--muted);font-size:14px}
-.work .open{color:var(--acc);font-size:14px;font-weight:700;margin-top:6px;display:inline-block}
-.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:26px}
-.card .ic{width:44px;height:44px;border-radius:12px;background:rgba(124,108,255,.14);color:var(--acc);display:grid;place-items:center;margin-bottom:16px;font-size:22px}
-.card b{display:block;font-size:17px;margin-bottom:6px}.card p{color:var(--muted);font-size:15px}
-.price{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,#1c1a33,#16181f);border:1px solid var(--line);border-radius:26px;padding:48px}
-.price .sum{font-size:64px;font-weight:800;letter-spacing:-.04em}.price .sum small{font-size:20px;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:6px}
-.price ul{list-style:none;display:grid;gap:12px}
-.price li{padding-left:30px;position:relative}.price li:before{content:"✓";position:absolute;left:0;color:var(--acc2);font-weight:800}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
-.step{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:28px;counter-increment:s}
-.step:before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);font-weight:800;margin-bottom:16px}
-.step b{display:block;font-size:18px;margin-bottom:6px}.step p{color:var(--muted);font-size:15px}
-details{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none}summary::-webkit-details-marker{display:none}
-summary:after{content:"+";float:right;color:var(--acc);font-size:22px;line-height:1}details[open] summary:after{content:"–"}
-details p{color:var(--muted);margin-top:12px}
-.contact{text-align:center;background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:64px 24px}
-.contact .cta{justify-content:center;margin-top:28px}
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.svc .card{display:flex;flex-direction:column}.svc .card p{flex:1}
-.svc .pr{margin-top:16px;font-weight:800;font-size:20px;letter-spacing:-.02em}
-.svc .hl{border-color:rgba(124,108,255,.5)}.svc .hl2{background:linear-gradient(135deg,#1f1b3d,#16181f);border-color:var(--acc)}
-.bot{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;margin-top:56px;background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:48px}
-.ticks{list-style:none;display:grid;gap:10px}.ticks li{padding-left:30px;position:relative}.ticks li:before{content:"✓";position:absolute;left:0;color:var(--acc2);font-weight:800}
-.phone{background:#0b141c;border:8px solid #22252f;border-radius:36px;overflow:hidden;max-width:340px;width:100%;justify-self:center;box-shadow:0 30px 60px -30px rgba(124,108,255,.5)}
-.ph-top{display:flex;gap:12px;align-items:center;padding:14px 16px;background:#17212b}
-.ph-top .av{width:38px;height:38px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800;font-size:13px}
-.ph-top b{display:block;font-size:15px}.ph-top small{color:#6c7883;font-size:12px}
-.chat{padding:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.45}
-.m{max-width:85%;padding:9px 13px;border-radius:14px}.m.in{background:#182533;border-bottom-left-radius:4px}.m.out{background:#2b5278;align-self:flex-end;border-bottom-right-radius:4px}
-.kb{display:flex;gap:6px;flex-wrap:wrap}.kb span{flex:1;text-align:center;background:rgba(255,255,255,.07);border-radius:9px;padding:7px 6px;font-size:13px;white-space:nowrap}.kb .on{background:var(--acc)}
-@media(max-width:960px){.svc{grid-template-columns:1fr 1fr}.bot{grid-template-columns:1fr;padding:28px}}
-@media(max-width:620px){.svc{grid-template-columns:1fr}}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:72px 24px 80px}
-.hero h1{font-size:clamp(36px,4.6vw,58px)}
-.note{color:var(--muted);font-size:14px;margin-top:14px}
-.hero .facts{margin-top:40px}
-.menu-card{background:linear-gradient(160deg,#1c1936,#14161d 60%);border:1px solid rgba(124,108,255,.45);border-radius:24px;padding:22px;box-shadow:0 40px 80px -40px rgba(124,108,255,.55)}
-.mc-h{display:flex;justify-content:space-between;align-items:center;margin:2px 6px 14px}.mc-h b{font-size:18px}
-.live{color:var(--acc2);font-size:13px;font-weight:700}
-.row{display:flex;align-items:center;gap:14px;padding:12px 12px;border-radius:14px;transition:.2s}
-.row:hover{background:rgba(255,255,255,.05)}
-.row i{font-style:normal;width:40px;height:40px;flex:none;border-radius:11px;background:rgba(124,108,255,.14);display:grid;place-items:center;font-size:19px}
-.row div{flex:1;min-width:0}.row b{display:block;font-size:15px}.row small{color:var(--muted);font-size:13px}
-.row>span{font-weight:800;white-space:nowrap;font-size:15px}
-.row.best{background:rgba(124,108,255,.14);border:1px solid rgba(124,108,255,.4)}
-.tag{font-style:normal;font-size:11px;background:var(--acc2);color:#0e0f13;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
-.mc-btn{width:100%;justify-content:center;margin-top:14px}
-@media(max-width:960px){.hero{grid-template-columns:1fr;padding:48px 24px 56px}}
-.work b{display:block}.work .st{display:block;font-size:12px;font-weight:700;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}.work ul{list-style:none;margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:6px}.work li{font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:3px 9px}
-footer{color:var(--muted);font-size:14px;text-align:center;padding:40px 0}
-@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.price{grid-template-columns:1fr;padding:32px}.steps{grid-template-columns:1fr}.menu{display:none}}
-@media(max-width:620px){.grid,.feat{grid-template-columns:1fr}.hero{padding:70px 0 60px}section{padding:64px 0}.facts{gap:28px}}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid transparent;transition:border-color .3s}
+header.on{border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:36px;height:72px}
+.logo{font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.nav nav{display:flex;gap:30px}.nav nav a{text-decoration:none;font-size:16px}.nav nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:550;font-size:17px;white-space:nowrap;transition:background .25s,color .25s}
+.btn:hover{background:#3a3f46}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.nav .btn{min-height:44px;padding:0 20px;font-size:16px}
 
-/* ---- визуал v2 ---- */
-::selection{background:rgba(124,108,255,.45)}
-html{scrollbar-color:#2c2f3d var(--bg)}
-section,[id]{scroll-margin-top:84px}
-body{position:relative;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 85% -10%,rgba(124,108,255,.20),transparent 60%),radial-gradient(700px 480px at -10% 35%,rgba(61,220,151,.07),transparent 60%),radial-gradient(800px 600px at 110% 90%,rgba(168,85,247,.10),transparent 60%)}
-.hero{position:relative}
-.hero:before{content:"";position:absolute;inset:-40px -200px 0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 40% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 40% 40%,#000 30%,transparent 75%)}
-h1 em{background:linear-gradient(100deg,#8f7dff 10%,#c084fc 55%,#3ddc97 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn-acc{background:linear-gradient(135deg,#7c6cff,#9b6cff)}
-.card,.step,details,.work{transition:transform .3s,border-color .3s,box-shadow .3s,background .3s}
-.card:hover,.step:hover{transform:translateY(-4px);border-color:rgba(124,108,255,.55);box-shadow:0 24px 48px -28px rgba(124,108,255,.55)}
-.card .ic{transition:transform .3s}.card:hover .ic{transform:scale(1.08) rotate(-4deg)}
-.step:before{background:linear-gradient(135deg,#7c6cff,#b06cff);box-shadow:0 8px 20px -6px rgba(124,108,255,.7)}
-details:hover{border-color:#34384a}details[open]{border-color:rgba(124,108,255,.5);background:linear-gradient(135deg,#1b1931,#16181f)}
-.price{position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(124,108,255,.35),0 40px 90px -50px rgba(124,108,255,.6)}
-.price:after{content:"";position:absolute;width:420px;height:420px;right:-140px;top:-180px;border-radius:50%;background:radial-gradient(rgba(124,108,255,.22),transparent 65%);pointer-events:none}
-.price .sum{background:linear-gradient(180deg,#fff 30%,#b9b2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.price .sum small{-webkit-text-fill-color:var(--muted)}
-.contact{position:relative;overflow:hidden;background:radial-gradient(600px 300px at 50% 0%,rgba(124,108,255,.28),transparent 70%),linear-gradient(160deg,#1c1936,#14161d 70%);border-color:rgba(124,108,255,.4)}
-.contact h2{font-size:clamp(32px,4.4vw,50px)}
-.work img{transition:filter .3s}.work:hover img{filter:brightness(1.06) saturate(1.08)}
-.menu a{position:relative}.menu a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--acc);transform:scaleX(0);transition:transform .25s}.menu a:hover:after{transform:scaleX(1)}
-.ft{display:flex;flex-direction:column;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:36px}
-.ft .logo{font-size:18px}.ft-links{display:flex;gap:10px}
-.ft small{color:var(--muted);font-size:13px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .6s ease,border-color .3s,box-shadow .3s,background .3s}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-@media(max-width:620px){.hero{padding:44px 20px 48px}.price .sum{font-size:48px;line-height:1.1}.price .sum small{font-size:17px;display:inline-block}.price{padding:26px}.contact{padding:44px 18px}}
-.usd{font-size:.78em;opacity:.65;font-weight:inherit;white-space:nowrap}
-</style>
-</head>
-<body>
-<header><div class="wrap nav"><a class="logo" href="#"><img src="img/logo.png?v=2" alt="" width="34" height="34"><b class="lt">Well<span>.</span>Studio</b></a>
-<nav class="menu"><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></nav>
-<div class="hd-act"><a class="ic-btn" href="https://t.me/welltxt" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.9 4.6 18.8 19.3c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 13.2 2.2 11.8c-1-.3-1-1 .2-1.5L20.6 3.2c.8-.3 1.6.2 1.3 1.4z"/></svg></a><a class="ic-btn" href="https://wa.me/qr/4K66JT2ZOW3UJ1" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a><a class="ic-btn" href="https://max.ru/u/f9LHodD0cOILSu0OgD1T13d56TmK-mSNj3deQ44KT-67nct1pdGklLUxySo" target="_blank" rel="noopener" aria-label="Написать в MAX" title="MAX"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><path fill="url(#mxg)" d="M12 2.5a9.5 9.5 0 0 0-8.3 14.1L2.5 21.5l5-1.2A9.5 9.5 0 1 0 12 2.5zm0 4.3a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 0 1 0-10.4z"/></svg></a><a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать</a></div></div></header>
+.hero{overflow:hidden}
+.hero .wrap{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:56px;align-items:center;height:min(760px,calc(100vh - 72px));min-height:580px}
+h1{font-size:clamp(42px,5.1vw,76px)}
+.lead{font-size:21px;color:var(--soft);max-width:31em;margin:26px 0 34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-self:start}
+.phones img{width:100%;border-radius:24px;border:1px solid #00000018}
+.phones div{display:grid;gap:18px;align-content:start}
+.phones div:nth-child(1){margin-top:-150px}.phones div:nth-child(2){margin-top:34px}.phones div:nth-child(3){margin-top:-250px}
+@media(prefers-reduced-motion:no-preference){.phones div{animation:up 1.3s var(--ease) both}.phones div:nth-child(2){animation-name:down}@keyframes up{from{transform:translateY(90px)}}@keyframes down{from{transform:translateY(-90px)}}}
 
+.works-h{padding-top:110px;padding-bottom:56px}.works-h p{color:var(--soft);max-width:36em;margin-top:18px}
+.work{background:var(--bg);color:var(--fg);overflow:hidden}
+.work-in{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:72px;align-items:center;padding-top:96px;padding-bottom:112px}
+.flip .work-t{order:2}.flip .work-in{grid-template-columns:minmax(0,1.38fr) minmax(0,.62fr)}
+.work h3{font-size:clamp(36px,4vw,58px)}
+.work .kind{margin:12px 0 22px;font-weight:550;color:var(--ac)}
+.open{display:inline-block;margin-top:28px;font-weight:600;color:var(--ac);text-underline-offset:6px;text-decoration-thickness:2px}
+.open:hover{text-decoration-thickness:4px}
+.shots{position:relative;display:block;padding-right:11%}
+.desk{width:100%;border-radius:12px;box-shadow:0 30px 60px -24px #00000080}
+.mob{position:absolute;right:0;bottom:-44px;width:23%;border-radius:20px;box-shadow:0 24px 48px -12px #00000090;transition:transform .7s var(--ease)}
+.shots:hover .mob{transform:translateY(-12px)}
+
+.bot{padding:120px 0}.bot .wrap{display:grid;grid-template-columns:1fr 400px;gap:80px;align-items:center}
+.bot p{color:var(--soft);max-width:32em;margin:22px 0 30px}
+.tg{border:1px solid var(--line);background:#dfe8ee;border-radius:22px;overflow:hidden;height:520px;display:flex;flex-direction:column;font-size:16px;line-height:1.4}
+.tg-h{background:#fff;padding:14px 20px;font-weight:600}.tg-h small{display:block;font-weight:350;color:var(--soft);font-size:14px}
+.chat{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:10px 14px;border-radius:16px;background:#fff;align-self:flex-start;border-bottom-left-radius:5px}
+.m.me{background:#2a6f97;color:#fff;align-self:flex-end;border-radius:16px 16px 5px 16px}
+.kb{padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;min-height:70px}
+.kb button{font:inherit;font-size:15px;font-weight:500;min-height:46px;border:0;border-radius:10px;background:#e4edf3;color:#174b69;cursor:pointer}.kb button:hover{background:#cfdfe9}
+.kb button.all{grid-column:1/-1}
+
+.price{background:var(--pale);padding:120px 0}
+.rows{margin-top:48px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1.25fr 260px;gap:32px;align-items:baseline;padding:24px 0;border-bottom:1px solid #cfd3d7}
+.row b{font-weight:600;font-size:22px;letter-spacing:-.02em}.row span{color:var(--soft)}
+.row strong{font-weight:600;font-size:22px;letter-spacing:-.02em;text-align:right;white-space:nowrap}.row strong small{font-weight:350;font-size:15px;color:var(--soft);letter-spacing:0;margin-left:8px}
+.incl{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;margin-top:64px}
+.incl h3{font-size:30px}.incl ul{list-style:none;columns:2;column-gap:40px}.incl li{break-inside:avoid;padding-bottom:14px}
+
+.how{padding:120px 0}.how ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:48px}
+.how b{display:block;font-weight:600;font-size:24px;letter-spacing:-.02em;margin-bottom:10px}.how li p{color:var(--soft)}
+.faq{padding:0 0 120px}.faq .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:64px}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-weight:550;font-size:20px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font-weight:350;font-size:28px;line-height:1}details[open] summary:after{content:"–"}
+details p{color:var(--soft);padding:0 48px 26px 0}
+
+.end{background:var(--ink);color:#fff;padding:120px 0 40px}
+.end h2{font-size:clamp(38px,5.6vw,80px);max-width:14em}.end .lead{color:#b9bec4}
+.end .btn{background:#fff;color:var(--ink)}.end .btn:hover{background:#d9dde1}
+.end .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.end .btn.line:hover{background:#fff;color:var(--ink)}
+.foot{margin-top:110px;color:#9da3aa;font-size:15px}
+
+@media(max-width:980px){
+ .wrap{padding:0 22px}.nav nav{display:none}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;min-height:0;gap:44px;padding-top:44px}
+ .phones{height:380px;gap:12px}.phones img{border-radius:16px}.phones div{gap:12px}
+ .phones div:nth-child(1){margin-top:24px}.phones div:nth-child(2){margin-top:0}.phones div:nth-child(3){margin-top:48px}
+ .work-in,.flip .work-in{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:64px;padding-bottom:88px}.flip .work-t{order:0}
+ .bot .wrap,.incl,.faq .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.how ol{grid-template-columns:1fr;gap:32px}
+ .works-h{padding-top:72px;padding-bottom:40px}.bot,.price,.how{padding:80px 0}.faq{padding-bottom:80px}.end{padding-top:80px}
+}
+@media(max-width:620px){
+ body{font-size:17px}.lead{font-size:18px;margin:20px 0 26px}h1{font-size:clamp(36px,11vw,46px)}
+ .hero .cta .btn,.end .btn{width:100%}.phones{height:300px}
+ .row{grid-template-columns:1fr;gap:4px;padding:20px 0}.row strong{text-align:left;margin-top:6px}
+ .incl ul{columns:1}.tg{height:480px}.mob{width:27%;border-radius:12px;bottom:-40px}details p{padding-right:0}summary{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap nav"><a class="logo" href="#">Well.Studio</a>
+<nav><a href="#works">Работы</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav><a class="btn" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать</a></div></header>
 <main>
-<div class="wrap hero">
-<div class="hero-l">
-<span class="kicker">Сайты и боты для малого бизнеса</span>
-<h1>Больше клиентов<br><em>с&nbsp;сайтом и ботом</em><br>за&nbsp;один день</h1>
-<p class="lead">Делаю сайты и Telegram-боты для салонов, барбершопов, кафе, кальянных и сервисов. Заявки и бронь приходят вам сразу в Telegram или WhatsApp.</p>
-<div class="cta"><a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Получить бесплатный макет</a><a class="btn btn-ghost" href="#works">Смотреть работы</a></div>
-<p class="note">Сначала покажу, как будет выглядеть ваш сайт. Не понравится — ничего не платите.</p>
-<div class="facts"><div><b>1 день</b><span>от заявки до запуска</span></div><div><b>30 дней</b><span>бесплатных правок</span></div><div><b>0 ₽</b><span>за хостинг</span></div></div>
-</div>
-<div class="menu-card">
-<div class="mc-h"><b>Услуги и цены</b><span class="live">● Принимаю заказы</span></div>
-<a class="row" href="#works"><i>🌐</i><div><b>Сайт для бизнеса</b><small>услуги, цены, фото, запись</small></div><span>7 000 ₽ <small class="usd">($80)</small></span></a>
-<a class="row" href="#bot"><i>🤖</i><div><b>Telegram-бот</b><small>запись, бронь, напоминания</small></div><span>от 3 500 ₽ <small class="usd">($40)</small></span></a>
-<a class="row best" href="#services"><i>🚀</i><div><b>Сайт + бот <em class="tag">выгодно</em></b><small>всё вместе со скидкой</small></div><span>от 9 000 ₽ <small class="usd">($105)</small></span></a>
-<a class="row" href="#services"><i>📍</i><div><b>Карточки на картах</b><small>Яндекс, 2ГИС, Google</small></div><span>от 1 000 ₽ <small class="usd">($12)</small></span></a>
-<a class="row" href="#services"><i>🎨</i><div><b>Оформление соцсетей</b><small>ВКонтакте, Telegram-канал</small></div><span>от 1 500 ₽ <small class="usd">($18)</small></span></a>
-<a class="row" href="#services"><i>🛠</i><div><b>Поддержка</b><small>правки сайта и бота</small></div><span>от 500 ₽/мес <small class="usd">($6/мес)</small></span></a>
-<a class="btn btn-acc mc-btn" href="https://t.me/welltxt" target="_blank" rel="noopener">Заказать в Telegram →</a>
-</div>
-</div>
+<section class="hero"><div class="wrap"><div><h1>Сайты для салонов, кафе и мастеров</h1>
+<p class="lead">Меня зовут Роберт. Сначала я бесплатно покажу, как может выглядеть ваш сайт. Понравится, сделаю его целиком за 7 000 ₽.</p>
+<div class="cta"><a class="btn" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn line" href="#works">Посмотреть работы</a></div></div>
+<div class="phones" aria-hidden="true"><div><img src="img/w/hookah-m.jpg" width="390" height="844" alt=""><img src="img/w/nails-m.jpg" width="390" height="844" alt=""><img src="img/w/ceiling-m.jpg" width="390" height="844" alt=""></div><div><img src="img/w/barber-m.jpg" width="390" height="844" alt=""><img src="img/w/cafe-m.jpg" width="390" height="844" alt=""><img src="img/w/tattoo-m.jpg" width="390" height="844" alt=""></div><div><img src="img/w/nails-m.jpg" width="390" height="844" alt=""><img src="img/w/tattoo-m.jpg" width="390" height="844" alt=""><img src="img/w/hookah-m.jpg" width="390" height="844" alt=""></div></div></div></section>
 
-<section id="services"><div class="wrap">
-<h2>Услуги</h2>
-<p class="sub">Не только сайты. Всё, что помогает получать клиентов из интернета, — в одном месте.</p>
-<div class="svc">
-<div class="card hl"><div class="ic">🌐</div><b>Сайт для бизнеса</b><p>Услуги, цены, фото, отзывы, запись. Удобно с телефона, запуск за 1 день.</p><span class="pr">7 000 ₽ <small class="usd">($80)</small></span></div>
-<div class="card"><div class="ic">🤖</div><b>Telegram-бот</b><p>Запись или бронь в пару нажатий, напоминания клиентам, заявки сразу вам в чат.</p><span class="pr">от 3 500 ₽ <small class="usd">($40)</small></span></div>
-<div class="card hl2"><div class="ic">🚀</div><b>Сайт + бот</b><p>Клиент приходит с сайта и записывается через бота. Выгоднее, чем по отдельности.</p><span class="pr">от 9 000 ₽ <small class="usd">($105)</small></span></div>
-<div class="card"><div class="ic">📍</div><b>Карточки на картах</b><p>Оформлю вас на Яндекс Картах, в 2ГИС и Google: фото, услуги, часы, ссылки.</p><span class="pr">от 1 000 ₽ <small class="usd">($12)</small></span></div>
-<div class="card"><div class="ic">🎨</div><b>Оформление соцсетей</b><p>Обложка, аватар и описание для группы ВКонтакте или Telegram-канала.</p><span class="pr">от 1 500 ₽ <small class="usd">($18)</small></span></div>
-<div class="card"><div class="ic">🛠</div><b>Поддержка</b><p>Меняю цены, фото и акции на сайте и в боте, когда вам нужно.</p><span class="pr">от 500 ₽/мес <small class="usd">($6/мес)</small></span></div>
-</div>
+<section id="works"><div class="wrap works-h"><h2>Работы</h2><p>Это демо-сайты с придуманными названиями. Они открываются целиком: можно нажимать кнопки, считать цену и выбирать время.</p></div>
+<article class="work" style="--bg:#4a3322;--fg:#fbf1e2;--ac:#f0c878">
+<div class="wrap work-in">
+<div class="work-t"><h3>Борода и Ко</h3><p class="kind">Барбершоп</p><p>Клиент видит цены и мастеров, выбирает услугу и время и сразу отправляет запись.</p>
+<a class="open" href="demo/barber/" target="_blank">Открыть сайт</a></div>
+<a class="shots" href="demo/barber/" target="_blank" aria-label="Открыть сайт «Борода и Ко»">
+<img class="desk" src="img/w/barber.jpg" width="1440" height="900" alt="Барбершоп «Борода и Ко», сайт на компьютере" loading="lazy">
+<img class="mob" src="img/w/barber-m.jpg" width="390" height="844" alt="Тот же сайт на телефоне" loading="lazy"></a>
+</div></article><article class="work flip" style="--bg:#e6e5df;--fg:#111111;--ac:#c40000">
+<div class="wrap work-in">
+<div class="work-t"><h3>Black Ink</h3><p class="kind">Тату-студия</p><p>Калькулятор сам считает примерную цену тату. Рядом стили, работы и ответы на вопросы.</p>
+<a class="open" href="demo/tattoo/" target="_blank">Открыть сайт</a></div>
+<a class="shots" href="demo/tattoo/" target="_blank" aria-label="Открыть сайт «Black Ink»">
+<img class="desk" src="img/w/tattoo.jpg" width="1440" height="900" alt="Тату-студия «Black Ink», сайт на компьютере" loading="lazy">
+<img class="mob" src="img/w/tattoo-m.jpg" width="390" height="844" alt="Тот же сайт на телефоне" loading="lazy"></a>
+</div></article><article class="work" style="--bg:#1f5a4a;--fg:#fff6e6;--ac:#ffd9a0">
+<div class="wrap work-in">
+<div class="work-t"><h3>Корица и Мята</h3><p class="kind">Кафе</p><p>Меню с ценами, бизнес-ланч, торты на заказ и бронь стола.</p>
+<a class="open" href="demo/cafe/" target="_blank">Открыть сайт</a></div>
+<a class="shots" href="demo/cafe/" target="_blank" aria-label="Открыть сайт «Корица и Мята»">
+<img class="desk" src="img/w/cafe.jpg" width="1440" height="900" alt="Кафе «Корица и Мята», сайт на компьютере" loading="lazy">
+<img class="mob" src="img/w/cafe-m.jpg" width="390" height="844" alt="Тот же сайт на телефоне" loading="lazy"></a>
+</div></article><article class="work flip" style="--bg:#3a1d5e;--fg:#f6efff;--ac:#5fe0ff">
+<div class="wrap work-in">
+<div class="work-t"><h3>Облако</h3><p class="kind">Лаунж-бар</p><p>Гость смотрит залы и афишу, потом бронирует стол на нужный вечер.</p>
+<a class="open" href="demo/hookah/" target="_blank">Открыть сайт</a></div>
+<a class="shots" href="demo/hookah/" target="_blank" aria-label="Открыть сайт «Облако»">
+<img class="desk" src="img/w/hookah.jpg" width="1440" height="900" alt="Лаунж-бар «Облако», сайт на компьютере" loading="lazy">
+<img class="mob" src="img/w/hookah-m.jpg" width="390" height="844" alt="Тот же сайт на телефоне" loading="lazy"></a>
+</div></article><article class="work" style="--bg:#e7def3;--fg:#2b2138;--ac:#5d3f94">
+<div class="wrap work-in">
+<div class="work-t"><h3>Лаванда</h3><p class="kind">Студия маникюра</p><p>Свободное время видно сразу. Есть прайс, работы и подарочные сертификаты.</p>
+<a class="open" href="demo/nails/" target="_blank">Открыть сайт</a></div>
+<a class="shots" href="demo/nails/" target="_blank" aria-label="Открыть сайт «Лаванда»">
+<img class="desk" src="img/w/nails.jpg" width="1440" height="900" alt="Студия маникюра «Лаванда», сайт на компьютере" loading="lazy">
+<img class="mob" src="img/w/nails-m.jpg" width="390" height="844" alt="Тот же сайт на телефоне" loading="lazy"></a>
+</div></article><article class="work flip" style="--bg:#12305f;--fg:#ffffff;--ac:#ffd23f">
+<div class="wrap work-in">
+<div class="work-t"><h3>Ровный Потолок</h3><p class="kind">Натяжные потолки</p><p>Калькулятор по площади комнаты, фото до и после, заявка на бесплатный замер.</p>
+<a class="open" href="demo/ceiling/" target="_blank">Открыть сайт</a></div>
+<a class="shots" href="demo/ceiling/" target="_blank" aria-label="Открыть сайт «Ровный Потолок»">
+<img class="desk" src="img/w/ceiling.jpg" width="1440" height="900" alt="Натяжные потолки «Ровный Потолок», сайт на компьютере" loading="lazy">
+<img class="mob" src="img/w/ceiling-m.jpg" width="390" height="844" alt="Тот же сайт на телефоне" loading="lazy"></a>
+</div></article></section>
 
-<div class="bot" id="bot">
-<div><span class="kicker">Пример бота</span><h2 style="font-size:clamp(26px,3vw,36px)">Запись без звонков — даже ночью</h2>
-<p class="sub" style="margin-bottom:22px">Клиент выбирает услугу, день и время. Бот присылает вам заявку, а клиенту — напоминание за день до визита.</p>
-<ul class="ticks"><li>Работает 24/7, без выходных</li><li>Меню кнопками — клиенту не нужно ничего писать</li><li>Заявки приходят вам в личные сообщения</li><li>Можно добавить прайс, акции и вопросы-ответы</li></ul>
-<a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener" style="margin-top:26px">Хочу бота</a></div>
-<div class="phone"><div class="ph-top"><span class="av">БК</span><div><b>Барбершоп · запись</b><small>бот</small></div></div>
-<div class="chat">
-<div class="m in">Здравствуйте! 👋 Я помогу записаться. Что вас интересует?</div>
-<div class="kb"><span>✂️ Стрижка</span><span>🧔 Борода</span><span>💈 Комплекс</span></div>
-<div class="m out">✂️ Стрижка</div>
-<div class="m in">Выберите день:</div>
-<div class="kb"><span>Сегодня</span><span class="on">Завтра</span><span>Пт</span></div>
-<div class="m in">Свободное время завтра:</div>
-<div class="kb"><span>12:00</span><span>15:30</span><span class="on">18:00</span></div>
-<div class="m in">Готово ✅ Вы записаны на <b>завтра, 18:00</b>. Напомню за день до визита!</div>
-</div></div>
-</div>
-</div></section>
+<section class="bot" id="bot"><div class="wrap"><div><h2>Бот запишет клиента, даже когда вы спите</h2>
+<p>Клиент выбирает услугу, день и время, а заявка приходит вам в Telegram. Попробуйте сами, это пример для барбершопа.</p>
+<a class="btn" href="https://t.me/welltxt" target="_blank" rel="noopener">Хочу такого бота</a></div>
+<div class="tg"><div class="tg-h">Запись в барбершоп<small>бот</small></div><div class="chat" id="chat" aria-live="polite"></div><div class="kb" id="kb"></div></div></div></section>
 
-<section id="works"><div class="wrap">
-<h2>Примеры работ</h2>
-<p class="sub">Шесть сайтов — шесть разных дизайнов. У каждого свои фишки под нишу: калькуляторы, бронь, выбор времени. Нажмите — сайт откроется целиком (названия примерные).</p>
-<div class="grid">
-<a class="work" href="demo/barber/" target="_blank"><img src="img/barber.jpg?v=2" alt="Барбершоп «Борода и Ко»" loading="lazy"><div><span class="st">Тёмный винтаж с золотом</span><b>Барбершоп «Борода и Ко»</b><ul><li>Прайс с ценами и временем</li><li>Мастера с фото</li><li>Галерея работ</li><li>Отзывы</li><li>Запись: услуга + мастер + дата</li></ul><span class="open">Открыть сайт →</span></div></a>
-<a class="work" href="demo/nails/" target="_blank"><img src="img/nails.jpg?v=2" alt="Студия маникюра «Лаванда»" loading="lazy"><div><span class="st">Нежный и светлый, арки</span><b>Студия маникюра «Лаванда»</b><ul><li>Прайс по вкладкам</li><li>Выбор свободного времени</li><li>Как проходит визит</li><li>Сертификаты</li><li>Карта лояльности</li></ul><span class="open">Открыть сайт →</span></div></a>
-<a class="work" href="demo/hookah/" target="_blank"><img src="img/hookah.jpg?v=2" alt="Лаунж-бар «Облако»" loading="lazy"><div><span class="st">Неон и ночная атмосфера</span><b>Лаунж-бар «Облако»</b><ul><li>Миксы с крепостью</li><li>Залы и VIP-комната</li><li>Афиша недели</li><li>Бронь стола: дата + гости + зона</li><li>Правила 18+</li></ul><span class="open">Открыть сайт →</span></div></a>
-<a class="work" href="demo/cafe/" target="_blank"><img src="img/cafe.jpg?v=2" alt="Кафе «Корица и Мята»" loading="lazy"><div><span class="st">Тёплый журнальный стиль</span><b>Кафе «Корица и Мята»</b><ul><li>Бизнес-ланч</li><li>Меню с ценами</li><li>Банкеты и доставка</li><li>Торты на заказ</li><li>Бронь стола</li></ul><span class="open">Открыть сайт →</span></div></a>
-<a class="work" href="demo/tattoo/" target="_blank"><img src="img/tattoo.jpg?v=2" alt="Тату-студия «Black Ink»" loading="lazy"><div><span class="st">Смелый брутализм</span><b>Тату-студия «Black Ink»</b><ul><li>Стили с ценами</li><li>Калькулятор цены тату</li><li>Этапы работы</li><li>FAQ</li><li>Заявка с референсом</li></ul><span class="open">Открыть сайт →</span></div></a>
-<a class="work" href="demo/ceiling/" target="_blank"><img src="img/ceiling.jpg?v=2" alt="«Ровный Потолок»" loading="lazy"><div><span class="st">Продающий: таймер и калькулятор</span><b>«Ровный Потолок»</b><ul><li>Калькулятор по м²</li><li>Таймер акции</li><li>До/после (ползунок)</li><li>Виды потолков</li><li>Бесплатный замер</li></ul><span class="open">Открыть сайт →</span></div></a>
-</div></div></section>
+<section class="price" id="price"><div class="wrap"><h2>Цены</h2><div class="rows">
+<div class="row"><b>Сайт для бизнеса</b><span>Услуги, цены, фото, отзывы, запись или бронь</span><strong>7 000 ₽<small>$80</small></strong></div><div class="row"><b>Telegram-бот</b><span>Принимает запись и напоминает клиенту о визите</span><strong>от 3 500 ₽<small>$40</small></strong></div><div class="row"><b>Сайт и бот вместе</b><span>Дешевле, чем по отдельности</span><strong>от 9 000 ₽<small>$105</small></strong></div><div class="row"><b>Карточки на картах</b><span>Яндекс Карты, 2ГИС и Google</span><strong>от 1 000 ₽<small>$12</small></strong></div><div class="row"><b>Оформление соцсетей</b><span>Обложка, аватар и описание</span><strong>от 1 500 ₽<small>$18</small></strong></div><div class="row"><b>Поддержка</b><span>Меняю цены, фото и акции, когда нужно</span><strong>от 500 ₽ в месяц<small>$6</small></strong></div></div>
+<div class="incl"><h3>Что входит в сайт за 7 000 ₽</h3><ul><li>Ваши фото, услуги, цены и тексты</li><li>Удобная версия для телефона</li><li>Заявки в Telegram или WhatsApp</li><li>Подключение вашего домена</li><li>Бесплатный хостинг</li><li>30 дней бесплатных правок</li></ul></div></div></section>
 
-<section id="what"><div class="wrap">
-<h2>Что есть на каждом сайте</h2>
-<p class="sub">Всё, что нужно клиенту, чтобы выбрать вас и записаться — без лишнего.</p>
-<div class="feat">
-<div class="card"><div class="ic">📱</div><b>Удобно с телефона</b><p>Почти все клиенты заходят с телефона — сайт сделан в первую очередь для них.</p></div>
-<div class="card"><div class="ic">💬</div><b>Заявки в мессенджер</b><p>Запись и бронь приходят вам в Telegram или WhatsApp. Ничего не нужно устанавливать.</p></div>
-<div class="card"><div class="ic">⭐</div><b>Рейтинг и отзывы</b><p>Ваша оценка с карт на видном месте — новым клиентам проще довериться.</p></div>
-<div class="card"><div class="ic">📍</div><b>Адрес и часы</b><p>Карта, маршрут, телефон и график работы — в один клик.</p></div>
-</div></div></section>
+<section class="how"><div class="wrap"><h2>Как мы работаем</h2><ol>
+<li><b>Вы пишете мне</b><p>Присылаете название и ссылку на карты или соцсети. Фото и прайс, если они есть.</p></li>
+<li><b>Я показываю сайт</b><p>Присылаю ссылку. Вы смотрите с телефона и говорите, что поправить.</p></li>
+<li><b>Вы платите и запускаемся</b><p>Оплата, когда сайт готов и вам нравится. Подключаю домен и заявки.</p></li></ol></div></section>
 
-<section id="price"><div class="wrap">
-<div class="price">
-<div><span class="kicker">Цена</span><div class="sum">7 000 ₽ <small>($80) под ключ</small></div><p class="lead" style="margin:14px 0 26px">Обычно такие сайты стоят от 20 000 ₽. У меня дешевле: основа уже готова, я подгоняю её под ваш бизнес.</p><a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Заказать сайт</a></div>
-<ul>
-<li>Ваши фото, услуги, цены и тексты</li>
-<li>Запись или бронь — сразу в Telegram / WhatsApp</li>
-<li>Подключение вашего домена (например, salon-ufa.ru)</li>
-<li>Хостинг — бесплатно, платите только за домен (≈300–900 ₽ в год)</li>
-<li>Правки в течение 30 дней после запуска</li>
-<li>Оплата: 50% до запуска, 50% — когда сайт заработает</li>
-</ul>
-</div></div></section>
+<section class="faq" id="faq"><div class="wrap"><h2>Вопросы</h2><div><details><summary>А если мне не понравится?</summary><p>Сначала вы смотрите готовый сайт по ссылке и только потом решаете. Не подходит, ничего не платите.</p></details><details><summary>Сколько стоит содержать сайт?</summary><p>Только домен, примерно 300–900 ₽ в год. Хостинг бесплатный. Домен оформляется на вас.</p></details><details><summary>У меня есть группа ВКонтакте. Зачем сайт?</summary><p>Когда люди ищут в Яндексе или Google «барбершоп» и ваш город, они чаще находят сайты, чем группы. А на сайте можно сразу записаться.</p></details><details><summary>Можно потом что-то поменять?</summary><p>Да. Первые 30 дней правки бесплатные. Дальше небольшие изменения по договорённости.</p></details></div></div></section>
 
-<section><div class="wrap">
-<h2>Как это работает</h2>
-<p class="sub">Всё онлайн — встречаться не нужно.</p>
-<div class="steps">
-<div class="step"><b>Пишете мне</b><p>Присылаете название, ссылку на карты или соцсети. Если у вас есть фото и прайс — тоже.</p></div>
-<div class="step"><b>Я делаю сайт</b><p>За пару часов собираю сайт и присылаю ссылку. Смотрите, говорите, что поправить.</p></div>
-<div class="step"><b>Запуск</b><p>Подключаю домен, настраиваю заявки — сайт начинает работать на вас.</p></div>
-</div></div></section>
-
-<section id="faq"><div class="wrap">
-<h2>Частые вопросы</h2>
-<p class="sub">Если не нашли ответ — просто напишите.</p>
-<details><summary>У меня уже есть группа ВКонтакте. Зачем сайт?</summary><p>Когда люди ищут «барбершоп + ваш город» в Яндексе или Google, они чаще находят сайты, чем группы. Сайт работает круглосуточно и сам собирает заявки, а группу удобно оставить для новостей.</p></details>
-<details><summary>Сколько стоит содержать сайт?</summary><p>Только домен — примерно 300–900 ₽ в год. Хостинг бесплатный. Домен оформляется на вас.</p></details>
-<details><summary>Можно потом что-то поменять?</summary><p>Да. 30 дней правки бесплатно, дальше — небольшие изменения по договорённости, обычно в тот же день.</p></details>
-<details><summary>А если мне не понравится?</summary><p>Вы сначала смотрите готовый сайт по ссылке и только потом решаете. Если не подходит — ничего не платите.</p></details>
-</div></section>
-
-<section><div class="wrap"><div class="contact">
-<h2>Хотите такой же сайт?</h2>
-<p class="sub" style="margin:0 auto">Напишите название вашего бизнеса — пришлю, как может выглядеть ваш сайт.</p>
-<div class="cta"><a class="btn btn-acc" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn btn-wa" href="https://wa.me/qr/4K66JT2ZOW3UJ1" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn btn-max" href="https://max.ru/u/f9LHodD0cOILSu0OgD1T13d56TmK-mSNj3deQ44KT-67nct1pdGklLUxySo" target="_blank" rel="noopener">Написать в MAX</a></div>
-</div></div></section>
-</main>
-<footer><div class="wrap ft"><a class="logo" href="#"><img src="img/logo.png?v=2" alt="" width="30" height="30"><b class="lt">Well<span>.</span>Studio</b></a><div class="ft-links"><a class="ic-btn" href="https://t.me/welltxt" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.9 4.6 18.8 19.3c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 13.2 2.2 11.8c-1-.3-1-1 .2-1.5L20.6 3.2c.8-.3 1.6.2 1.3 1.4z"/></svg></a><a class="ic-btn" href="https://wa.me/qr/4K66JT2ZOW3UJ1" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a><a class="ic-btn" href="https://max.ru/u/f9LHodD0cOILSu0OgD1T13d56TmK-mSNj3deQ44KT-67nct1pdGklLUxySo" target="_blank" rel="noopener" aria-label="Написать в MAX" title="MAX"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><path fill="url(#mxg)" d="M12 2.5a9.5 9.5 0 0 0-8.3 14.1L2.5 21.5l5-1.2A9.5 9.5 0 1 0 12 2.5zm0 4.3a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 0 1 0-10.4z"/></svg></a></div><small>© 2026 · сайты и боты для малого бизнеса</small></div></footer>
-<script>
-(function(){var els=document.querySelectorAll('section h2,.sub,.card,.step,.work,details,.price,.contact,.bot,.menu-card');
-if(!('IntersectionObserver' in window))return;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.transitionDelay=''},1200)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-els.forEach(function(el,k){el.classList.add('rv');var sib=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;el.style.transitionDelay=Math.min(sib,5)*70+'ms';io.observe(el)});})();
-</script>
-</body>
-</html>
+<section class="end" id="contact"><div class="wrap"><h2>Покажу, каким может быть ваш сайт</h2>
+<p class="lead">Пришлите название вашего бизнеса. Это бесплатно и ни к чему не обязывает.</p>
+<div class="cta"><a class="btn" href="https://t.me/welltxt" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn line" href="https://wa.me/qr/4K66JT2ZOW3UJ1" target="_blank" rel="noopener">WhatsApp</a><a class="btn line" href="https://max.ru/u/f9LHodD0cOILSu0OgD1T13d56TmK-mSNj3deQ44KT-67nct1pdGklLUxySo" target="_blank" rel="noopener">MAX</a></div>
+<p class="foot">Well.Studio, Роберт. Работаю онлайн по всей России и за границей.</p></div></section>
+</main><script>
+var h=document.querySelector('header');function s(){h.classList.toggle('on',scrollY>8)}addEventListener('scroll',s,{passive:true});s();
+(function(){var c=document.getElementById('chat'),k=document.getElementById('kb'),service,day;
+function m(t,me){var d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;c.appendChild(d);c.scrollTop=c.scrollHeight}
+function keys(a,next){k.textContent='';a.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;if(a.length==1)b.className='all';b.onclick=function(){m(t,1);k.textContent='';setTimeout(function(){next(t)},450)};k.appendChild(b)})}
+function start(){c.textContent='';m('Здравствуйте! На какую услугу вас записать?');keys(['Стрижка','Борода','Комплекс'],function(t){service=t;m('Когда вам удобно?');
+keys(['Сегодня','Завтра','В пятницу'],function(t){day=t;m('Есть свободное время:');keys(['12:00','15:30','18:00'],function(t){m('Готово! '+service+', '+day.toLowerCase()+' в '+t+'. Я напомню вам о записи.');
+keys(['Попробовать ещё раз'],start)})})})}start()})();
+</script></body></html>
