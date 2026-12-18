@@ -155,6 +155,11 @@ h1{font-size:clamp(42px,5.4vw,80px)}
 .pc b{font-size:20px;font-weight:600;letter-spacing:-.02em}.pc span{color:var(--soft);font-size:15px;flex:1}
 .pc strong{font-size:28px;font-weight:650;letter-spacing:-.03em;margin-top:10px}.pc strong small{display:block;font-size:14px;font-weight:350;letter-spacing:0;opacity:.7}
 .pc .badge{align-self:flex-start;font-size:12px;font-weight:700;background:var(--hot);color:#fff;border-radius:8px;padding:3px 9px;margin-bottom:4px}
+.pack{margin-top:16px;border-radius:20px;padding:26px 28px;background:var(--hot);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.pack div{display:flex;flex-direction:column;gap:6px;max-width:640px}.pack b{font-size:22px;font-weight:650;letter-spacing:-.02em}.pack span{font-size:15px;opacity:.92}
+.pack .badge{align-self:flex-start;font-size:12px;font-weight:700;background:#fff;color:var(--hot);border-radius:8px;padding:3px 9px;opacity:1}
+.pack strong{font-size:34px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;text-align:right}.pack strong s{display:block;font-size:16px;font-weight:400;opacity:.75}.pack strong small{display:block;font-size:14px;font-weight:500}
+@media(max-width:760px){.pack{flex-direction:column;align-items:flex-start;padding:22px}.pack strong{text-align:left}}
 .extra{margin-top:22px;color:var(--soft);font-size:16px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;padding-top:18px;border-top:2px solid var(--ink)}
@@ -267,6 +272,7 @@ details p{color:var(--soft);padding:0 48px 24px 0}
 <div><b>Бот для записи</b><span>Записывает клиентов и напоминает о визите</span><strong>от 3 500 ₽<small>$40</small></strong></div>
 <div><b>Карточки WB и Ozon</b><span>5 слайдов инфографики под ваш товар</span><strong>2 500 ₽<small>$30</small></strong></div>
 </div>
+<div class="pack"><div><span class="badge">Выгоднее всего</span><b>Карточка + сайт</b><span>Приведу карточку в порядок, сделаю сайт и поставлю ссылку на него в карточку. Заполненную карточку Яндекс показывает выше.</span></div><strong>8 500 ₽<s>10 000 ₽</s><small>+ месяц ведения в подарок</small></strong></div>
 <p class="extra">Ещё: оформление соцсетей от 1 500 ₽, поддержка сайта от 500 ₽ в месяц. Сайт и бот вместе дешевле.</p>
 <ol class="steps"><li><b>Вы пишете</b><p>Название и город, или ссылку на карты.</p></li><li><b>Я показываю</b><p>Что мешает подняться и как это исправить. Бесплатно.</p></li><li><b>Вы платите после</b><p>Когда работа готова и вам нравится.</p></li></ol>
 </div></section>
