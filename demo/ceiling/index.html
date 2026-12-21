@@ -135,7 +135,7 @@ footer{padding:40px 0 80px;color:var(--mu);font-size:14px}footer .w{display:flex
 <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'"><input required placeholder="Имя"><input required type="tel" placeholder="Телефон"><button class="btn y">Получить скидку</button><p class="ok">✓ Готово! Это демо — на настоящем сайте заявка придёт владельцу.</p></form>
 </div></div></section>
 <footer><div class="w"><span>© Ровный Потолок</span><span>Натяжные потолки под ключ</span></div></footer>
-<a class="demo" href="../../">Демо-сайт · ← Все работы</a>
+<a data-lang-link class="demo" href="../../">Демо-сайт · ← Все работы</a>
 <script>
 const $=id=>document.getElementById(id);
 function calc(){const a=+$('area').value;$('ao').textContent=a+' м²';const p=+document.querySelector('#tp .on').dataset.v;let s=a*p+($('sp').checked?2400:0)+($('lt').checked?Math.round(Math.sqrt(a)*1.3*900):0);s=Math.max(s,4500);const d=Math.round(s*.8/100)*100;$('sum').textContent=d.toLocaleString('ru-RU')+' ₽';$('old').innerHTML='без скидки: <s>'+Math.round(s/100*100).toLocaleString('ru-RU')+' ₽</s>'}
@@ -144,5 +144,6 @@ document.querySelectorAll('#tp button').forEach(b=>b.onclick=()=>{document.query
 $('bar').oninput=e=>{const v=e.target.value;$('aft').style.clipPath='inset(0 0 0 '+v+'%)';$('ln').style.left=v+'%'};
 function tick(){const n=new Date(),e=new Date(n.getFullYear(),n.getMonth()+1,1),t=e-n;$('dd').textContent=String(Math.floor(t/864e5)).padStart(2,'0');$('hh').textContent=String(Math.floor(t/36e5)%24).padStart(2,'0');$('mm').textContent=String(Math.floor(t/6e4)%60).padStart(2,'0')}tick();setInterval(tick,3e4);
 </script>
+<script src="../en.js"></script><script src="../../i18n.js"></script>
 </body>
 </html>

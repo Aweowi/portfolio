@@ -18,7 +18,7 @@ nav{display:flex;gap:30px;font-size:15px;color:var(--mut)}nav a:hover{color:var(
 .btn{display:inline-block;padding:15px 30px;border-radius:99px;font-weight:600;font-size:15px;transition:.25s;cursor:pointer;border:0}
 .btn.p{background:var(--ink);color:#fff}.btn.p:hover{background:var(--lav)}
 .btn.o{border:1.5px solid var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
-.hero{text-align:center;padding:50px 0 90px;position:relative}
+.hero{text-align:center;padding:50px 26px 90px;position:relative}
 .hero small{color:var(--lav);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
 h1{font:500 clamp(46px,7vw,92px)/1 'Cormorant Garamond';margin:16px auto 22px;max-width:900px}
 h1 i{color:var(--lav)}
@@ -144,10 +144,11 @@ footer{text-align:center;padding:50px 0 80px;color:var(--mut);font-size:14px}foo
 </form></div>
 </div></section>
 <footer><span class="logo">Лаванда.</span>Студия маникюра · ежедневно 9:00–21:00</footer>
-<a class="demo" href="../../">Демо-сайт · ← Все работы</a>
+<a data-lang-link class="demo" href="../../">Демо-сайт · ← Все работы</a>
 <script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.t))});
 document.querySelectorAll('.slots button:not([disabled])').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slots button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
 </script>
+<script src="../en.js"></script><script src="../../i18n.js"></script>
 </body>
 </html>

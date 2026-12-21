@@ -133,10 +133,11 @@ footer{padding:30px 0 80px}footer .w{display:flex;justify-content:space-between}
 <p class="ok">✓ Принято! Это демо: на настоящем сайте заявка придёт мастеру в Telegram.</p>
 </form></div></section>
 <footer><div class="w mono"><span>© Black Ink</span><span>Тату · пирсинг · 18+</span></div></footer>
-<a class="demo" href="../../">Демо-сайт · ← Все работы</a>
+<a data-lang-link class="demo" href="../../">Демо-сайт · ← Все работы</a>
 <script>
 function calc(){const v=id=>+document.querySelector('#'+id+' .on').dataset.v;const s=Math.round(v('st')*v('sz')*v('cl')/100)*100;document.getElementById('sum').textContent=(v('sz')>=6?'от ':'')+s.toLocaleString('ru-RU')+' ₽'}
 document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calc()}));
 </script>
+<script src="../en.js"></script><script src="../../i18n.js"></script>
 </body>
 </html>
