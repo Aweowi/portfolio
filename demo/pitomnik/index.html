@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Каталог саженцев, пример для питомника "АгроТехнологии"</title>
+<style>
+@font-face{font-family:Manrope;src:url(font/cyr.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;src:url(font/lat.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2212}
+:root{--g:#134a2c;--g2:#1f6b40;--soft:#e9f1ea;--ink:#17231b;--mut:#56655b;--line:#d3ddd5;--hot:#b3125f}
+*{box-sizing:border-box;margin:0}
+body{font:500 16px/1.45 Manrope,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #e39a1b;outline-offset:2px}[hidden]{display:none!important}
+.w{max-width:1320px;margin:auto;padding:0 32px}
+.demo{background:var(--ink);color:#fff;font-size:14px;padding:9px 0;text-align:center}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--g);color:#fff;min-height:440px}
+.hero>div{padding:48px 48px 48px max(32px,calc((100vw - 1320px)/2 + 32px));align-self:center}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:35% 60%;position:absolute;inset:0}.hero figure{position:relative;min-height:300px}
+.name{font-weight:700;font-size:17px}
+h1{font-weight:800;font-size:clamp(34px,3.7vw,54px);line-height:1.06;letter-spacing:-.03em;margin:18px 0 16px;text-wrap:balance}
+.hero p{color:#d5e6da;max-width:27em}
+.find{display:block;margin-top:26px;position:relative}
+.find input{width:100%;height:56px;border:0;border-radius:10px;background:#fff;color:var(--ink);padding:0 18px;font-size:17px}
+.find input::placeholder{color:#5d6b62}
+.tools{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line)}
+.tools .w{display:flex;justify-content:space-between;align-items:center;gap:20px;height:64px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;margin-left:-14px}
+.tabs button{border:0;background:none;padding:0 14px;height:44px;border-radius:8px;font-weight:700;white-space:nowrap;color:var(--g2)}
+.tabs button[aria-pressed=true]{background:var(--g);color:#fff}
+.sw{display:flex;background:var(--soft);border-radius:9px;padding:3px;flex:none}
+.sw button{border:0;background:none;height:44px;padding:0 16px;border-radius:7px;font-weight:700}.sw button[aria-pressed=true]{background:#fff;color:var(--g);box-shadow:0 1px 3px #0b2a1830}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;padding-top:36px;padding-bottom:80px;align-items:start}
+section{margin-bottom:52px}h2{font-weight:800;font-size:30px;letter-spacing:-.02em;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px;margin-bottom:24px}
+.card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.ph{position:relative}
+.tag{position:absolute;left:14px;bottom:12px;background:#fff;color:var(--ink);font-weight:800;padding:7px 14px 12px;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);font-size:17px;min-width:86px;text-align:center;border-top:4px solid var(--g2)}
+.card h3{font-size:18px;font-weight:700;line-height:1.25;margin:12px 0 10px}
+.act{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.card{display:flex;flex-direction:column}.card h3{flex:1}.card .add,.card .q{width:100%}.card .q input{flex:1;min-width:0}
+.vs{display:flex;gap:4px}.vs button{width:46px;height:44px;border:1px solid var(--line);background:#fff;border-radius:8px;font-weight:700;font-size:15px}.card .vs button{flex:1;width:0;min-width:0;padding:0}.vs button[aria-pressed=true]{border:2px solid var(--g2);background:var(--soft)}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 128px;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;min-height:61px}
+.row h3{font-size:16px;font-weight:600;line-height:1.3}.row .vs{margin-top:8px}.row .pr{font-weight:800;white-space:nowrap}
+.add{height:44px;width:128px;border:1.5px solid var(--g2);background:#fff;color:var(--g);border-radius:8px;font-weight:700}.add:hover{background:var(--soft)}
+.q{display:flex;width:128px;height:44px;background:var(--g);color:#fff;border-radius:8px;align-items:center}
+.q button{width:40px;height:44px;border:0;background:none;color:#fff;font-size:21px;flex:none}.q input{width:48px;border:0;background:none;color:#fff;text-align:center;font-weight:800;height:44px;border-radius:0;appearance:textfield;-moz-appearance:textfield}
+.q input::-webkit-inner-spin-button{appearance:none}
+aside{position:sticky;top:88px;border:1px solid var(--line);border-radius:14px;padding:22px;max-height:calc(100vh - 112px);overflow:auto}
+aside h2,dialog h2{font-size:22px;margin:0 0 10px}
+.li{list-style:none;padding:0}.li li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.li b{white-space:nowrap}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding:14px 0}
+.go{width:100%;min-height:54px;border:0;border-radius:10px;background:var(--hot);color:#fff;font-weight:800;font-size:17px}.go:hover{background:#940c4d}
+.mut{color:var(--mut);font-size:14px}
+.bar{display:none}
+.none{padding:30px 0;font-size:18px}
+dialog{border:0;border-radius:16px;padding:0;margin:auto;width:calc(100% - 24px);max-width:540px;max-height:92dvh;color:var(--ink)}dialog::backdrop{background:#0b1f13b8}
+form,.done{display:grid;gap:14px;padding:24px}.top{display:flex;justify-content:space-between;align-items:center}.top h2{margin:0}.x{width:44px;height:44px;border:0;background:none;font-size:28px;margin-right:-10px}
+label{display:grid;gap:5px;font-weight:700;font-size:15px}label input,label select,label textarea{height:50px;border:1px solid #8fa096;border-radius:8px;padding:0 13px;width:100%;background:#fff;font-weight:500;font-size:16px}label textarea{height:78px;padding:11px 13px;resize:vertical}
+pre{font:500 15px/1.5 Manrope,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:10px;padding:18px}
+footer{background:var(--soft);padding:34px 0}footer .w{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between}footer a{color:var(--g);font-weight:700}
+@media(max-width:1180px){.rows{grid-template-columns:1fr}}
+@media(max-width:900px){.w{padding:0 18px}.hero{display:flex;flex-direction:column-reverse}.hero>div{padding:26px 18px 28px;align-self:stretch}.hero figure{height:210px;min-height:0}h1{margin:12px 0 10px;font-size:34px}
+.tools .w{flex-direction:column;height:auto;align-items:stretch;gap:6px;padding-top:8px;padding-bottom:8px}.tabs{margin:0 -18px;padding:0 14px;flex:none}.sw button{flex:1}
+.body{display:block;padding-top:26px;padding-bottom:110px}aside{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.card h3{font-size:16px}
+.tag{left:8px;bottom:8px;font-size:15px;padding:6px 10px 11px}.row{grid-template-columns:minmax(0,1fr) auto 112px;gap:10px}.row .add,.row .q{width:112px}.row .q button{width:36px}.row .q input{width:40px}
+.bar{display:block;position:fixed;inset:auto 0 0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.demo{font-size:13px}}
+</style></head><body>
+<div class="demo"><div class="w">Пример от Well.Studio. Заказы отсюда никуда не отправляются.</div></div>
+<header class="hero"><div><div class="name">Питомник "АгроТехнологии"</div><h1>Саженцы из своего питомника в Пушкине</h1><p>С закрытой корневой системой, для климата Северо‑Запада. Выберите растения и отправьте заказ прямо с сайта.</p>
+<label class="find"><span style="position:absolute;clip-path:inset(50%)">Поиск растения</span><input id="s" type="search" placeholder="Найти: яблоня, туя, сирень" autocomplete="off"></label></div>
+<figure><img src="foto/6_309.jpg" alt="Саженцы в контейнерах на площадке питомника"></figure></header>
+<div class="tools"><div class="w"><div class="tabs" id="tabs" role="group" aria-label="Раздел"></div><div class="sw" role="group" aria-label="Цены"><button data-p="r" aria-pressed="true">Розница</button><button data-p="o" aria-pressed="false">Опт</button></div></div></div>
+<div class="w body"><main id="main"></main><aside aria-label="Заказ"><h2>Ваш заказ</h2><div id="side"></div></aside></div>
+<footer><div class="w"><div>г. Пушкин, Катлинская дорога 1, 3<br><span class="mut">Вт, ср, чт, вс с 11 до 18. Пт и сб с 9 до 18. Пн выходной.</span></div><div><a href="tel:+79213240181">+7 921 324-01-81</a><br><span class="mut">Цены из прайса на лето-осень 2026</span></div></div></footer>
+<div class="bar" id="bar" hidden><button class="go" id="bargo"></button></div>
+<dialog id="dlg" aria-labelledby="dh"><form id="f"><div class="top"><h2 id="dh">Ваш заказ</h2><button type="button" class="x" aria-label="Закрыть">×</button></div><div id="dl"></div>
+<label>Имя<input name="name" required autocomplete="name"></label><label>Телефон<input name="tel" type="tel" required minlength="10" autocomplete="tel" inputmode="tel"></label>
+<label>Как получить<select name="how"><option>Самовывоз из Пушкина</option><option>Доставка по Санкт-Петербургу</option></select></label>
+<label>Сорта и пожелания<textarea name="note"></textarea></label><button class="go">Отправить заказ</button></form>
+<div class="done" id="done" hidden><div class="top"><h2 tabindex="-1" id="ok">Так заказ придёт питомнику</h2><button type="button" class="x" aria-label="Закрыть">×</button></div><pre id="msg"></pre><p class="mut">Это пример, заказ никуда не ушёл. На рабочем сайте такое письмо приходит на почту питомника.</p></div></dialog>
+<script src="price.js"></script><script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const rub=n=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0")+"\u00a0₽",norm=s=>s.toLowerCase().replace(/ё/g,"е");
+let mode="r",tab=-1,query="";const Q={},I=[];
+PRICE.forEach((s,k)=>s.items.forEach(o=>{o.id=I.push(o)-1;o.k=k;o.c=0}));
+const cost=v=>(v.ot?"от ":"")+rub(v[mode]);
+function qty(o,box,btn){const key=o.id+"-"+o.c,n=Q[key]||0,name=o.n+(o.v[o.c].s?" "+o.v[o.c].s:"");box.replaceChildren();
+ const set=(m,f)=>{Q[key]=Math.max(0,Math.min(9999,m||0));qty(o,box,f);cart()};
+ if(!n){const b=el("button","add","В заказ");b.setAttribute("aria-label","В заказ: "+name);b.onclick=()=>set(1,"+");box.append(b);if(btn)b.focus({preventScroll:true})}
+ else{const q=el("div","q"),a=el("button","","−"),i=el("input"),p=el("button","","+");a.setAttribute("aria-label","Меньше: "+name);p.setAttribute("aria-label","Больше: "+name);i.type="number";i.min=0;i.value=n;i.setAttribute("aria-label","Количество: "+name);
+  a.onclick=()=>set(n-1,"-");p.onclick=()=>set(n+1,"+");i.onfocus=()=>i.select();i.onchange=()=>set(parseInt(i.value,10));q.append(a,i,p);box.append(q);if(btn)(btn=="+"?p:a).focus({preventScroll:true})}}
+function item(o){const c=el("article",o.img?"card":"row"),h=el("h3","",o.n),box=el("div","qb"),pr=el("span",o.img?"tag":"pr",cost(o.v[o.c]));let vs;
+ if(o.v.length>1){vs=el("div","vs");vs.setAttribute("role","group");vs.setAttribute("aria-label","Размер: "+o.n);o.v.forEach((v,i)=>{const b=el("button","",v.s);b.setAttribute("aria-pressed",i==o.c);b.onclick=()=>{o.c=i;[...vs.children].forEach((x,j)=>x.setAttribute("aria-pressed",j==i));pr.textContent=cost(v);qty(o,box)};vs.append(b)})}
+ qty(o,box);
+ if(o.img){const p=el("div","ph"),m=el("img");m.src=o.img;m.alt=o.n;m.loading="lazy";m.width=560;m.height=420;p.append(m,pr);const a=el("div","act");if(vs)a.append(vs);a.append(box);c.append(p,h,a)}
+ else{const l=el("div");l.append(h);if(vs)l.append(vs);c.append(l,pr,box)}return c}
+function draw(){const M=$("main");M.replaceChildren();let n=0;
+ PRICE.forEach((s,k)=>{if(tab>=0&&tab!=k)return;const L=s.items.filter(o=>norm(o.n).includes(norm(query.trim())));if(!L.length)return;n+=L.length;
+  const S=el("section");S.append(el("h2","",s.name));const A=L.filter(o=>o.img),B=L.filter(o=>!o.img);
+  if(A.length){const d=el("div","cards");d.append(...A.map(item));S.append(d)}if(B.length){const d=el("div","rows");d.append(...B.map(item));S.append(d)}M.append(S)});
+ if(!n)M.append(el("p","none",'Не нашли "'+query.trim()+'". Проверьте написание или позвоните нам.'))}
+const picked=()=>Object.entries(Q).filter(e=>e[1]).map(([k,q])=>{const[a,b]=k.split("-"),o=I[a],v=o.v[b];return{n:o.n+(v.s?" "+v.s:""),q,p:v[mode],ot:v.ot}});
+const sum=P=>P.reduce((s,x)=>s+x.p*x.q,0),pre=P=>P.some(x=>x.ot)?"от ":"";
+function list(P){const u=el("ul","li");P.forEach(x=>{const l=el("li");l.append(el("span","",x.n+" × "+x.q),el("b","",(x.ot?"от ":"")+rub(x.p*x.q)));u.append(l)});const t=el("div","tot");t.append(el("span","","Итого"),el("span","",pre(P)+rub(sum(P))));
+ const r=[u,t];if(mode=="o")r.push(el("p","mut","Опт: условия подтвердит питомник."));return r}
+function cart(){const P=picked(),n=P.reduce((s,x)=>s+x.q,0);$("bar").hidden=!n;$("bargo").textContent="Заказ: "+n+" шт., "+pre(P)+rub(sum(P));
+ if(!n)return $("side").replaceChildren(el("p","mut","Пока пусто. Добавьте растения из каталога."));const b=el("button","go","Оформить заказ");b.onclick=open_;b.style.marginTop=mode=="o"?"12px":0;$("side").replaceChildren(...list(P),b)}
+function open_(){$("dl").replaceChildren(...list(picked()));$("f").hidden=false;$("done").hidden=true;$("dlg").showModal()}
+$("bargo").onclick=open_;document.querySelectorAll(".x").forEach(b=>b.onclick=()=>$("dlg").close());
+$("f").onsubmit=e=>{e.preventDefault();const f=e.target.elements,P=picked();$("msg").textContent=["Новый заказ с сайта ("+(mode=="r"?"розница":"опт")+")","",...P.map((x,i)=>i+1+". "+x.n+", "+x.q+" шт. × "+(x.ot?"от ":"")+rub(x.p)+" = "+(x.ot?"от ":"")+rub(x.p*x.q)),"","Итого: "+pre(P)+rub(sum(P)),"","Имя: "+f.name.value.trim(),"Телефон: "+f.tel.value.trim(),"Получение: "+f.how.value,...(f.note.value.trim()?["Пожелания: "+f.note.value.trim()]:[])].join("\n");$("f").hidden=true;$("done").hidden=false;$("dlg").scrollTop=0;$("ok").focus()};
+[["Все",-1],...PRICE.map((s,i)=>[s.name,i])].forEach(([n,i])=>{const b=el("button","",n);b.setAttribute("aria-pressed",i==tab);b.onclick=()=>{tab=i;[...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x==b));draw();const y=document.querySelector(".body").offsetTop-document.querySelector(".tools").offsetHeight;if(scrollY>y)scrollTo(0,y)};$("tabs").append(b)});
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{mode=b.dataset.p;document.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",x==b));draw();cart()});
+$("s").oninput=e=>{query=e.target.value;draw()};draw();cart();
+</script></body></html>
