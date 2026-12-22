@@ -377,7 +377,7 @@ cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect(),f
 cv.addEventListener('pointerleave',function(){if(ptr){ptr.on=0;go()}});cv.onclick=function(){if(cur){stop();build()}};
 new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen&&cur)go()}).observe(cv);
 var lw=0;addEventListener('resize',function(){if(cv.offsetWidth==lw)return;lw=cv.offsetWidth;clearTimeout(tm);tm=setTimeout(build,200)});lw=cv.offsetWidth;
-document.addEventListener('langchange',function(){if(!own&&cur)build()});
+document.addEventListener('langchange',function(){if(!own)build()});
 setInterval(function(){if(mat=='neon'&&seen&&!document.hidden&&!calm&&cur&&performance.now()-t0>4000){blink=14;go()}},3800);
 var q=new URLSearchParams(location.search),f=q.get('for'),m0=q.get('m');if(f){inp.value=f.slice(0,28);inp.oninput();clearTimeout(tm)}
 use(M[m0]?m0:'leaf');if(!f&&!m0&&!calm)auto=setInterval(function(){if(seen&&!document.hidden)use(ORDER[(ORDER.indexOf(mat)+1)%4])},7500);
