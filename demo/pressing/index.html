@@ -13,7 +13,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{
 .w{max-width:1360px;margin:auto;padding:0 32px}
 .top{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;align-items:stretch}
 .top>div{padding:44px 0 40px;align-self:center}
-.top img{width:100%;height:100%;max-height:330px;object-fit:cover;object-position:50% 55%;display:block}
+.top img{width:100%;height:100%;max-height:330px;object-fit:cover;object-position:50% 55%;display:block;background:#dfe9d6}.top picture{display:block;min-height:0}
 .name{font-weight:700;color:var(--g)}
 h1{font-size:clamp(32px,3.6vw,50px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:10px 0 14px;text-wrap:balance}
 .top p{max-width:36em;color:var(--mut)}
@@ -51,7 +51,7 @@ dialog{border:0;border-radius:14px;padding:0;margin:auto;width:calc(100% - 24px)
 form,.done{display:grid;gap:14px;padding:24px}.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}.hd h2{margin:0}.x{width:44px;height:44px;border:0;background:none;font-size:28px;flex:none;margin-right:-10px}
 label{display:grid;gap:5px;font-weight:700;font-size:15px}label input,label textarea{height:50px;border:1px solid #a08a81;border-radius:8px;padding:0 13px;width:100%;font-weight:500;font-size:16px;background:#fff}label textarea{height:76px;padding:11px 13px;resize:vertical}
 pre{font:500 15px/1.5 Manrope,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f2f0;border-radius:9px;padding:16px;max-height:44dvh;overflow:auto}
-#ph{max-width:420px}#ph img{width:100%;display:block}#ph .hd{padding:10px 20px 14px}
+#ph{max-width:420px}#ph img{width:100%;aspect-ratio:1;display:block;background:#f3ece9}#ph .hd{padding:10px 20px 14px}
 footer{border-top:1px solid var(--line);padding:28px 0 36px}footer .w{display:flex;flex-wrap:wrap;gap:10px 48px;justify-content:space-between}footer a{color:var(--g);font-weight:700}
 .vh{position:absolute;clip-path:inset(50%)}
 @media(max-width:1240px){.app{grid-template-columns:minmax(0,1fr) 310px}.nav{grid-column:1/-1;position:sticky;top:0;z-index:3;background:#fff;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:-28px -32px 0;padding:9px 32px;border-bottom:1px solid var(--line)}.nav button{width:auto;white-space:nowrap;min-height:44px;flex:none;padding:5px 13px}aside{top:82px;max-height:calc(100vh - 100px)}section{scroll-margin-top:50px}}
@@ -63,7 +63,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px}footer .w{display:fl
 </style></head><body>
 <div class="demo">Пример от Well.Studio. Заказы отсюда никуда не отправляются.</div>
 <header class="w top"><div><div class="name">Садовый питомник "Прессинг"</div><h1>Заказ саженцев на весну 2027</h1><p>Плодовые и ягодные культуры оптом, Ржевский район Тверской области. Впишите количество, сумма посчитается сама. Цены с НДС указаны для заказа от 500 000 ₽. Если сумма меньше, прибавляется 15%.</p></div>
-<img src="foto/hero.webp" width="900" height="945" alt="Саженцы в поле питомника рядом с мерной рейкой" fetchpriority="high"></header>
+<picture><source media="(max-width:900px)" srcset="foto/hero-m.webp"><img src="foto/hero.webp" width="900" height="945" alt="Саженцы в поле питомника рядом с мерной рейкой" fetchpriority="high"></picture></header>
 <div class="w app"><nav class="nav" id="nav" aria-label="Культуры"></nav>
 <main><label class="find"><span class="vh">Поиск сорта</span><input id="s" type="search" placeholder="Найти сорт: Мелба, Лада, Багира" autocomplete="off"></label><div id="list"></div></main>
 <aside aria-label="Заказ"><h2>Ваш заказ</h2><div class="rod"><i></i></div><div class="ends"><span>0</span><span>500 000 ₽</span></div><p class="hint"></p><dl id="sum"></dl><button class="go" data-open disabled>Оформить заказ</button><p class="mut" style="margin-top:12px">Список сохраняется в этом браузере, к нему можно вернуться позже.</p></aside></div>
@@ -87,7 +87,7 @@ function total(){const c=calc(),ok=c.base>=LIM;all(".rod").forEach(r=>{r.classLi
  PRICE.forEach((g,k)=>{const n=g.items.reduce((s,o)=>s+o.q,0);$("nav").children[k].lastChild.textContent=n?num(n):""});
  try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(c.P.map(o=>[o.id,o.q]))))}catch(e){}}
 function row(o){const r=el("article","row"),pic=el(o.f?"button":"div","pic"),tx=el("div","tx"),sm=el("div","sm"),q=el("div","q"),a=el("button","","−"),i=el("input"),p=el("button","","+"),nm=o.g+" "+o.n+(o.a?", "+o.a:"");
- if(o.f){const m=el("img");m.src="foto/"+o.f;m.alt="";m.loading="lazy";m.width=m.height=64;pic.append(m);pic.setAttribute("aria-label","Фото: "+nm);pic.onclick=()=>{const d=$("ph");d.querySelector("img").src=m.src;d.querySelector("img").alt=nm;d.querySelector("h2").textContent=o.n;d.showModal()}}else{pic.textContent=o.n[0];pic.setAttribute("aria-hidden","true")}
+ if(o.f){const m=el("img");m.src="foto/m/"+o.f;m.alt="";m.loading="lazy";m.width=m.height=64;pic.append(m);pic.setAttribute("aria-label","Фото: "+nm);pic.onclick=()=>{const d=$("ph");d.querySelector("img").removeAttribute("src");d.querySelector("img").src="foto/"+o.f;d.querySelector("img").alt=nm;d.querySelector("h2").textContent=o.n;d.showModal()}}else{pic.textContent=o.n[0];pic.setAttribute("aria-hidden","true")}
  tx.append(el("h3","",o.n));if(o.a)tx.append(el("div","sz",o.a));
  i.type="number";i.min=0;i.inputMode="numeric";i.placeholder="0";i.setAttribute("aria-label","Количество: "+nm);a.setAttribute("aria-label","Минус 10: "+nm);p.setAttribute("aria-label","Плюс 10: "+nm);
  const show=t=>{r.classList.toggle("on",o.q>0);sm.textContent=o.q?rub(o.q*o.p):"";if(!t)i.value=o.q||""},set=(v,t)=>{o.q=Math.max(0,Math.min(999999,Math.floor(v)||0));show(t);total()};
