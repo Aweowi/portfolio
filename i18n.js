@@ -20,7 +20,7 @@ function attrs(e){ATTR.forEach(function(a){if(!e.hasAttribute(a)||a=='content'&&
 function walk(root){if(root.nodeType==3)return text(root);if(root.nodeType!=1)return;attrs(root);
  var w=document.createTreeWalker(root,5),n;while(n=w.nextNode())n.nodeType==3?text(n):attrs(n)}
 function links(){document.querySelectorAll('a[data-lang-link]').forEach(function(a){a.href=a.getAttribute('href').split('?')[0]+(lang=='en'?'?lang=en':'?lang=ru')})}
-function set(l,save){lang=l=='en'?'en':'ru';if(obs)obs.disconnect();
+function set(l,save){if(l=='en'&&!window.EN&&window.EN_SRC){var sc=document.createElement('script');sc.src=window.EN_SRC;sc.onload=function(){EN=window.EN;set(l,save)};document.head.appendChild(sc);return}lang=l=='en'?'en':'ru';if(obs)obs.disconnect();
  if(lang=='en'){walk(document.documentElement);
   obs=obs||new MutationObserver(function(ms){ms.forEach(function(m){if(m.type=='characterData')text(m.target);else m.addedNodes.forEach(walk)})});
   obs.observe(document.documentElement,{childList:true,characterData:true,subtree:true})}
