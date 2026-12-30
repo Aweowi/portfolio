@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f6f1">
+<title>Проверка прайса перед загрузкой — практический гайд | Well.Studio</title>
+<meta name="description" content="Учебный пример CSV и четыре проверки в Excel: артикулы с ведущими нулями, дубликаты, тип цены и резкие изменения перед загрузкой в WB, Ozon или интернет-магазин.">
+<link rel="canonical" href="https://aweowi.github.io/portfolio/projects/sverka/guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как проверить прайс перед обновлением цен">
+<meta property="og:description" content="Вымышленный CSV, копируемые формулы Excel и проверка ошибок до импорта товарных цен.">
+<meta property="og:url" content="https://aweowi.github.io/portfolio/projects/sverka/guide.html">
+<style>
+:root{--paper:#f7f6f1;--ink:#191c21;--muted:#4c5558;--line:#d6dad3;--green:#25573c;--mint:#e4efe4;--warm:#f8e8c5;--hot:#9e3110;--dark:#1d2923;--max:1056px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,a{touch-action:manipulation}
+a{color:var(--green);text-underline-offset:.22em;overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,pre:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+button{font:inherit}
+.skip{position:absolute;left:12px;top:12px;transform:translateY(-160%);padding:10px 14px;background:white;color:var(--ink);z-index:10}
+.skip:focus{transform:none}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.site-header{border-bottom:1px solid var(--line)}
+.site-header .wrap{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:22px;font-weight:780;letter-spacing:-.05em;color:var(--ink)}
+.brand,.back{text-decoration:none}
+.back{font-size:14px;font-weight:650}
+.back:hover,.brand:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:42px;align-items:end;padding:68px 0 48px}
+.eyebrow,.small-label{font:750 12px/1.5 system-ui,sans-serif;letter-spacing:.10em;text-transform:uppercase;color:var(--hot)}
+.eyebrow::before{display:inline-block;content:"";width:9px;height:9px;margin-right:9px;background:var(--hot);border-radius:50%}
+h1,h2,h3,p{margin-top:0}
+h1{margin:18px 0 22px;font-size:clamp(37px,6vw,68px);font-weight:750;letter-spacing:-.06em;line-height:1.045}
+.lead{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:38em;margin:0}
+.hero-card{background:var(--dark);border-radius:22px;color:#f7f6f1;padding:25px;box-shadow:0 14px 32px -25px #182c1d}
+.hero-card .small-label{color:#cbe4d2}
+.hero-num{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px;margin:22px 0 8px;font-variant-numeric:tabular-nums;line-height:1.2}
+.hero-num s{font-size:25px;color:#c8d6cf}
+.hero-num strong{font-size:clamp(36px,6vw,52px);letter-spacing:-.05em}
+.hero-card .alert{display:inline-flex;color:#37250a;background:#f4dca5;border-radius:7px;font-size:14px;font-weight:750;padding:4px 10px;margin:4px 0 10px}
+.hero-card p{font-size:14px;color:#d9e6de;margin-bottom:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 26px;border-bottom:1px solid var(--line)}
+.meta span{display:block;font-size:13px;font-weight:650;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:100px;background:#fff}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:52px;align-items:start;padding:44px 0 76px}
+.toc{position:sticky;top:18px;align-self:start;border-left:2px solid #c7d1c8;padding:5px 0 5px 18px}
+.toc h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.toc ol{padding-left:0;list-style:none;margin:0}
+.toc li+li{margin-top:10px}
+.toc a{display:block;text-decoration:none;color:var(--muted);font-size:14px;line-height:1.4}
+.toc a:hover{text-decoration:underline;color:var(--green)}
+article{min-width:0;max-width:71ch}
+section{scroll-margin-top:16px}
+article section+section{margin-top:43px;border-top:1px solid var(--line);padding-top:31px}
+.step{display:block;font:750 12px/1.4 system-ui,sans-serif;color:var(--hot);margin-bottom:8px;letter-spacing:.10em}
+h2{font-size:clamp(27px,4vw,37px);line-height:1.16;letter-spacing:-.04em;font-weight:750;margin-bottom:15px}
+h3{font-size:20px;line-height:1.32;letter-spacing:-.02em;margin-bottom:10px}
+p{margin-bottom:16px}
+article p:last-child{margin-bottom:0}
+code{font:600 .88em/1.6 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+p code{color:var(--green)}
+.codebox{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px;margin:18px 0 22px;min-width:0}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);font-weight:650}
+.copy{display:none;background:white;color:var(--green);font-size:13px;font-weight:700;border:1px solid #a8beb0;border-radius:8px;min-height:36px;padding:6px 10px;white-space:nowrap}
+.js .copy{display:block}
+.copy:hover{background:var(--mint)}
+pre{margin:0;padding:16px;overflow:auto;font:15px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:2;white-space:pre;background:#fff;color:#24332c}
+pre code{font:inherit;font-weight:550}
+.note{border-left:4px solid #bd6e35;background:#fbefda;border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0 22px}
+.note p{margin-bottom:0}
+.note strong{color:#60370e}
+.results{margin:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.result{display:grid;grid-template-columns:100px 1fr;gap:18px;padding:14px 0}
+.result+.result{border-top:1px solid var(--line)}
+.result strong{font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.result .bad{color:#9e3110}
+.result .ok{color:var(--green)}
+.result p{margin:0;font-size:14px;color:var(--muted);align-self:center}
+.checklist{margin:18px 0;padding:18px 20px;background:var(--mint);border:1px solid #c2d5c5;border-radius:14px;list-style:none}
+.checklist li{position:relative;padding-left:28px}
+.checklist li::before{content:"✓";position:absolute;left:0;font-weight:750;color:var(--green)}
+.checklist li+li{margin-top:9px}
+.sources{padding-left:19px}
+.sources li+li{margin-top:10px}
+.source-note{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+#copy-status{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;align-items:start;gap:26px;padding-top:45px}.hero-card{max-width:480px}.layout{grid-template-columns:1fr;gap:28px;padding-top:28px}.toc{position:static}.toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}.toc li+li{margin:0}.hero{padding-bottom:28px}}
+@media(max-width:480px){.wrap{width:calc(100% - 32px)}.site-header .wrap{min-height:64px;gap:10px;flex-wrap:wrap;padding-block:9px}.brand{font-size:19px}.back{font-size:12px}.hero-card{padding:18px}.hero-num strong{font-size:43px}.hero-num s{font-size:22px}.layout{padding-bottom:46px}.toc ol{grid-template-columns:1fr}.code-head{font-size:12px}.codebox{border-radius:10px}.code-head{padding:8px}pre{padding:12px;font-size:13px}.result{grid-template-columns:85px 1fr;gap:12px}.note,.checklist{padding:12px 14px}article section+section{margin-top:34px;padding-top:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white}.site-header,.toc,.copy,.skip,footer{display:none!important}.wrap{width:100%}.hero,.layout{display:block;padding:0}.hero-card{margin-block:20px}.hero-card{color:black;background:#f2f2f2}.hero-card p,.hero-card .small-label,.hero-num s{color:black}pre{overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}.codebox,.note,.result{break-inside:avoid}.meta{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">К содержанию</a>
+<header class="site-header">
+  <div class="wrap"><a class="brand" href="../../">Well.Studio</a><a class="back" href="./">← Техническое демо «Сверка»</a></div>
+</header>
+<main class="wrap" id="content">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Практический гайд · Работа с данными</p>
+      <h1>Как проверить прайс перед обновлением цен</h1>
+      <p class="lead">Четыре проверки в Excel, которые помогут заметить ошибки до импорта в Wildberries, Ozon или интернет-магазин. С конкретным CSV, формулами и примерами исправления.</p>
+    </div>
+    <aside class="hero-card" aria-label="Учебный пример ошибки">
+      <p class="small-label">Учебный пример · строка 1</p>
+      <div class="hero-num"><s>1 990 ₽</s><span aria-hidden="true">→</span><strong>199 ₽</strong></div>
+      <span class="alert">−90% · проверить</span>
+      <p>Оба значения — числа. Формат верный, но одна пропущенная цифра меняет цену в десять раз.</p>
+    </aside>
+  </div>
+  <div class="meta"><span>6 вымышленных строк</span><span>Excel / CSV</span><span>Без реальных данных продавца</span></div>
+  <div class="layout">
+    <nav class="toc" aria-label="Оглавление">
+      <h2>О главном</h2>
+      <ol>
+        <li><a href="#sample">01. Исходник и CSV</a></li>
+        <li><a href="#duplicate">02. Дубликаты</a></li>
+        <li><a href="#type">03. Тип и величина</a></li>
+        <li><a href="#diff">04. Сравнение цен</a></li>
+        <li><a href="#final-check">Перед загрузкой</a></li>
+        <li><a href="#sources">Первоисточники</a></li>
+      </ol>
+    </nav>
+    <article aria-label="Гайд по проверке прайса">
+      <section id="sample">
+        <span class="step">01 / Подготовка</span>
+        <h2>Сохраните исходный прайс</h2>
+        <p>Скачайте актуальный шаблон из нужного кабинета и сохраните копию без изменений. Все проверочные формулы лучше держать на отдельном рабочем листе: не переделывайте структуру шаблона для импорта.</p>
+        <p>Для упражнения скопируйте этот вымышленный CSV в текстовый файл UTF-8. При импорте в Excel укажите разделитель «;» и задайте для столбца «Артикул» текстовый тип <em>до</em> загрузки данных. Иначе <code>00127</code> может превратиться в <code>127</code>.</p>
+        <div class="codebox"><div class="code-head"><span>Пример CSV · UTF-8</span><button class="copy" type="button" data-copy="sample-csv" aria-label="Копировать пример CSV">Копировать</button></div>
+          <pre id="sample-csv" tabindex="0" aria-label="Пример CSV"><code>Площадка;Артикул;Вариант;Старая цена;Новая цена
+WB;00127;черный-42;1990;199
+WB;00127;черный-44;1990;1890
+Ozon;00127;черный-42;2090;1990
+Ozon;AB-19;бежевый;750;750р
+Ozon;AB-19;бежевый;750;760
+Магазин;R-07;шт;540;</code></pre>
+        </div>
+        <p class="source-note">Это проверочный пример, а не готовый шаблон WB, Ozon или другой системы. Колонки на вашем рабочем листе: A–E.</p>
+      </section>
+      <section id="duplicate">
+        <span class="step">02 / Идентификаторы</span>
+        <h2>Не удаляйте все повторы артикула</h2>
+        <p>В примере <code>00127</code> встречается трижды: это две площадки и разные размеры. Повтор для данной учебной таблицы определяется сочетанием площадки, артикула и варианта.</p>
+        <p>Соберите ключ в ячейке F2 и протяните формулы до седьмой строки.</p>
+        <div class="codebox"><div class="code-head"><span>F2 · Составной ключ</span><button class="copy" type="button" data-copy="key-formula" aria-label="Копировать формулу составного ключа">Копировать</button></div><pre id="key-formula" tabindex="0" aria-label="Формула составного ключа"><code>=A2&amp;"|"&amp;B2&amp;"|"&amp;C2</code></pre></div>
+        <div class="codebox"><div class="code-head"><span>G2 · Повтор ключа</span><button class="copy" type="button" data-copy="dup-formula" aria-label="Копировать формулу поиска дубликатов">Копировать</button></div><pre id="dup-formula" tabindex="0" aria-label="Формула поиска дубликатов"><code>=СЧЁТЕСЛИ($F$2:$F$7;F2)&gt;1</code></pre></div>
+        <p>«ИСТИНА» покажет две строки AB-19 для Ozon. Это повод сверить их с исходным источником, а не удалить обе. Если подтвердится, что верна цена 760 ₽, оставьте одну правильную строку, а обнаруженный конфликт зафиксируйте в рабочем журнале.</p>
+        <p class="source-note">В действующем каталоге используйте стабильный идентификатор товарной позиции. СЧЁТЕСЛИ не различает регистр; для ключей с символами * или ? используйте точное сравнение без шаблонных символов. Выберите идентификатор по правилам вашего каталога.</p>
+      </section>
+      <section id="type">
+        <span class="step">03 / Формат и величина</span>
+        <h2>Проверьте не только вид цены</h2>
+        <p>Число, записанное как текст с обозначением валюты, и пропущенная цена могут выглядеть безобидно. Проверка ниже ищет положительные числовые значения в столбце новых цен.</p>
+        <div class="codebox"><div class="code-head"><span>H2 · Проверяем новую цену</span><button class="copy" type="button" data-copy="type-formula" aria-label="Копировать формулу проверки цены">Копировать</button></div><pre id="type-formula" tabindex="0" aria-label="Формула проверки цены"><code>=ЕСЛИ(ЕЧИСЛО(E2);ЕСЛИ(E2&gt;0;"ОК";"ПРОВЕРИТЬ");"ПРОВЕРИТЬ")</code></pre></div>
+        <p>Строка с <code>750р</code> и пустая ячейка попадут на проверку. В первой цена хранится как текст, во второй нового значения нет. Пропуск не следует превращать в ноль: если цена не должна измениться, действуйте по инструкции конкретного шаблона.</p>
+        <div class="note"><p><strong>Важно:</strong> не преобразуйте весь файл в числовой формат. Сначала выделите исключительно столбцы с ценами: артикулы и штрихкоды с начальными нулями должны остаться целыми.</p></div>
+      </section>
+      <section id="diff">
+        <span class="step">04 / Отклонения</span>
+        <h2>Сравните цены до и после</h2>
+        <p>Если обе цены числовые, рассчитываем изменение относительно старой цены. Вставьте формулу в I2, протяните до последней строки и примените процентный формат.</p>
+        <div class="codebox"><div class="code-head"><span>I2 · Изменение стоимости, %</span><button class="copy" type="button" data-copy="diff-formula" aria-label="Копировать формулу отклонения цены">Копировать</button></div><pre id="diff-formula" tabindex="0" aria-label="Формула отклонения цены"><code>=ЕСЛИ(И(ЕЧИСЛО(D2);ЕЧИСЛО(E2));ЕСЛИ(D2&gt;0;E2/D2-1;"");"")</code></pre></div>
+        <div class="results" aria-label="Ожидаемые результаты на первых трёх строках">
+          <div class="result"><strong class="bad">−90,00%</strong><p>1 990 → 199 ₽. Проверить и подтвердить.</p></div>
+          <div class="result"><strong class="ok">−5,03%</strong><p>1 990 → 1 890 ₽. Отклонение меньше учебного порога.</p></div>
+          <div class="result"><strong class="ok">−4,78%</strong><p>2 090 → 1 990 ₽. Отклонение меньше учебного порога.</p></div>
+        </div>
+        <p>Для внутреннего контроля можно подсветить изменения более 30% в любую сторону. Это пример порога внимания, не правило торговой площадки и не критерий прибыли. Если источник подтвердит, что в первой строке планировалось 1 890 ₽, исправьте именно эту строку. Если снижение намеренное, оставьте его после проверки.</p>
+      </section>
+      <section id="final-check">
+        <span class="step">Итог / Контроль</span>
+        <h2>Что проверить перед загрузкой</h2>
+        <ul class="checklist">
+          <li>Сопоставьте цены со своими минимально допустимыми значениями с учётом себестоимости, комиссий, логистики, налогов и других расходов.</li>
+          <li>Отличайте цену продавца от цены для покупателя на витрине: на неё могут влиять скидки и условия площадки.</li>
+          <li>Возьмите свежий официальный шаблон. Перенесите проверенные значения, но не служебные столбцы F–I из учебного листа.</li>
+          <li>Если кабинет позволяет, сначала обновите небольшую группу товаров и проверьте историю обработки и значения в кабинете; затем — остальной пакет.</li>
+          <li>Храните версию до изменений, чтобы можно было проверить изменения по позициям.</li>
+        </ul>
+        <p>Этот процесс не обещает поймать все ошибки, зато помогает выявить четыре распространённые проблемы: потерю начальных нулей, неоднозначные повторы, неверный тип значения и резкие отклонения. <strong>Таблица предупреждает о спорной строке, а решение о цене принимает продавец на основании своих данных.</strong></p>
+      </section>
+      <section id="sources">
+        <span class="step">Справочные материалы</span>
+        <h2>Первоисточники</h2>
+        <ul class="sources">
+          <li><a href="https://support.microsoft.com/ru-ru/excel/keeping-leading-zeros-and-large-numbers">Microsoft: сохранение начальных нулей и больших чисел</a></li>
+          <li><a href="https://support.microsoft.com/ru-ru/excel/get-started/use-the-countif-function-in-microsoft-excel">Microsoft: функция СЧЁТЕСЛИ</a></li>
+          <li><a href="https://seller.wildberries.ru/instructions/ru/ru/material/how-to-set-price-and-discount?categoryId=price-and-discounts&amp;from=seller_landing&amp;goBackOption=prevRoute">Справочный центр WB: цены и скидки</a></li>
+          <li><a href="https://seller.ozon.ru/media/news/ceny-iz-xls-mozhno-pravit-bystree-a-po-zayavkam-na-skidku-smotret-statistiku/">Ozon: обновление цен из XLS и исправление ошибок</a></li>
+          <li><a href="https://seller.ozon.ru/media/beginners/kak-zagruzit-tovary-i-foto-na-ozon/">Ozon: работа с шаблоном загрузки товаров</a></li>
+        </ul>
+        <p class="source-note">Интерфейсы кабинетов и правила импорта меняются. Перед реальным обновлением проверьте действующий шаблон и официальную справку своего кабинета. Все данные упражнения вымышлены.</p>
+        <p>Связанный технический материал: <a href="./">описание демонстрационного проекта «Сверка»</a>. Он показывает отдельный учебный процесс для WooCommerce и не предназначен для загрузки цен в WB или Ozon без адаптации.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><span>Well.Studio · Практические заметки</span><a href="../../">К портфолио</a></div></footer>
+<p id="copy-status" role="status" aria-live="polite"></p>
+<script>
+document.documentElement.classList.add('js');
+document.querySelectorAll('[data-copy]').forEach(function(button){
+  button.addEventListener('click',async function(){
+    var target=document.getElementById(button.dataset.copy);
+    if(!target)return;
+    var status=document.getElementById('copy-status');
+    try{
+      await navigator.clipboard.writeText(target.textContent);
+      button.textContent='Скопировано';
+      status.textContent='Скопировано: '+target.getAttribute('aria-label');
+      setTimeout(function(){button.textContent='Копировать'},2000);
+    }catch(error){
+      var selection=window.getSelection();
+      var range=document.createRange();
+      range.selectNodeContents(target);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      target.focus({preventScroll:true});
+      status.textContent='Текст выделен. Скопируйте его вручную.';
+    }
+  });
+});
+</script>
+</body>
+</html>
