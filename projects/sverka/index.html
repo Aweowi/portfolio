@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Сверка 1.0 — подготовка прайсов для WooCommerce | Well.Studio</title>
+  <meta name="description" content="Демонстрация локального инструмента подготовки CSV и TSV поставщика: проверка артикулов, цен и остатков и экспорт черновика WooCommerce. Тест на вымышленных данных — 7 строк, 3 готовы, 4 требуют уточнений.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Сверка 1.0 — прайс без сюрпризов">
+  <meta property="og:description" content="Демонстрационный проект Well.Studio: локальная проверка одного прайса и подготовка CSV для чернового импорта в WooCommerce.">
+  <meta property="og:url" content="https://aweowi.github.io/portfolio/projects/sverka/">
+  <meta name="theme-color" content="#f7f6f1">
+  <link rel="canonical" href="https://aweowi.github.io/portfolio/projects/sverka/">
+  <style>
+    :root{color-scheme:light;--paper:#f7f6f1;--white:#fff;--ink:#191c21;--sub:#565d60;--line:#d8d9d4;--hot:#bd3b12;--mint:#d7eadb;--green:#25573c;--gold:#f8e8c5;--max:1152px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-underline-offset:4px}
+    a:focus-visible{outline:3px solid var(--hot);outline-offset:5px;border-radius:4px}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    header{border-bottom:1px solid var(--line)}
+    header .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;min-height:76px}
+    .brand{font-weight:800;letter-spacing:-.05em;font-size:23px;text-decoration:none}
+    .crumb{font-size:14px;color:var(--sub)}
+    main{padding-block:68px 80px}
+    .hero{display:grid;grid-template-columns:1fr .9fr;gap:56px;align-items:center}
+    .tag{display:inline-flex;gap:9px;align-items:center;color:var(--hot);font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+    .tag::before{content:"";width:9px;aspect-ratio:1;background:var(--hot);border-radius:50%}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(43px,7.3vw,83px);letter-spacing:-.065em;line-height:1.02;font-weight:730}
+    .title{margin:22px 0 14px}
+    .version{font:700 12px/1.3 ui-monospace,monospace;letter-spacing:.02em;color:var(--sub);margin-bottom:12px}
+    .lead{font-size:clamp(17px,2.2vw,21px);color:var(--sub);max-width:32em;margin-top:24px}
+    .specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+    .specs span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;background:#fff}
+    .report{border:1px solid #27312b;background:#1d2923;color:#fff;padding:26px;border-radius:23px;box-shadow:0 20px 55px -32px #182c1d99}
+    .report-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff35;padding-bottom:18px;font:650 12px/1.4 ui-monospace,monospace;color:#e2eee6;letter-spacing:.03em}
+    .report-top small{font:inherit;color:#cbe4d2}
+    .report-title{font-size:22px;font-weight:700;letter-spacing:-.03em;margin-top:24px}
+    .stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+    .stat{min-width:0;border-radius:13px;background:#32443a;padding:13px 10px;min-height:102px}
+    .stat strong{display:block;font-size:clamp(30px,4vw,44px);letter-spacing:-.06em;line-height:1.1}
+    .stat span{font-size:12px;line-height:1.2;display:block;margin-top:5px}
+    .stat.ok{background:var(--mint);color:#153a27}.stat.review{background:var(--gold);color:#6b4810}
+    .bars{display:flex;gap:5px;margin-top:17px}
+    .bars span{height:8px;flex:1;border-radius:4px;background:#edbe72}
+    .bars span:nth-child(-n+3){background:#91cba3}
+    .report p{color:#d7e7dc;font-size:13px;margin-top:16px}
+    .meta-note{font-size:13px;color:var(--sub);margin-top:13px}
+    .section{margin-top:78px}
+    .section h2{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.055em;line-height:1.1;margin:12px 0 24px}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .card{border:1px solid var(--line);padding:24px 21px;background:var(--white);border-radius:17px}
+    .step{display:block;font:700 13px ui-monospace,monospace;color:var(--hot);margin-bottom:18px}
+    .card h3{font-size:19px;letter-spacing:-.025em;line-height:1.3}
+    .card p{font-size:14px;color:var(--sub);margin-top:10px}
+    .detail{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+    .detail p{margin-bottom:14px;color:var(--sub)}
+    code{font:600 14px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--hot)}
+    .sku-test{margin:0;border:1px solid var(--line);padding:24px;border-radius:17px;background:var(--white)}
+    .sku-test figcaption{font-size:14px;font-weight:650}
+    .example-values{display:flex;align-items:center;justify-content:center;gap:20px;margin:24px 0}
+    .value{background:#f0f2ed;border:1px solid #d7dfd5;border-radius:10px;padding:14px 12px;font-size:clamp(18px,3.5vw,30px);color:#25573c}
+    .example-values span{font-size:24px;color:var(--hot);font-weight:700}
+    .sku-test p{font-size:13px;color:var(--sub);margin:0}
+    .notice{border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:30px;background:#f1efe8}
+    .notice h3{font-size:17px;margin-bottom:7px}
+    .notice ul{padding-left:20px;margin:0;color:var(--sub);font-size:14px}
+    .notice li+li{margin-top:5px}
+    footer{border-top:1px solid var(--line);padding:25px 0 45px;color:var(--sub);font-size:14px}
+    .footer-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+    .footer-note{flex-basis:100%;max-width:75ch}
+    @media(max-width:780px){.hero,.detail{grid-template-columns:1fr;gap:30px}.section{margin-top:54px}.cards{grid-template-columns:1fr}.card{padding:20px}main{padding-block:46px 56px}}
+    @media(max-width:390px){.wrap{width:calc(100% - 28px)}.brand{font-size:20px}.crumb{font-size:11px}.report{padding:17px}.stat{padding:11px 8px}.stat span{font-size:11px}.sku-test{padding:17px}.example-values{gap:10px}.value{padding:10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../">Well.Studio</a>
+      <span class="crumb">Портфолио / Инструменты</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="project-title">
+      <div>
+        <div class="tag">Демонстрационный проект</div>
+        <h1 class="title" id="project-title">Прайс<br>без сюрпризов.</h1>
+        <div class="version">СВЕРКА / ВЕРСИЯ 1.0</div>
+        <p class="lead">Локальный инструмент для подготовки прайса поставщика к черновому импорту в WooCommerce. Проблемные строки отделяются ещё до загрузки в магазин.</p>
+        <div class="specs" aria-label="Характеристики">
+          <span>CSV / TSV</span><span>Один файл</span><span>До 1 МБ / 5 000 строк</span>
+        </div>
+      </div>
+      <div>
+        <div class="report" aria-label="Результат теста: из семи строк три готовы, четыре требуют проверки">
+          <div class="report-top"><span>СВЕРКА / ОТЧЁТ</span><small>ТЕСТОВЫЕ ДАННЫЕ</small></div>
+          <p class="report-title">Результат проверки</p>
+          <div class="stat-row">
+            <div class="stat"><strong>7</strong><span>Строк всего</span></div>
+            <div class="stat ok"><strong>3</strong><span>Готовы к выгрузке</span></div>
+            <div class="stat review"><strong>4</strong><span>Нужно уточнить</span></div>
+          </div>
+          <div class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p>В CSV для чернового импорта попали только готовые строки. Остальные остаются в отдельном отчёте для ручной проверки.</p>
+        </div>
+        <p class="meta-note">Иллюстрация проверенного результата на вымышленных данных. Не скриншот системы клиента.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="workflow-title">
+      <span class="tag">Принцип работы</span>
+      <h2 id="workflow-title">От исходного файла<br>до двух результатов.</h2>
+      <div class="cards">
+        <article class="card"><span class="step">01 / ИСХОДНИК</span><h3>Загрузка прайса</h3><p>Один файл CSV или TSV обрабатывается локально в браузере. Передавать содержимое стороннему серверу для самой проверки не требуется.</p></article>
+        <article class="card"><span class="step">02 / ПРОВЕРКА</span><h3>Отбор строк</h3><p>Проверяются артикулы, дубликаты, отсутствующие цены и остатки. Спорные позиции помечаются для уточнения.</p></article>
+        <article class="card"><span class="step">03 / ЭКСПОРТ</span><h3>Два результата</h3><p>Черновой CSV для импорта в WooCommerce и отдельный отчёт для самостоятельного исправления данных.</p></article>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="sku-title">
+      <div class="detail">
+        <div><span class="tag">Деталь реализации</span><h2 id="sku-title">Нули в начале артикула важны.</h2><p>Артикул — идентификатор, а не число. Когда в таблице значение превращается в число, ведущие нули могут исчезнуть. Если они значимы для поставщика, возникает риск сопоставить не тот товар.</p><p>В «Сверке» артикулы обрабатываются как текст. Это помогает сохранить значение таким, каким оно было в исходном файле.</p></div>
+        <figure class="sku-test">
+          <figcaption>Иллюстративный пример</figcaption>
+          <div class="example-values"><code class="value">00127</code><span aria-label="не равно">≠</span><code class="value">127</code></div>
+          <p>Два разных строковых идентификатора. Пример поясняет принцип; это не строки из реального каталога.</p>
+        </figure>
+      </div>
+      <aside class="notice" aria-labelledby="limits-title"><h3 id="limits-title">Что проверено и что нет</h3>
+        <ul><li>Проверен сценарий на семи тестовых строках. Три подготовлены к выгрузке, четыре требуют ручной проверки.</li><li>Инструмент не отправляет товары в магазин автоматически и не синхронизирует остатки с поставщиком.</li><li>Импорт в реальный магазин ещё не тестировался. Перед использованием следует создать резервную копию и проверить CSV на тестовом магазине.</li></ul>
+      </aside>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row">
+    <span>Well.Studio · Самостоятельный проект Роберта</span>
+    <span><a href="../../">Все проекты</a> · <a href="https://aweowi-tools-shop.congenialmerit5.chatgpt.site/" rel="noopener">Страница проекта</a></span>
+    <span class="footer-note">Эта страница показывает принцип работы и результаты контролируемого теста. Здесь нет продаж, сборов данных, формы загрузки или доступа к полной версии.</span>
+  </div></footer>
+</body>
+</html>
