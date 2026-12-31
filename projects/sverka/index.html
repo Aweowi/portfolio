@@ -24,6 +24,10 @@
     .brand{font-weight:800;letter-spacing:-.05em;font-size:23px;text-decoration:none}
     .crumb{font-size:14px;color:var(--sub)}
     main{padding-block:68px 80px}
+    .release-note{margin:0 0 28px;padding:16px 20px;border:1px solid var(--green);border-radius:14px;background:var(--mint);color:var(--ink)}
+    .release-note strong{display:block;font-size:18px;color:var(--green);margin-bottom:5px}
+    .release-note p{margin:0 0 8px}
+    .release-note a{display:inline-block;font-weight:750;color:var(--green);overflow-wrap:anywhere}
     .hero{display:grid;grid-template-columns:1fr .9fr;gap:56px;align-items:center}
     .tag{display:inline-flex;gap:9px;align-items:center;color:var(--hot);font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
     .tag::before{content:"";width:9px;aspect-ratio:1;background:var(--hot);border-radius:50%}
@@ -84,6 +88,11 @@
     </div>
   </header>
   <main class="wrap">
+    <aside class="release-note" aria-label="Актуальная версия Сверки">
+      <strong>Учебный пример прежней HTML-версии</strong>
+      <p>Эта страница показывает принцип работы и тестовые данные, а не продаваемую сборку. Актуальная «Сверка 1.0» — закрытая локальная программа для Windows x64, 690 ₽. Совместимость и получение согласуем до оплаты.</p>
+      <a href="https://aweowi-tools-shop.congenialmerit5.chatgpt.site/#products">Открыть актуальную витрину Aweowi</a>
+    </aside>
     <section class="hero" aria-labelledby="project-title">
       <div>
         <div class="tag">Демонстрационный проект</div>
@@ -113,7 +122,7 @@
       <span class="tag">Принцип работы</span>
       <h2 id="workflow-title">От исходного файла<br>до двух результатов.</h2>
       <div class="cards">
-        <article class="card"><span class="step">01 / ИСХОДНИК</span><h3>Загрузка прайса</h3><p>Один файл CSV или TSV обрабатывается локально в браузере. Передавать содержимое стороннему серверу для самой проверки не требуется.</p></article>
+        <article class="card"><span class="step">01 / ИСХОДНИК</span><h3>Загрузка прайса</h3><p>В прежнем учебном прототипе один файл CSV или TSV обрабатывался локально в браузере. Актуальная версия работает как отдельная программа Windows x64; передавать содержимое серверу для проверки не требуется.</p></article>
         <article class="card"><span class="step">02 / ПРОВЕРКА</span><h3>Отбор строк</h3><p>Проверяются артикулы, дубликаты, отсутствующие цены и остатки. Спорные позиции помечаются для уточнения.</p></article>
         <article class="card"><span class="step">03 / ЭКСПОРТ</span><h3>Два результата</h3><p>Черновой CSV для импорта в WooCommerce и отдельный отчёт для самостоятельного исправления данных.</p></article>
       </div>
