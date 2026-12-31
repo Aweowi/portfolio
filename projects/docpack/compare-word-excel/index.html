@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Как создать много Word-документов из Excel: бесплатное слияние в LibreOffice, возможности Word, FillDocuments и DocPack. Форматы, ограничения и цены.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aweowi.github.io/portfolio/projects/docpack/compare-word-excel/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Массовое создание Word-документов из Excel: три подхода">
+<meta property="og:description" content="Сравнение слияния Word и LibreOffice, FillDocuments и DocPack. Что проверить перед выбором программы.">
+<meta property="og:url" content="https://aweowi.github.io/portfolio/projects/docpack/compare-word-excel/">
+<title>Массовое создание Word-документов из Excel: слияние, FillDocuments, DocPack | Aweowi</title>
+<style>
+:root{--ink:#182435;--muted:#4d5f73;--line:#dae3ed;--background:#edf2f7;--navy:#14283d;--blue:#145a78;--accent:#027c78;--good:#18593a;--goodbg:#e8f5ed;--warn:#65440d;--warnbg:#fff2d8;--card:#fff;--soft:#f5f8fb;--cream:#ffd49b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--background);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #e4951b;outline-offset:4px;border-radius:4px}
+.header{background:var(--navy);color:#fff}
+.shell{max-width:1070px;margin:auto;padding:0 28px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0}
+.brand{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px;font-weight:650}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;font-size:19px;border:1px solid #6585a0;border-radius:12px;background:#28455e;flex-shrink:0}
+.navlink{color:#d2e0ec;font-size:14px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#bfd0df;font-weight:740}
+.hero{padding:24px 0 42px;max-width:900px}
+h1{font-size:clamp(29px,4.6vw,51px);line-height:1.10;letter-spacing:-.043em;margin:8px 0 18px;font-weight:740}
+.hero p{font-size:17px;color:#d2e0ec;margin:0;max-width:780px}
+.date{display:inline-block;font-size:13px;font-weight:600;color:var(--cream);margin-top:17px}
+main{padding:24px 0 54px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.quick-card{border:1px solid var(--line);border-radius:15px;background:#fff;padding:19px}
+.quick-card strong{display:block;color:var(--navy);font-size:16px;line-height:1.3}
+.quick-card p{color:var(--muted);font-size:14px;line-height:1.45;margin:8px 0 0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;align-items:start;gap:20px}
+article{min-width:0}
+.panel{padding:25px 28px;background:#fff;border:1px solid var(--line);border-radius:18px;margin:0 0 18px;box-shadow:0 3px 8px #18243508}
+section[id]{scroll-margin-top:16px}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:0 0 13px;color:var(--navy)}
+h3{font-size:17px;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 14px}
+p:last-child{margin-bottom:0}
+.source{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:18px}
+.source a{font-weight:600}
+.step{font-size:12px;text-transform:uppercase;color:var(--accent);font-weight:800;letter-spacing:.09em;margin-bottom:8px}
+.notice{background:var(--warnbg);border:1px solid #ead3a3;border-radius:12px;padding:15px;color:var(--warn);font-size:14px;margin:17px 0}
+.notice p{margin:0}
+.notice strong{display:block;margin-bottom:5px}
+ol{margin:0 0 0 24px;padding:0}
+li{margin:0 0 10px;padding-left:4px}
+li:last-child{margin-bottom:0}
+.aside{position:sticky;top:18px;background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:19px}
+.aside h2{font-size:17px;letter-spacing:0;margin:0 0 12px}
+.aside ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.aside li{margin:0;padding:0;font-size:14px;line-height:1.35}
+.aside a{text-decoration:none}
+.aside a:hover{text-decoration:underline}
+.aside-note{border-top:1px solid var(--line);margin-top:18px;padding-top:15px;color:var(--muted);font-size:13px}
+.cta{background:#e8f5ed;border-color:#cfe3d4}
+.cta h2{color:#18593a}
+.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#145a78;color:#fff;min-height:44px;padding:12px 17px;border-radius:10px;font-weight:700;line-height:1.35;text-align:center;max-width:100%}
+.button:hover{background:#0e4860}
+.button.secondary{color:#145a78;background:#fff;border:1px solid #93b4c3}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+footer{color:var(--muted);font-size:13px;padding:0 0 30px}
+footer p{margin:0}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.aside{position:static;order:-1}.aside ul{display:flex;flex-wrap:wrap;gap:10px 20px}.aside-note{display:none}}
+@media(max-width:620px){.shell{padding:0 16px}.topbar{padding:18px 0}.brand{font-size:14px;gap:9px}.brand-mark{width:34px;height:34px}.navlink{font-size:13px}.hero{padding:15px 0 27px}.hero p{font-size:15px}.quick{grid-template-columns:1fr;gap:8px;margin-bottom:16px}.quick-card{padding:14px 16px}.quick-card p{margin-top:4px}.panel{padding:19px 16px;border-radius:14px;margin-bottom:14px}h2{font-size:22px}.layout{gap:14px}.aside{padding:14px 16px}.aside ul{gap:8px 15px}.actions{display:grid;grid-template-columns:1fr}.button{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="shell">
+<div class="topbar"><a class="brand" href="https://aweowi.github.io/portfolio/"><span class="brand-mark" aria-hidden="true">D</span><span>Aweowi / DocPack</span></a><a class="navlink" href="https://aweowi.github.io/portfolio/">Портфолио</a></div>
+<div class="hero">
+<div class="kicker">Практическое руководство · сравнение инструментов</div>
+<h1>Как выбрать программу для массового создания Word-документов из Excel</h1>
+<p>Слияние в Word и LibreOffice, FillDocuments или DocPack: сравниваем не название и цену, а задачи, форматы и результат, который нужен именно вам.</p>
+<time class="date" datetime="2026-12-31">Проверено 31 декабря 2026 года</time>
+</div>
+</div>
+</header>
+<main class="shell">
+<section class="quick" aria-label="Краткое сравнение">
+<div class="quick-card"><strong>Слияние Word / LibreOffice</strong><p>Один тип шаблона, письма и печать. LibreOffice бесплатен; Word — при имеющейся лицензии.</p></div>
+<div class="quick-card"><strong>FillDocuments · от 2 430 ₽</strong><p>Настольный Excel, разные офисные форматы, более сложные пакеты и PDF.</p></div>
+<div class="quick-card"><strong>DocPack · 1 290 ₽</strong><p>Простые DOCX из CSV/TSV, до 100 записей, от 1 до 4 шаблонов.</p></div>
+</section>
+<div class="layout">
+<article>
+<section class="panel" id="start">
+<h2>С чего начать</h2>
+<p>Когда нужно заполнить десятки актов, договоров или писем одинакового вида, вручную перенести каждую строку из Excel можно, но легко перепутать номер, фамилию или сумму. Надёжнее подготовить шаблон с полями и передать инструменту таблицу.</p>
+<p>Сначала определите результат: нужен ли один объединённый документ, отдельные файлы по каждой записи или несколько разных документов на одного получателя.</p>
+</section>
+<section class="panel" id="merge">
+<div class="step">Вариант 01</div>
+<h2>Встроенное слияние Word и LibreOffice</h2>
+<p>Если у вас уже есть настольный Microsoft Word, отдельную программу для простого слияния покупать необязательно. Подключите таблицу Excel, вставьте поля в шаблон Word, просмотрите несколько записей и завершите слияние. Это удобно для однотипных писем, этикеток и печати. Для отдельного сохранения множества именованных файлов может потребоваться дополнительная обработка. Веб-версия Word не выполняет сам процесс слияния.</p>
+<p>Бесплатная альтернатива — LibreOffice Writer. В нём тоже есть мастер слияния. Если у вас нет настольной лицензии Microsoft Office, начните с него. Прежде чем готовить весь тираж, проверьте внешний вид документа после открытия в той программе, которую будет использовать получатель.</p>
+<div class="source" aria-label="Официальные источники"><a href="https://support.microsoft.com/ru-ru/word/mail-merge-using-an-excel-spreadsheet">Инструкция Microsoft</a><a href="https://help.libreoffice.org/latest/ru/text/swriter/01/mailmerge00.html">Мастер слияния LibreOffice</a><a href="https://www.libreoffice.org/download/">Скачать LibreOffice</a></div>
+</section>
+<section class="panel" id="filldocuments">
+<div class="step">Вариант 02</div>
+<h2>FillDocuments для расширенной автоматизации</h2>
+<p>FillDocuments — надстройка для настольного Excel под Windows. Она поддерживает шаблоны разных офисных форматов, создание документов пакетами, именование файлов, сохранение PDF, подстановку изображений и некоторые варианты рассылки. Это стоит рассмотреть, когда задача уже выходит за рамки одного простого бланка: например, по строке таблицы нужно сформировать договор, акт и дополнительно подготовить PDF.</p>
+<p>По состоянию на 31 декабря 2026 года разработчик указывает цену бессрочной лицензии от 2 430 ₽ и семидневный пробный период. Для работы нужен Microsoft Excel 2010 либо более новая версия; уточните совместимость своих шаблонов в пробной версии.</p>
+<div class="source"><a href="https://excelvba.ru/programmes/FillDocuments">Официальная страница FillDocuments</a></div>
+</section>
+<section class="panel" id="docpack">
+<div class="step">Вариант 03 · продукт Aweowi</div>
+<h2>DocPack для простых локальных пакетов DOCX</h2>
+<p>DocPack предназначен для небольшой повторяющейся задачи: подставить данные из таблицы в один или несколько простых шаблонов DOCX и получить архив готовых документов вместе с отчётом.</p>
+<p>Текущая версия работает локально на Windows 11 x64 и принимает CSV/TSV в UTF-8 до 100 записей; можно использовать от одного до четырёх простых шаблонов. Если исходник в Excel, сначала экспортируйте нужный лист в CSV. Прямой импорт XLSX, создание PDF и сложные элементы DOCX, включая изображения, не поддерживаются. Это техническая подстановка в простые шаблоны, а не юридическая экспертиза документов.</p>
+<div class="notice"><strong>Совместимость и безопасность</strong><p>Программа поставляется в виде Windows EXE без цифровой подписи. Визуальный тест результата в Microsoft Word не подтверждён. Проверьте совместимость до оплаты и не отключайте антивирус или защиту Windows ради запуска.</p></div>
+<p>Цена — <strong>1 290 ₽ разово</strong>. Учебная демонстрация показывает принцип замены полей на вымышленных данных, но не запускает Windows-программу и не экспортирует файлы.</p>
+<div class="source"><a href="https://aweowi.github.io/portfolio/projects/docpack/demo.html">Учебный пример</a><a href="https://aweowi-tools.tuqo.app/docpack.html">Карточка DocPack</a></div>
+</section>
+<section class="panel" id="check">
+<h2>Как проверить любой из вариантов до покупки</h2>
+<ol>
+<li>Сделайте черновой шаблон на вымышленных данных, без личных сведений сотрудников или клиентов.</li>
+<li>Подготовьте три строки: обычную, со слишком длинным названием и с пустым полем.</li>
+<li>Проверьте числа, даты, ведущие нули в номерах и переносы строк.</li>
+<li>Посмотрите, сколько файлов получилось и как они названы. Откройте каждый документ в нужном редакторе.</li>
+<li>Убедитесь, что для реального количества строк и шаблонов не потребуется ручная работа, которой вы хотели избежать.</li>
+</ol>
+</section>
+<section class="panel cta" id="choose">
+<h2>Что выбрать</h2>
+<p>Для одного стандартного письма начните со слияния. Для больших и сложных процессов с разными форматами рассмотрите надстройку FillDocuments. Если нужны небольшие архивы простых DOCX из CSV/TSV на Windows 11, оцените DocPack по учебному примеру. Это разные по объёму решения, поэтому сравнивать только цену некорректно.</p>
+<div class="actions"><a class="button" href="https://aweowi.github.io/portfolio/projects/docpack/demo.html">Посмотреть пример DocPack</a><a class="button secondary" href="https://aweowi-tools.tuqo.app/docpack.html">Условия и ограничения</a></div>
+</section>
+</article>
+<nav class="aside" aria-label="Содержание статьи">
+<h2>В этой статье</h2>
+<ul><li><a href="#start">С чего начать</a></li><li><a href="#merge">Word и LibreOffice</a></li><li><a href="#filldocuments">FillDocuments</a></li><li><a href="#docpack">DocPack</a></li><li><a href="#check">Проверка до покупки</a></li><li><a href="#choose">Что выбрать</a></li></ul>
+<div class="aside-note">Сравнение раскрывает автора: DocPack — продукт Aweowi. Характеристики и цены других решений приведены по их официальным страницам на дату проверки.</div>
+</nav>
+</div>
+</main>
+<footer class="shell"><p>© Aweowi / Well.Studio · <a href="https://aweowi.github.io/portfolio/">Портфолио</a></p></footer>
+</body>
+</html>
