@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Учебная иллюстрация подстановки значений трёх строк CSV в два простых шаблона. Без загрузки файлов и экспорта.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>DocPack — учебная демонстрация подстановки в шаблоны | Aweowi</title>
+<style>
+:root{--ink:#182435;--muted:#4d5f73;--line:#dae3ed;--background:#edf2f7;--navy:#14283d;--blue:#145a78;--accent:#027c78;--good:#18593a;--goodbg:#e8f5ed;--warn:#835414;--warnbg:#fff2d8;--card:#fff;--soft:#f5f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--background);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:16px}
+button{font:inherit}
+button:focus-visible,summary:focus-visible{outline:3px solid #e4951b;outline-offset:3px}
+button{touch-action:manipulation}
+button:hover{cursor:pointer}
+.header{background:var(--navy);color:#fff}
+.shell{max-width:1160px;margin:auto;padding:0 28px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:26px 0 22px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:.01em}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;font-size:19px;border:1px solid #6585a0;border-radius:12px;background:#28455e}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#bfd0df;font-weight:740}
+.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:48px;padding:18px 0 38px;align-items:center}
+.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.09;letter-spacing:-.04em;margin:8px 0 18px;max-width:760px}
+.hero p{font-size:16px;color:#d2e0ec;margin:0;max-width:660px}
+.demo-badge{display:block;border:1px solid #466279;background:#203b52;border-radius:16px;padding:19px 20px;color:#fff;font-weight:650;font-size:15px;line-height:1.45}
+.demo-badge strong{display:block;color:#ffd49b;margin-bottom:5px}
+.demo-badge span{font-weight:400;color:#d2e0ec}
+main{padding:26px 0 56px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.metric{background:white;border:1px solid var(--line);border-radius:15px;padding:19px 21px}
+.metric span{color:var(--muted);font-size:13px}
+.metric strong{display:block;font-size:31px;letter-spacing:-.04em;line-height:1.1;margin:7px 0}
+.metric small{color:var(--muted);display:block;font-size:13px}
+.metric.good strong{color:var(--good)}
+.metric.warn strong{color:var(--warn)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:24px;margin:0 0 20px;box-shadow:0 3px 8px #18243508}
+.sectionhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.sectionhead h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0 0 5px}
+.sectionhead p{font-size:14px;color:var(--muted);margin:0}
+.step{color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;white-space:nowrap}
+.table-wrap{width:100%}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;text-align:left;table-layout:fixed}
+th{font-size:12px;letter-spacing:.025em;color:var(--muted);font-weight:700;background:var(--soft);padding:11px 10px;border-bottom:1px solid var(--line)}
+td{padding:13px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+tbody tr{background:white}
+tbody tr.selected td{background:#edf6f7}
+tbody tr.selected td:first-child{box-shadow:inset 4px 0 #137c80}
+td:first-child{padding-left:12px}
+th:nth-child(1){width:15%} th:nth-child(2){width:15%} th:nth-child(3){width:18%} th:nth-child(4){width:33%} th:nth-child(5){width:19%}
+.row-select{min-height:42px;border:1px solid #9bb5c3;color:#124e65;background:white;border-radius:9px;padding:8px 12px;font-weight:750;max-width:100%}
+.row-select[aria-pressed="true"]{border-color:#1f617a;background:#1f617a;color:#fff}
+.pill{font-size:12px;font-weight:700;display:inline-block;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.pill.good{color:var(--good);background:var(--goodbg)}
+.pill.warn{color:var(--warn);background:var(--warnbg)}
+.blank{color:var(--warn);font-style:italic}
+details{margin-top:15px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:11px 14px}
+summary{color:var(--blue);font-size:14px;font-weight:650;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--ink);line-height:1.8;margin:12px 0 0}
+.templaterow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:17px}
+.templatebutton{border:1px solid #a9bbcb;background:white;padding:10px 17px;border-radius:9px;min-height:46px;color:var(--ink);font-weight:650}
+.templatebutton[aria-pressed="true"]{background:#14283d;color:#fff;border-color:#14283d}
+.preview-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.preview-frame{border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0;min-height:290px}
+.preview-label{background:var(--soft);padding:10px 15px;color:#3b5166;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:flex;gap:9px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#458b9d}
+.preview-body{padding:24px 20px}
+.paper-title{font-size:20px;font-weight:750;border-bottom:1px solid var(--line);padding-bottom:15px;margin:0 0 20px;line-height:1.25}
+.paper-line{margin:0 0 13px;font-size:15px;overflow-wrap:anywhere}
+.placeholder{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#075d6d;background:#e1f4f5;border:1px solid #b6e1e2;border-radius:5px;padding:1px 4px;overflow-wrap:anywhere}
+.value{color:#145a78;font-weight:750;overflow-wrap:anywhere}
+.paper-caption{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:17px 0 0}
+.skipped{padding:25px 20px;background:var(--warnbg);border:1px solid #e5bd78;border-radius:11px;color:#624319}
+.skipped h3{margin:0 0 8px;font-size:19px}
+.skipped p{font-size:14px;margin:0}
+.result-notice{display:flex;align-items:flex-start;gap:10px;background:#e8f5ed;border:1px solid #d2e6d9;border-radius:10px;padding:12px 14px;margin-bottom:17px;color:var(--good);font-size:14px}
+.result-notice.invalid{background:var(--warnbg);color:#724b17;border-color:#e6bf82}
+.result-notice strong{display:block}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.limit-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.limit{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px}
+.limit h3{font-size:16px;margin:0 0 8px}
+.limit ul{margin:0 0 0 18px;padding:0;font-size:14px}
+.limit li{margin:0 0 8px}
+.footer{font-size:13px;color:#4d5f73;padding:4px 0 22px}
+.footer strong{color:var(--ink)}
+@media(max-width:760px){.shell{padding:0 16px}.topbar{padding:18px 0}.hero{grid-template-columns:1fr;gap:18px;padding:10px 0 22px}.hero h1{font-size:32px}.hero p{font-size:15px}.demo-badge{padding:15px}.flow{gap:8px}.metric{padding:13px 10px}.metric span,.metric small{font-size:12px}.metric strong{font-size:27px}.panel{padding:16px;border-radius:14px}.sectionhead h2{font-size:20px}.sectionhead{gap:10px}.preview-grid,.limit-layout{grid-template-columns:1fr}.preview-frame{min-height:0}.preview-body{padding:19px 16px}.footer{font-size:12px}}
+@media(max-width:520px){.kicker{font-size:10px}.brand{font-size:14px}.brand-mark{width:34px;height:34px}.topbar{align-items:center}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.metric span{font-size:11px}.metric small{display:none}.step{font-size:10px}.sectionhead{ flex-direction:column-reverse;gap:5px}
+table,tbody{display:block;width:100%}thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0)}
+tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:11px;margin:0 0 10px;padding:10px;gap:5px;min-width:0}
+td{display:block;padding:5px!important;border:0;font-size:14px;min-width:0}.row-select{min-height:44px;min-width:66px}
+td:before{display:block;color:var(--muted);font-size:11px;font-weight:700;content:attr(data-label);margin-bottom:3px}
+tbody tr.selected{border-color:#1e777b;background:#edf6f7}tbody tr.selected td:first-child{box-shadow:none}tbody tr.selected td{background:transparent}
+td:nth-child(4){grid-column:1/-1}td:nth-child(5){grid-column:1/-1}.templatebutton{flex:1;padding:10px}.paper-title{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="shell">
+ <div class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">D</span><span>Aweowi / DocPack</span></div>
+  <div class="kicker">УЧЕБНЫЙ ПРИМЕР</div>
+ </div>
+ <div class="hero">
+  <div>
+   <div class="kicker">Массовая подстановка в шаблоны</div>
+   <h1>Одна таблица.<br>Несколько документов.</h1>
+   <p>Выберите готовую учебную запись и один из двух шаблонов. Посмотрите, как значения из CSV заменяют поля в тексте, а невалидная строка исключается из комплекта.</p>
+  </div>
+  <div class="demo-badge"><strong>Учебное демо, не Windows-программа; экспорт отсутствует.</strong><span>Данные вымышлены. Загрузка файлов, ввод собственных данных, генерация DOCX и ZIP недоступны. Никаких сетевых запросов.</span></div>
+ </div>
+</div>
+</header>
+<main class="shell">
+ <section class="flow" aria-label="Итог учебного набора">
+  <div class="metric"><span>Строки списка</span><strong id="count-all">3</strong><small>Два шаблона на запись</small></div>
+  <div class="metric good"><span>Полные записи</span><strong id="count-ready">2</strong><small>4 ожидаемых документа</small></div>
+  <div class="metric warn"><span>Пропуски</span><strong id="count-skip">1</strong><small>Неполная запись</small></div>
+ </section>
+ <section class="panel" aria-labelledby="data-title">
+  <div class="sectionhead"><div><h2 id="data-title">Исходная таблица</h2><p>Нажмите на код записи в первой колонке. Все четыре поля обязательны.</p></div><span class="step">01 / Данные</span></div>
+  <div class="table-wrap">
+   <table aria-label="Три синтетические записи CSV"><thead><tr><th scope="col">Код</th><th scope="col">Имя</th><th scope="col">Проект</th><th scope="col">Действие</th><th scope="col">Статус</th></tr></thead>
+   <tbody id="rows"></tbody></table>
+  </div>
+  <details><summary>Показать исходный CSV (UTF-8, ;)</summary><pre id="csv-text"></pre></details>
+  <noscript><p>Для переключения готовых учебных записей нужен JavaScript. Демо не работает с пользовательскими файлами.</p></noscript>
+ </section>
+ <section class="panel" aria-labelledby="preview-title">
+  <div class="sectionhead"><div><h2 id="preview-title">От шаблона к тексту</h2><p>Переключайте два заранее заданных макета. Предпросмотр не создаёт файл.</p></div><span class="step">02 / Подстановка</span></div>
+  <div class="templaterow" aria-label="Учебные шаблоны">
+   <button class="templatebutton" type="button" data-template="notice" aria-pressed="true">Уведомление</button>
+   <button class="templatebutton" type="button" data-template="sheet" aria-pressed="false">Рабочий лист</button>
+  </div>
+  <div class="result-notice" id="row-summary" aria-live="polite"></div>
+  <div class="preview-grid">
+   <article class="preview-frame"><div class="preview-label"><span class="dot" aria-hidden="true"></span>До · Поля шаблона</div><div id="before" class="preview-body"></div></article>
+   <article class="preview-frame"><div class="preview-label"><span class="dot" aria-hidden="true"></span>После · Учебный текст</div><div id="after" class="preview-body" aria-live="polite"></div></article>
+  </div>
+  <p class="note">Для этого примера: 2 полные строки × 2 шаблона = 4 ожидаемых документа. Пропуск означает, что вся запись исключена, а не заполнена выдуманным значением.</p>
+ </section>
+ <section class="panel" aria-labelledby="limit-title">
+  <div class="sectionhead"><div><h2 id="limit-title">Настоящая утилита и ограничения</h2><p>Этот HTML показывает принцип на фиксированных данных, а не реализует обработчик файлов.</p></div><span class="step">03 / Контекст</span></div>
+  <div class="limit-layout">
+   <div class="limit"><h3>В ранней Windows-версии</h3><ul>
+    <li>Локальный CSV/TSV UTF-8: до 100 строк, 64 столбцов и 1 МиБ.</li>
+    <li>От 1 до 4 простых DOCX-шаблонов: обычные абзацы, таблицы, колонтитулы. До 2 МиБ каждый (до 5 МиБ распакованного содержимого).</li>
+    <li>Выходной ZIP до 48 МиБ с комплектами корректных записей и CSV-отчётом; исходники не меняются.</li>
+   </ul></div>
+   <div class="limit"><h3>Границы использования</h3><ul>
+    <li>Только неофициальные рабочие листы и уведомления. Не для юридических, официальных, договорных или платёжных документов.</li>
+    <li>Без DOC/DOCM/PDF, изображений, макросов, сложных полей, внешних ссылок и подписей.</li>
+    <li>Windows 11 x64: ранняя сборка проверена, 19/19 нативных QA; Windows 10, ручные системные диалоги и визуальный вывод в Microsoft Word не проверены. Сборка не подписана.</li>
+   </ul></div>
+  </div>
+  <p class="note">Совместимость конкретной Windows-сборки и условия получения уточняются до оплаты. Если защитные средства блокируют приложение, не отключайте защиту. Учебные надписи выше не являются результатами нового теста Windows.</p>
+ </section>
+ <footer class="footer"><strong>Aweowi · DocPack</strong> — учебная иллюстрация, исключительно вымышленные данные. Ни одного файла из вашего компьютера не используется.</footer>
+</main>
+<script>
+"use strict";
+const rows=[
+ {Код:"P01",Имя:"Анна",Проект:"Каталог",Действие:"Сверить позиции"},
+ {Код:"P02",Имя:"Олег",Проект:"Витрина",Действие:"Проверить фото"},
+ {Код:"P03",Имя:"Мила",Проект:"Каталог",Действие:""}
+];
+const fields=["Код","Имя","Проект","Действие"];
+const templates={
+ notice:{title:"Уведомление о рабочей задаче",lines:["Здравствуйте, {{Имя}}!","Задача {{Код}} — {{Проект}}.","Следующий шаг: {{Действие}}"]},
+ sheet:{title:"Рабочий лист {{Код}}",lines:["Исполнитель: {{Имя}}","Проект: {{Проект}}","Работа: {{Действие}}"]}
+};
+function missing(record){return fields.filter(k=>!record[k]||!record[k].trim())}
+function make(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function addTokens(parent,text,record,source){
+ for(const token of text.split(/(\{\{[^{}]+\}\})/g)){
+  if(!token)continue;
+  const m=token.match(/^\{\{([^{}]+)\}\}$/);
+  if(m&&fields.includes(m[1]))parent.append(make("span",source?"placeholder":"value",source?token:record[m[1]]));
+  else parent.append(document.createTextNode(token));
+ }
+}
+let selected=0,chosen="notice";
+const table=document.getElementById("rows"), summary=document.getElementById("row-summary");
+function initRows(){
+ rows.forEach((record,index)=>{
+  const tr=make("tr");tr.dataset.index=String(index);
+  fields.forEach((key,i)=>{
+   const td=make("td");td.dataset.label=key;
+   if(i===0){
+    const button=make("button","row-select",record[key]);button.type="button";button.dataset.row=String(index);
+    button.setAttribute("aria-label","Выбрать запись "+record[key]);button.setAttribute("aria-pressed","false");
+    button.addEventListener("click",()=>{selected=index;render()});td.append(button);
+   }else td.append(make("span",record[key]?"":"blank",record[key]||"Пусто"));
+   tr.append(td);
+  });
+  const td=make("td");td.dataset.label="Статус";
+  const skip=missing(record).length>0;td.append(make("span","pill "+(skip?"warn":"good"),skip?"Пропуск":"Готово"));
+  tr.append(td);table.append(tr);
+ });
+ document.getElementById("csv-text").textContent=fields.join(";")+"\n"+rows.map(r=>fields.map(k=>r[k]).join(";")).join("\n");
+}
+function documentPreview(target,template,record,source){
+ target.replaceChildren();
+ const h=make("h3","paper-title");addTokens(h,template.title,record,source);target.append(h);
+ for(const line of template.lines){const paragraph=make("p","paper-line");addTokens(paragraph,line,record,source);target.append(paragraph)}
+ target.append(make("p","paper-caption",source?"Поля в двойных фигурных скобках совпадают с заголовками CSV.":"Только текстовая иллюстрация; не DOCX и не точное представление Word."));
+}
+function render(){
+ const record=rows[selected],template=templates[chosen],absent=missing(record);
+ for(const tr of table.rows){const active=Number(tr.dataset.index)===selected;tr.classList.toggle("selected",active);tr.querySelector("button").setAttribute("aria-pressed",String(active))}
+ for(const b of document.querySelectorAll("[data-template]")) b.setAttribute("aria-pressed",String(b.dataset.template===chosen));
+ const state=absent.length>0;
+ summary.className="result-notice"+(state?" invalid":"");
+ summary.replaceChildren(make("strong",null,record.Код+" · "+(state?"Пропуск":"Готово")),make("span",null,state?"Пустое обязательное поле: "+absent.join(", ")+". Вся запись исключена.":"Все обязательные поля заполнены. В учебной иллюстрации ожидаются оба документа."));
+ documentPreview(document.getElementById("before"),template,record,true);
+ const after=document.getElementById("after");
+ if(state){
+  const block=make("div","skipped");block.append(make("h3",null,"Предпросмотр не сформирован"),make("p",null,"В "+record.Код+" пропущено поле «"+absent.join(", ")+"». При такой проверке ни один из двух документов для этой записи не должен выпускаться. Исправьте исходную таблицу до повторной обработки."));
+  after.replaceChildren(block);
+ }else documentPreview(after,template,record,false);
+}
+initRows();
+document.querySelectorAll("[data-template]").forEach(b=>b.addEventListener("click",()=>{chosen=b.dataset.template;render()}));
+render();
+</script>
+</body>
+</html>
