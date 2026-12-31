@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>Починка одной ошибки формы сайта за 800 ₽ | Well.Studio</title>
+<meta name="description" content="Одна простая локальная ошибка формы сайта за 800 ₽: бесплатная оценка по публичной ссылке, согласованная правка и тест. Серверные задачи оцениваются отдельно.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aweowi.github.io/portfolio/guide-site-check/form-fix/">
+<link rel="icon" type="image/png" href="../../favicon.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Починю одну простую ошибку формы сайта за 800 ₽">
+<meta property="og:description" content="Бесплатная первичная оценка по публичной ссылке, локальное исправление и согласованный тест.">
+<meta property="og:url" content="https://aweowi.github.io/portfolio/guide-site-check/form-fix/">
+<style>
+:root{--ink:#16181b;--soft:#5a6068;--line:#dfe2e5;--pale:#f3f4f5;--hot:#ff5a1f;--accent:#ac3510;--white:#fff;--dark:#24272b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:.22em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.wrap{width:min(1080px,calc(100% - 64px));margin-inline:auto}
+.skip{position:absolute;top:12px;left:12px;z-index:10;padding:9px 14px;background:var(--white);color:var(--ink);transform:translateY(-180%)}
+.skip:focus{transform:none}
+header{border-bottom:1px solid var(--line)}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+.brand{font-size:24px;font-weight:760;letter-spacing:-.055em;color:var(--ink);text-decoration:none}
+.back{font-size:14px;font-weight:650;color:var(--ink)}
+.hero{padding:62px 0 42px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:42px;align-items:start}
+.eyebrow{margin:0 0 16px;color:var(--accent);font-size:12px;font-weight:780;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{margin:0 0 20px;font-size:clamp(34px,5.2vw,65px);line-height:1.04;letter-spacing:-.045em;overflow-wrap:break-word}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.55;margin:0 0 18px;color:var(--soft)}
+.price-card{padding:23px;background:var(--pale);border:1px solid var(--line);border-radius:14px;min-width:0}
+.price-card strong{display:block;color:var(--ink);font-size:clamp(36px,4.2vw,52px);font-weight:770;line-height:1.12;letter-spacing:-.04em;margin:4px 0 9px}
+.price-card p{margin:6px 0 0;font-size:15px;color:var(--soft);line-height:1.5}
+.price-card .price-title{font-size:12px;text-transform:uppercase;color:var(--accent);font-weight:800;letter-spacing:.08em;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;max-width:100%;padding:12px 17px;border-radius:8px;text-align:center;text-decoration:none;font-size:15px;font-weight:710;line-height:1.35;background:var(--ink);color:var(--white);border:1px solid var(--ink)}
+.button:hover{background:#383d43}
+.button.secondary{color:var(--ink);background:var(--white);border:1px solid #aeb3b9}
+.button.secondary:hover{background:var(--pale)}
+.fine{font-size:13px;color:var(--soft);margin:10px 0 0}
+.main{padding:36px 0 58px}
+.section{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--line)}
+.section h2{font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.025em;font-weight:730;margin:0 0 16px;overflow-wrap:break-word}
+.section p{margin:0 0 15px}
+.section p:last-child{margin-bottom:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.card{padding:19px;background:var(--pale);border:1px solid var(--line);border-radius:12px;min-width:0}
+.card h3{margin:0 0 8px;font-size:18px;line-height:1.25}
+.card p{font-size:15px;line-height:1.5;color:var(--soft);margin:0}
+.number{color:var(--accent);font-size:12px;letter-spacing:.1em;font-weight:800;display:block;margin-bottom:8px}
+.scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.scope-card{padding:21px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.scope-card.alt{background:var(--pale)}
+.scope-card h3{margin:0 0 12px;font-size:18px;line-height:1.3}
+.scope-card ul{margin:0;padding-left:22px}
+.scope-card li{margin:0 0 8px}
+.scope-card li:last-child{margin-bottom:0}
+.note{border-left:3px solid var(--hot);background:var(--pale);padding:15px 19px;border-radius:0 9px 9px 0;font-size:16px;margin-top:16px}
+.summary{padding:24px;background:var(--pale);border-radius:12px;border:1px solid var(--line)}
+.summary h2{margin:0 0 12px;font-size:clamp(23px,3vw,30px);line-height:1.25;letter-spacing:-.025em}
+.summary p{margin:0 0 13px}
+.summary p:last-child{margin-bottom:0}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:800px){.wrap{width:min(calc(100% - 40px),740px)}.hero{padding:42px 0 30px}.hero-grid{grid-template-columns:minmax(0,1fr);gap:22px}.price-card{max-width:none}.main{padding:28px 0 44px}.cards{grid-template-columns:1fr}.scope{grid-template-columns:1fr}}
+@media(max-width:430px){.wrap{width:calc(100% - 28px)}.nav{min-height:60px;gap:6px 15px}.brand{font-size:21px}.back{font-size:13px}.hero h1{font-size:36px;line-height:1.07;letter-spacing:-.039em}.actions{display:grid;grid-template-columns:1fr;gap:8px}.button{width:100%}.price-card,.card,.scope-card,.summary,.note{padding:15px 16px}.section{padding-bottom:21px;margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">К содержанию</a>
+<header><div class="wrap nav"><a class="brand" href="../../">Well.Studio</a><a class="back" href="../">← Пять проверок сайта</a></div></header>
+<main id="content">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow">Точечная починка сайта · онлайн</p>
+<h1>Не работает форма заявки на сайте? Исправлю одну простую ошибку за 800 ₽</h1>
+<p class="lead">Кнопка не отправляет форму, неясно, какие поля заполнить, или не появляется сообщение о результате? Сначала бесплатно оценю ситуацию по публичной ссылке и скажу, подходит ли задача под фиксированную стоимость.</p>
+<div class="actions">
+<a class="button" href="mailto:aweowi.wellstudio@gmail.com?subject=Well.Studio%20%7C%20%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D1%84%D0%BE%D1%80%D0%BC%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B0%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%20%D1%84%D0%BE%D1%80%D0%BC%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0.%0A%D0%9F%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%84%D0%BE%D1%80%D0%BC%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%20%D0%BF%D1%80%D0%B8%20%D0%BF%D0%BE%D0%BF%D1%8B%D1%82%D0%BA%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%D1%8C%3A%0A%D0%9F%D0%B0%D1%80%D0%BE%D0%BB%D0%B8%20%D0%B8%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D1%8E.">Описать ошибку по email (черновик)</a>
+<a class="button secondary" href="https://t.me/welltxt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B0%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%20%D1%84%D0%BE%D1%80%D0%BC%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0.%0A%D0%9F%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%84%D0%BE%D1%80%D0%BC%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%20%D0%BF%D1%80%D0%B8%20%D0%BF%D0%BE%D0%BF%D1%8B%D1%82%D0%BA%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%D1%8C%3A%0A%D0%9F%D0%B0%D1%80%D0%BE%D0%BB%D0%B8%20%D0%B8%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D1%8E." target="_blank" rel="noopener">Telegram (черновик)</a>
+</div>
+<p class="fine">Ссылки только открывают черновик. Сообщение отправляете вы. Пароли и персональные данные не нужны.</p>
+</div>
+<div class="price-card" aria-label="Стоимость и состав">
+<p class="price-title">Фиксированная цена при согласованном объёме</p>
+<strong>800 ₽</strong>
+<p>Одна простая локальная ошибка формы, одна согласованная правка и проверка результата. Первичная оценка бесплатная.</p>
+<p>Если проблема выходит за этот объём, сначала согласуем отдельную стоимость и срок.</p>
+</div>
+</div></section>
+<div class="wrap main">
+<section class="section" aria-labelledby="process">
+<h2 id="process">Как проходит работа</h2>
+<div class="cards">
+<div class="card"><span class="number">ШАГ 01</span><h3>Оценка по ссылке</h3><p>Пришлите адрес публичной формы и коротко опишите, что происходит и что должно происходить. На этом этапе доступы к сайту не нужны.</p></div>
+<div class="card"><span class="number">ШАГ 02</span><h3>Согласованная правка</h3><p>Если ошибка локальная, согласуем объём за 800 ₽. Доступ к необходимому исходному коду обсудим только после согласования.</p></div>
+<div class="card"><span class="number">ШАГ 03</span><h3>Проверка результата</h3><p>Проверю исправление на согласованной тестовой форме или заявке с вымышленными данными. Без согласия изменения на рабочий сайт не публикую.</p></div>
+</div>
+</section>
+<section class="section" aria-labelledby="scope">
+<h2 id="scope">Что входит в стоимость</h2>
+<div class="scope">
+<div class="scope-card">
+<h3>Одна локальная проблема за 800 ₽</h3>
+<ul>
+<li>Обработчик или кнопка формы, если ошибка доступна для простого локального исправления.</li>
+<li>Проверка одного поля или понятное сообщение о неверном вводе.</li>
+<li>Одно локальное уведомление о результате, если причина находится в коде формы.</li>
+<li>Одна согласованная правка и проверка выбранного сценария.</li>
+</ul>
+</div>
+<div class="scope-card alt">
+<h3>Сначала отдельная оценка</h3>
+<ul>
+<li>Настройка SMTP или внешнего сервиса отправки сообщений.</li>
+<li>Сервер, хостинг, права доступа, интеграции или сложная серверная логика.</li>
+<li>Несколько независимых ошибок, переработка формы или создание сайта целиком.</li>
+</ul>
+</div>
+</div>
+<p class="note">Первичная оценка не гарантирует, что причину можно определить без доступа к исходному коду. Если проблема скрыта на сервере или требует сложной диагностики, не начну платную работу без согласования.</p>
+</section>
+<section class="summary" aria-labelledby="contact">
+<h2 id="contact">Покажите, где перестала работать форма</h2>
+<p>Достаточно публичной ссылки, краткого описания проблемы и ожидаемого результата. Пришлите только вымышленные тестовые данные; не передавайте пароли, реальные контакты клиентов или другие личные сведения.</p>
+<div class="actions">
+<a class="button" href="mailto:aweowi.wellstudio@gmail.com?subject=Well.Studio%20%7C%20%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D1%84%D0%BE%D1%80%D0%BC%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B0%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%20%D1%84%D0%BE%D1%80%D0%BC%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0.%0A%D0%9F%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%84%D0%BE%D1%80%D0%BC%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%20%D0%BF%D1%80%D0%B8%20%D0%BF%D0%BE%D0%BF%D1%8B%D1%82%D0%BA%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%D1%8C%3A%0A%D0%9F%D0%B0%D1%80%D0%BE%D0%BB%D0%B8%20%D0%B8%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D1%8E.">Описать ошибку по email (черновик)</a>
+<a class="button secondary" href="https://t.me/welltxt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B0%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%20%D1%84%D0%BE%D1%80%D0%BC%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0.%0A%D0%9F%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%84%D0%BE%D1%80%D0%BC%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%20%D0%BF%D1%80%D0%B8%20%D0%BF%D0%BE%D0%BF%D1%8B%D1%82%D0%BA%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%D1%8C%3A%0A%D0%9F%D0%B0%D1%80%D0%BE%D0%BB%D0%B8%20%D0%B8%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D1%8E." target="_blank" rel="noopener">Telegram (черновик)</a>
+</div>
+<p class="fine">Email: <a href="mailto:aweowi.wellstudio@gmail.com?subject=Well.Studio%20%7C%20%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D1%84%D0%BE%D1%80%D0%BC%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B0%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%20%D1%84%D0%BE%D1%80%D0%BC%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0.%0A%D0%9F%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%84%D0%BE%D1%80%D0%BC%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%20%D0%BF%D1%80%D0%B8%20%D0%BF%D0%BE%D0%BF%D1%8B%D1%82%D0%BA%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%D1%8C%3A%0A%D0%9F%D0%B0%D1%80%D0%BE%D0%BB%D0%B8%20%D0%B8%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D1%8E.">aweowi.wellstudio@gmail.com</a> · Telegram: <a href="https://t.me/welltxt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B0%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8%20%D1%84%D0%BE%D1%80%D0%BC%D1%8B%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0.%0A%D0%9F%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%84%D0%BE%D1%80%D0%BC%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%20%D0%BF%D1%80%D0%B8%20%D0%BF%D0%BE%D0%BF%D1%8B%D1%82%D0%BA%D0%B5%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82%D1%8C%3A%0A%D0%9F%D0%B0%D1%80%D0%BE%D0%BB%D0%B8%20%D0%B8%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D1%8E." target="_blank" rel="noopener">@welltxt</a>. Можно скопировать контакты вручную. Стоимость и объём подтверждаются заранее.</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>Well.Studio · Независимый разработчик</span><a href="../../">К портфолио</a></div></footer>
+</body>
+</html>
